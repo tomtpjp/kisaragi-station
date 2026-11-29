@@ -1,5 +1,5 @@
 {
-  "lastUpdated": "20261129",
+  "lastUpdated": "20261130",
   "activeElements": [
     {
       "type": "map-legend-item",
@@ -24,10 +24,6 @@
     {
       "type": "notice-item",
       "content": "非常通報装置の点検を実施しております。"
-    },
-    {
-      "type": "notice-item",
-      "content": "改札外の掲示板は現在確認できません。"
     },
     {
       "type": "map-legend-item",
