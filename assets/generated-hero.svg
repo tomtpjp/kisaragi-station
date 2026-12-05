@@ -1,25 +1,25 @@
 <svg width="1200" height="780" viewBox="0 0 1200 780" fill="none" xmlns="http://www.w3.org/2000/svg">
   <defs>
     <linearGradient id="sky" x1="600" y1="0" x2="600" y2="780" gradientUnits="userSpaceOnUse">
-      <stop stop-color="#140F0D"/>
-      <stop offset="1" stop-color="#352722"/>
+      <stop stop-color="#100D0C"/>
+      <stop offset="1" stop-color="#2B201B"/>
     </linearGradient>
     <linearGradient id="ground" x1="600" y1="460" x2="600" y2="780" gradientUnits="userSpaceOnUse">
-      <stop stop-color="#1E1713"/>
-      <stop offset="1" stop-color="#0B0908"/>
+      <stop stop-color="#1B1512"/>
+      <stop offset="1" stop-color="#080707"/>
     </linearGradient>
   </defs>
   <rect width="1200" height="780" fill="url(#sky)"/>
-  <circle cx="774" cy="110" r="72" fill="#D2BC91" fill-opacity="0.08"/>
+  <circle cx="731" cy="114" r="75" fill="#D2BC91" fill-opacity="0.08"/>
   <rect y="460" width="1200" height="320" fill="url(#ground)"/>
-  <rect x="275" y="312" width="731" height="199" fill="#171210"/>
-  <rect x="247" y="292" width="787" height="24" fill="#44302A"/>
-  <rect x="309" y="340" width="104" height="59" fill="#332721" opacity="0.9"/><rect x="431" y="340" width="104" height="59" fill="#332721" opacity="0.9"/><rect x="553" y="340" width="104" height="59" fill="#332721" opacity="0.9"/><rect x="675" y="340" width="104" height="59" fill="#332721" opacity="0.9"/><rect x="309" y="416" width="104" height="59" fill="#332721" opacity="0.9"/><rect x="431" y="416" width="104" height="59" fill="#332721" opacity="0.9"/><rect x="553" y="416" width="104" height="59" fill="#332721" opacity="0.9"/><rect x="675" y="416" width="104" height="59" fill="#332721" opacity="0.9"/>
-  <rect x="505" y="241" width="190" height="50" fill="#BCA173"/>
-  <text x="600" y="275" text-anchor="middle" font-size="38" font-family="serif" fill="#17120F">きさらぎ駅</text>
+  <rect x="195" y="309" width="681" height="201" fill="#171210"/>
+  <rect x="167" y="289" width="737" height="24" fill="#44302A"/>
+  <rect x="229" y="337" width="112" height="58" fill="#332721" opacity="0.9"/><rect x="368" y="337" width="112" height="58" fill="#332721" opacity="0.9"/><rect x="507" y="337" width="112" height="58" fill="#332721" opacity="0.9"/><rect x="646" y="337" width="112" height="58" fill="#332721" opacity="0.9"/><rect x="229" y="417" width="112" height="58" fill="#332721" opacity="0.9"/><rect x="368" y="417" width="112" height="58" fill="#332721" opacity="0.9"/><rect x="507" y="417" width="112" height="58" fill="#332721" opacity="0.9"/><rect x="646" y="417" width="112" height="58" fill="#332721" opacity="0.9"/>
+  <rect x="398" y="243" width="216" height="50" fill="#BCA173"/>
+  <text x="506" y="277" text-anchor="middle" font-size="38" font-family="serif" fill="#17120F">きさらぎ駅</text>
   <rect x="0" y="512" width="1200" height="7" fill="#6F5D4F" fill-opacity="0.56"/>
   <rect x="0" y="562" width="1200" height="5" fill="#8A7562" fill-opacity="0.35"/>
-  <rect x="199" y="525" width="16" height="174" fill="#151110" opacity="0.38"/><rect x="339" y="525" width="13" height="178" fill="#151110" opacity="0.38"/><rect x="491" y="525" width="17" height="150" fill="#151110" opacity="0.38"/><rect x="628" y="525" width="18" height="157" fill="#151110" opacity="0.38"/><rect x="775" y="525" width="16" height="180" fill="#151110" opacity="0.38"/><rect x="922" y="525" width="17" height="174" fill="#151110" opacity="0.38"/>
-  <ellipse cx="693" cy="421" rx="28" ry="66" fill="#0F0C0B" opacity="0.62"/>
-  <ellipse cx="691" cy="385" rx="18" ry="18" fill="#0F0C0B" opacity="0.62"/>
+  <rect x="201" y="525" width="16" height="175" fill="#151110" opacity="0.38"/><rect x="343" y="525" width="14" height="186" fill="#151110" opacity="0.38"/><rect x="502" y="525" width="15" height="180" fill="#151110" opacity="0.38"/><rect x="656" y="525" width="13" height="161" fill="#151110" opacity="0.38"/><rect x="802" y="525" width="17" height="164" fill="#151110" opacity="0.38"/><rect x="941" y="525" width="18" height="174" fill="#151110" opacity="0.38"/>
+  <ellipse cx="740" cy="400" rx="28" ry="66" fill="#0F0C0B" opacity="0.62"/>
+  <ellipse cx="738" cy="364" rx="18" ry="18" fill="#0F0C0B" opacity="0.62"/>
 </svg>
