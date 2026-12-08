@@ -1,5 +1,5 @@
 {
-  "lastUpdated": "20261207",
+  "lastUpdated": "20261208",
   "activeElements": [
     {
       "type": "map-legend-item",
@@ -32,10 +32,6 @@
         "time": "--:--",
         "dest": "不明"
       }
-    },
-    {
-      "type": "footer-note",
-      "content": "※ 夜間の構内撮影はお控えください。"
     },
     {
       "type": "notice-item",
