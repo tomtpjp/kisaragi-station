@@ -1,5 +1,5 @@
 {
-  "lastUpdated": "20261209",
+  "lastUpdated": "20261210",
   "activeElements": [
     {
       "type": "map-legend-item",
@@ -32,10 +32,6 @@
         "time": "--:--",
         "dest": "不明"
       }
-    },
-    {
-      "type": "notice-item",
-      "content": "1番線ホームの照明が一部点滅中です。"
     },
     {
       "type": "timetable-row",
