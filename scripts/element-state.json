@@ -1,5 +1,5 @@
 {
-  "lastUpdated": "20261210",
+  "lastUpdated": "20261211",
   "activeElements": [
     {
       "type": "map-legend-item",
@@ -48,6 +48,10 @@
     {
       "type": "footer-note",
       "content": "※ 夜間の構内撮影はお控えください。"
+    },
+    {
+      "type": "footer-note",
+      "content": "※ 最終案内後、駅務室への連絡はできません。"
     }
   ]
 }
