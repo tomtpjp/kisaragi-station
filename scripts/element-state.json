@@ -1,13 +1,9 @@
 {
-  "lastUpdated": "20261212",
+  "lastUpdated": "20261213",
   "activeElements": [
     {
       "type": "map-legend-item",
       "content": "待合室への入室は22時以降禁止です。"
-    },
-    {
-      "type": "map-legend-item",
-      "content": "奥の通路は現在封鎖されています。"
     },
     {
       "type": "timetable-row",
