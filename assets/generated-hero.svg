@@ -1,25 +1,83 @@
 <svg width="1200" height="780" viewBox="0 0 1200 780" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <!-- 2026-12-18 濃霧の3番ホーム。描画: 駅務室 -->
   <defs>
-    <linearGradient id="sky" x1="600" y1="0" x2="600" y2="780" gradientUnits="userSpaceOnUse">
-      <stop stop-color="#100D0C"/>
-      <stop offset="1" stop-color="#30241F"/>
+    <linearGradient id="sky" x1="600" y1="0" x2="600" y2="520" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#0B0E10"/>
+      <stop offset="1" stop-color="#2A3033"/>
     </linearGradient>
-    <linearGradient id="ground" x1="600" y1="460" x2="600" y2="780" gradientUnits="userSpaceOnUse">
-      <stop stop-color="#221A16"/>
-      <stop offset="1" stop-color="#0B0908"/>
+    <linearGradient id="platform" x1="600" y1="470" x2="600" y2="780" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#2B2D2C"/>
+      <stop offset="1" stop-color="#0A0B0B"/>
     </linearGradient>
+    <radialGradient id="lamp" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(318 214) scale(230 260)">
+      <stop stop-color="#E9DDB8" stop-opacity="0.55"/>
+      <stop offset="0.35" stop-color="#C9BC98" stop-opacity="0.18"/>
+      <stop offset="1" stop-color="#C9BC98" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="far" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(980 402) scale(120 70)">
+      <stop stop-color="#D9A98C" stop-opacity="0.5"/>
+      <stop offset="1" stop-color="#D9A98C" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="fog" x1="0" y1="300" x2="0" y2="620" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#8D9698" stop-opacity="0"/>
+      <stop offset="0.5" stop-color="#8D9698" stop-opacity="0.32"/>
+      <stop offset="1" stop-color="#8D9698" stop-opacity="0.08"/>
+    </linearGradient>
+    <filter id="soft" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="6"/>
+    </filter>
   </defs>
+
   <rect width="1200" height="780" fill="url(#sky)"/>
-  <circle cx="566" cy="161" r="59" fill="#D2BC91" fill-opacity="0.08"/>
-  <rect y="460" width="1200" height="320" fill="url(#ground)"/>
-  <rect x="299" y="287" width="703" height="194" fill="#171210"/>
-  <rect x="271" y="267" width="759" height="24" fill="#44302A"/>
-  <rect x="333" y="315" width="110" height="53" fill="#332721" opacity="0.9"/><rect x="461" y="315" width="110" height="53" fill="#332721" opacity="0.9"/><rect x="589" y="315" width="110" height="53" fill="#332721" opacity="0.9"/><rect x="717" y="315" width="110" height="53" fill="#332721" opacity="0.9"/><rect x="333" y="388" width="110" height="53" fill="#332721" opacity="0.9"/><rect x="461" y="388" width="110" height="53" fill="#332721" opacity="0.9"/><rect x="589" y="388" width="110" height="53" fill="#332721" opacity="0.9"/><rect x="717" y="388" width="110" height="53" fill="#332721" opacity="0.9"/>
-  <rect x="512" y="220" width="219" height="50" fill="#BCA173"/>
-  <text x="621" y="254" text-anchor="middle" font-size="38" font-family="serif" fill="#17120F">きさらぎ駅</text>
-  <rect x="0" y="512" width="1200" height="7" fill="#6F5D4F" fill-opacity="0.56"/>
-  <rect x="0" y="562" width="1200" height="5" fill="#8A7562" fill-opacity="0.35"/>
-  <rect x="247" y="525" width="12" height="185" fill="#151110" opacity="0.38"/><rect x="384" y="525" width="17" height="153" fill="#151110" opacity="0.38"/><rect x="516" y="525" width="16" height="165" fill="#151110" opacity="0.38"/><rect x="693" y="525" width="18" height="172" fill="#151110" opacity="0.38"/><rect x="839" y="525" width="17" height="162" fill="#151110" opacity="0.38"/><rect x="1003" y="525" width="15" height="163" fill="#151110" opacity="0.38"/>
-  <ellipse cx="602" cy="391" rx="28" ry="66" fill="#0F0C0B" opacity="0.62"/>
-  <ellipse cx="600" cy="355" rx="18" ry="18" fill="#0F0C0B" opacity="0.62"/>
+
+  <!-- 線路とホーム（遠近） -->
+  <polygon points="0,560 1200,430 1200,470 0,780" fill="url(#platform)"/>
+  <polygon points="0,780 1200,470 1200,780" fill="#090A0A"/>
+  <line x1="0" y1="566" x2="1200" y2="433" stroke="#E7E1CF" stroke-opacity="0.55" stroke-width="3" stroke-dasharray="2 0"/>
+  <line x1="40" y1="780" x2="1200" y2="488" stroke="#5A5C5A" stroke-opacity="0.5" stroke-width="2"/>
+  <line x1="300" y1="780" x2="1200" y2="512" stroke="#5A5C5A" stroke-opacity="0.4" stroke-width="2"/>
+
+  <!-- 屋根の柱 -->
+  <rect x="150" y="120" width="10" height="500" fill="#161818"/>
+  <rect x="520" y="230" width="7" height="300" fill="#1A1D1D" opacity="0.8"/>
+  <rect x="760" y="300" width="5" height="190" fill="#1E2222" opacity="0.6"/>
+  <rect x="930" y="345" width="3" height="110" fill="#252A2A" opacity="0.4"/>
+  <polygon points="0,110 1200,330 1200,345 0,140" fill="#111313"/>
+
+  <!-- 灯り -->
+  <circle cx="318" cy="214" r="260" fill="url(#lamp)"/>
+  <rect x="300" y="196" width="36" height="10" fill="#EFE6C8"/>
+  <rect x="314" y="170" width="6" height="26" fill="#151717"/>
+
+  <!-- 駅名標 -->
+  <rect x="600" y="336" width="150" height="46" fill="#C8C3B2" opacity="0.55"/>
+  <text x="675" y="367" text-anchor="middle" font-size="22" font-family="serif" fill="#14171A" opacity="0.75">きさらぎ</text>
+  <rect x="618" y="382" width="4" height="70" fill="#1A1D1D" opacity="0.6"/>
+  <rect x="728" y="382" width="4" height="70" fill="#1A1D1D" opacity="0.6"/>
+
+  <!-- ベンチと手袋 -->
+  <rect x="250" y="560" width="180" height="12" fill="#3A3226"/>
+  <rect x="262" y="572" width="8" height="40" fill="#1C1A17"/>
+  <rect x="410" y="572" width="8" height="40" fill="#1C1A17"/>
+  <rect x="250" y="530" width="180" height="8" fill="#2E281F"/>
+  <path d="M338 558 q4 -16 14 -14 q2 -8 8 -6 q4 -6 9 -2 q6 -2 6 6 l-2 16 z" fill="#8E8E88"/>
+
+  <!-- 遠くの前照灯（2つ並ぶはずが3つ） -->
+  <circle cx="980" cy="402" r="120" fill="url(#far)"/>
+  <circle cx="962" cy="404" r="4" fill="#F2D7B8"/>
+  <circle cx="992" cy="402" r="4" fill="#F2D7B8"/>
+  <circle cx="1014" cy="398" r="3" fill="#F2D7B8" opacity="0.6"/>
+
+  <!-- ホーム端の人影 -->
+  <g opacity="0.42" filter="url(#soft)">
+    <ellipse cx="846" cy="428" rx="9" ry="34" fill="#070808"/>
+    <circle cx="846" cy="388" r="8" fill="#070808"/>
+  </g>
+
+  <!-- 霧 -->
+  <rect x="0" y="260" width="1200" height="420" fill="url(#fog)"/>
+  <ellipse cx="760" cy="430" rx="520" ry="60" fill="#A3ABAD" opacity="0.12" filter="url(#soft)"/>
+  <ellipse cx="260" cy="520" rx="420" ry="44" fill="#A3ABAD" opacity="0.08" filter="url(#soft)"/>
+
+  <text x="1176" y="760" text-anchor="end" font-size="16" font-family="monospace" fill="#C8C3B2" opacity="0.5">KSR 2026.12.18 03:41 / PLATFORM 3</text>
 </svg>

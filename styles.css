@@ -1,11 +1,11 @@
 :root {
-  --bg-1: #0f0d0b;
-  --bg-2: #1d1713;
-  --paper: #d2c4a6;
-  --ink: #16110d;
-  --accent: #9d2a1f;
-  --accent-soft: #b58d64;
-  --line: rgba(210, 196, 166, 0.35);
+  --bg-1: #0b0e10;
+  --bg-2: #1a1f21;
+  --paper: #d6d2c4;
+  --ink: #14171a;
+  --accent: #8f3a2e;
+  --accent-soft: #9fa9a6;
+  --line: rgba(196, 202, 198, 0.3);
   --shadow: rgba(0, 0, 0, 0.55);
 }
 
@@ -22,8 +22,8 @@ body {
   font-family: "Yu Mincho", "Hiragino Mincho ProN", "MS Mincho", "Times New Roman", serif;
   color: var(--paper);
   background:
-    radial-gradient(circle at 15% 10%, rgba(157, 42, 31, 0.15), transparent 38%),
-    radial-gradient(circle at 80% 80%, rgba(123, 101, 74, 0.22), transparent 42%),
+    radial-gradient(circle at 15% 10%, rgba(143, 58, 46, 0.12), transparent 38%),
+    radial-gradient(circle at 80% 80%, rgba(120, 132, 134, 0.2), transparent 45%),
     linear-gradient(160deg, var(--bg-1), var(--bg-2));
   line-height: 1.65;
   letter-spacing: 0.02em;
@@ -100,7 +100,7 @@ h1 {
   display: block;
   width: 100%;
   height: auto;
-  filter: sepia(0.28) saturate(0.85) contrast(1.05);
+  filter: saturate(0.8) contrast(1.04);
 }
 
 .hero-caption {
@@ -132,15 +132,16 @@ h1 {
 
 .notice { grid-column: span 7; }
 .timetable { grid-column: span 5; animation-delay: 0.12s; }
+.oplog { grid-column: span 5; animation-delay: 0.16s; }
 .archive {
-  grid-column: span 6;
+  grid-column: span 12;
   display: grid;
-  grid-template-columns: 1fr;
+  grid-template-columns: 3fr 2fr;
   gap: 18px;
   align-items: center;
   animation-delay: 0.18s;
 }
-.map { grid-column: span 6; animation-delay: 0.24s; }
+.map { grid-column: span 7; animation-delay: 0.24s; }
 
 h2 {
   margin: 0 0 12px;
@@ -245,6 +246,87 @@ footer {
   font-size: 0.92rem;
 }
 
+/* 2026-12-18 濃霧 */
+.fog-layer {
+  position: fixed;
+  inset: -10% -30%;
+  pointer-events: none;
+  z-index: 5;
+  background:
+    radial-gradient(ellipse 40% 18% at 30% 60%, rgba(170, 178, 180, 0.09), transparent 70%),
+    radial-gradient(ellipse 50% 22% at 75% 35%, rgba(170, 178, 180, 0.07), transparent 70%),
+    radial-gradient(ellipse 35% 15% at 55% 90%, rgba(170, 178, 180, 0.08), transparent 70%);
+  animation: fogDrift 38s ease-in-out infinite alternate;
+}
+
+#notice-list li { margin-bottom: 8px; }
+
+#notice-list .date {
+  display: inline-block;
+  margin-right: 8px;
+  padding: 0 6px;
+  font-size: 0.78rem;
+  font-variant-numeric: tabular-nums;
+  border: 1px solid color-mix(in srgb, var(--accent) 70%, transparent);
+  color: #e9b4aa;
+}
+
+.oplog-head {
+  margin: 0 0 10px;
+  font-size: 0.84rem;
+  color: var(--accent-soft);
+  letter-spacing: 0.08em;
+}
+
+.oplog ol {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  border-left: 1px dashed var(--line);
+}
+
+.oplog li {
+  position: relative;
+  padding: 6px 0 6px 16px;
+  font-size: 0.93rem;
+}
+
+.oplog li::before {
+  content: "";
+  position: absolute;
+  left: -4px;
+  top: 14px;
+  width: 7px;
+  height: 7px;
+  background: var(--accent-soft);
+  border-radius: 50%;
+}
+
+.oplog li:last-child::before { background: var(--accent); animation: flicker 3s infinite; }
+
+.oplog time {
+  display: inline-block;
+  min-width: 3.6em;
+  font-family: ui-monospace, "Courier New", monospace;
+  color: #e8e2cf;
+}
+
+.home3 { animation: platformDrift 11s ease-in-out infinite alternate; }
+
+@keyframes fogDrift {
+  from { transform: translateX(-6%); }
+  to { transform: translateX(6%); }
+}
+
+@keyframes platformDrift {
+  from { transform: translate(0, 0); opacity: 1; }
+  to { transform: translate(-14px, 6px); opacity: 0.55; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fog-layer, .home3, .film-grain, h1 { animation: none; }
+}
+
 @keyframes flicker {
   0%, 18%, 22%, 62%, 100% { opacity: 1; }
   20%, 21%, 60% { opacity: 0.72; }
@@ -265,6 +347,7 @@ footer {
 @media (max-width: 820px) {
   .notice,
   .timetable,
+  .oplog,
   .archive,
   .map { grid-column: span 12; }
 
