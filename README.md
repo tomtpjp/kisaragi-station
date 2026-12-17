@@ -1,6 +1,8 @@
 # きさらぎ駅 (GitHub Pages + 定時自動更新)
 
-このサイトは GitHub Pages で公開し、GitHub Actions の定時実行で `index.html` を自動更新する構成です。
+このサイトは GitHub Pages（`main` ブランチのルートから配信）で公開し、Claude の予定タスクが毎日 `scripts/daily-update.js` を実行して更新します。手順は `prompts/daily-update.md` を参照してください。
+
+（以前は GitHub Actions で更新していましたが、ワークフローは削除しました。以下の 3〜5 は当時の手順です。）
 
 ## 1. GitHub リポジトリ作成
 
