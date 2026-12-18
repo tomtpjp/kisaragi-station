@@ -1,11 +1,11 @@
 :root {
-  --bg-1: #0b0e10;
-  --bg-2: #1a1f21;
-  --paper: #d6d2c4;
-  --ink: #14171a;
-  --accent: #8f3a2e;
-  --accent-soft: #9fa9a6;
-  --line: rgba(196, 202, 198, 0.3);
+  --bg-1: #05080d;
+  --bg-2: #142230;
+  --paper: #dfe6ea;
+  --ink: #101820;
+  --accent: #8c3b3b;
+  --accent-soft: #9fbccb;
+  --line: rgba(190, 214, 228, 0.28);
   --shadow: rgba(0, 0, 0, 0.55);
 }
 
@@ -81,7 +81,7 @@ h1 {
 .hero-frame {
   width: min(960px, 92%);
   margin: 28px auto 0;
-  border: 1px solid rgba(210, 196, 166, 0.32);
+  border: 1px solid rgba(196, 214, 226, 0.32);
   background: rgba(6, 5, 4, 0.42);
   box-shadow: 0 18px 40px rgba(0, 0, 0, 0.38);
   padding: 10px;
@@ -109,7 +109,7 @@ h1 {
   gap: 12px;
   padding: 10px 4px 2px;
   font-size: 0.84rem;
-  color: rgba(210, 196, 166, 0.82);
+  color: rgba(196, 214, 226, 0.82);
   text-align: left;
 }
 
@@ -122,7 +122,7 @@ h1 {
 }
 
 .panel {
-  background: linear-gradient(180deg, rgba(19,15,12,0.78), rgba(9,8,7,0.86));
+  background: linear-gradient(180deg, rgba(14,22,30,0.8), rgba(6,10,14,0.88));
   border: 1px solid var(--line);
   box-shadow: 0 14px 35px var(--shadow);
   padding: 20px;
@@ -132,16 +132,17 @@ h1 {
 
 .notice { grid-column: span 7; }
 .timetable { grid-column: span 5; animation-delay: 0.12s; }
-.oplog { grid-column: span 5; animation-delay: 0.16s; }
-.archive {
-  grid-column: span 12;
-  display: grid;
-  grid-template-columns: 3fr 2fr;
-  gap: 18px;
-  align-items: center;
-  animation-delay: 0.18s;
-}
+.oplog { grid-column: span 8; animation-delay: 0.16s; }
+.lostfound { grid-column: span 4; animation-delay: 0.2s; }
 .map { grid-column: span 7; animation-delay: 0.24s; }
+.archive {
+  grid-column: span 5;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 14px;
+  align-content: start;
+  animation-delay: 0.28s;
+}
 
 h2 {
   margin: 0 0 12px;
@@ -156,13 +157,13 @@ ul { margin: 0; padding-left: 1.2em; }
 .archive-meta {
   margin: 14px 0 0;
   font-size: 0.9rem;
-  color: rgba(210, 196, 166, 0.8);
+  color: rgba(196, 214, 226, 0.8);
 }
 
 .auto-updated {
   margin: 10px 0 0;
   font-size: 0.84rem;
-  color: color-mix(in srgb, var(--accent-soft) 88%, #f0d2a3);
+  color: color-mix(in srgb, var(--accent-soft) 88%, #ffffff);
 }
 
 .auto-updated time { font-variant-numeric: tabular-nums; }
@@ -175,12 +176,12 @@ table {
 
 th,
 td {
-  border-bottom: 1px solid rgba(210,196,166,0.18);
+  border-bottom: 1px solid rgba(196,214,226,0.18);
   padding: 10px 6px;
   text-align: left;
 }
 
-th { font-weight: 600; color: #e8d7b2; }
+th { font-weight: 600; color: #e4eef3; }
 
 .delayed td {
   color: #f5b1a7;
@@ -193,13 +194,13 @@ th { font-weight: 600; color: #e8d7b2; }
   display: block;
   width: 100%;
   height: auto;
-  border: 1px solid rgba(210, 196, 166, 0.24);
+  border: 1px solid rgba(196, 214, 226, 0.24);
   box-shadow: 0 10px 30px rgba(0, 0, 0, 0.28);
 }
 
 .map-box {
   margin-top: 12px;
-  border: 1px dashed rgba(210,196,166,0.46);
+  border: 1px dashed rgba(196,214,226,0.46);
   min-height: 220px;
   position: relative;
   background:
@@ -207,7 +208,7 @@ th { font-weight: 600; color: #e8d7b2; }
     linear-gradient(0deg, rgba(0, 0, 0, 0.28), transparent 25%);
 }
 
-.line { position: absolute; background: rgba(232,215,178,0.5); }
+.line { position: absolute; background: rgba(220,234,242,0.5); }
 .horizontal { top: 48%; left: 7%; width: 86%; height: 2px; }
 .vertical { top: 18%; left: 52%; width: 2px; height: 64%; }
 
@@ -216,7 +217,7 @@ th { font-weight: 600; color: #e8d7b2; }
   font-size: 0.88rem;
   background: rgba(0,0,0,0.45);
   padding: 2px 8px;
-  border: 1px solid rgba(210,196,166,0.35);
+  border: 1px solid rgba(196,214,226,0.35);
 }
 
 .gate { top: 16%; left: 10%; }
@@ -233,7 +234,7 @@ th { font-weight: 600; color: #e8d7b2; }
 }
 
 .legend span {
-  border: 1px solid rgba(210,196,166,0.18);
+  border: 1px solid rgba(196,214,226,0.18);
   background: rgba(0,0,0,0.24);
   padding: 8px 10px;
 }
@@ -242,22 +243,34 @@ footer {
   border-top: 1px solid var(--line);
   text-align: center;
   padding: 20px 16px 40px;
-  color: rgba(210,196,166,0.85);
+  color: rgba(196,214,226,0.85);
   font-size: 0.92rem;
 }
 
-/* 2026-12-18 濃霧 */
-.fog-layer {
+/* 2026-12-19 降霜 */
+.frost-layer {
   position: fixed;
-  inset: -10% -30%;
+  inset: 0;
   pointer-events: none;
   z-index: 5;
   background:
-    radial-gradient(ellipse 40% 18% at 30% 60%, rgba(170, 178, 180, 0.09), transparent 70%),
-    radial-gradient(ellipse 50% 22% at 75% 35%, rgba(170, 178, 180, 0.07), transparent 70%),
-    radial-gradient(ellipse 35% 15% at 55% 90%, rgba(170, 178, 180, 0.08), transparent 70%);
-  animation: fogDrift 38s ease-in-out infinite alternate;
+    radial-gradient(ellipse 120% 90% at 50% 50%, transparent 62%, rgba(210, 228, 238, 0.10) 88%, rgba(225, 238, 245, 0.18) 100%),
+    repeating-radial-gradient(circle at 20% 30%, transparent 0 7px, rgba(235, 245, 250, 0.035) 8px, transparent 9px);
+  animation: frostBreath 14s ease-in-out infinite alternate;
 }
+
+.panel { border-top-color: rgba(226, 238, 245, 0.55); }
+
+h2 { letter-spacing: 0.08em; }
+
+.lostfound dl { margin: 0; }
+.lostfound dl > div {
+  padding: 8px 0;
+  border-bottom: 1px dotted var(--line);
+}
+.lostfound dt { font-size: 0.95rem; color: #eef4f7; }
+.lostfound dd { margin: 2px 0 0; font-size: 0.84rem; color: var(--accent-soft); }
+.lostfound dd.done { color: #e3a9a3; text-decoration: line-through; text-decoration-color: rgba(227,169,163,0.6); }
 
 #notice-list li { margin-bottom: 8px; }
 
@@ -313,9 +326,9 @@ footer {
 
 .home3 { animation: platformDrift 11s ease-in-out infinite alternate; }
 
-@keyframes fogDrift {
-  from { transform: translateX(-6%); }
-  to { transform: translateX(6%); }
+@keyframes frostBreath {
+  from { opacity: 0.7; }
+  to { opacity: 1; }
 }
 
 @keyframes platformDrift {
@@ -324,7 +337,7 @@ footer {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .fog-layer, .home3, .film-grain, h1 { animation: none; }
+  .frost-layer, .home3, .film-grain, h1 { animation: none; }
 }
 
 @keyframes flicker {
@@ -348,6 +361,7 @@ footer {
   .notice,
   .timetable,
   .oplog,
+  .lostfound,
   .archive,
   .map { grid-column: span 12; }
 
