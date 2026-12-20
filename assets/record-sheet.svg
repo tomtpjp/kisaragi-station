@@ -1,5 +1,5 @@
 <svg width="900" height="620" viewBox="0 0 900 620" fill="none" xmlns="http://www.w3.org/2000/svg">
-  <!-- 駅務室で一枚増えていた記録用紙（写し）。2026-12-20 掲示 -->
+  <!-- 駅務室で一枚増えていた記録用紙（写し）。2026-12-20 掲示、12-21 差し替え（最終行の時刻が判読可能に・一行増加） -->
   <defs>
     <linearGradient id="p" x1="450" y1="0" x2="450" y2="620" gradientUnits="userSpaceOnUse">
       <stop stop-color="#EDE6D6"/>
@@ -37,10 +37,12 @@
       <text x="218" y="280" font-size="22">999M 停車。降車 1名。手袋をしている。</text>
       <text x="118" y="330" font-size="22">02:40</text>
       <text x="218" y="330" font-size="22">ベンチの雪の無いところに座る。</text>
-      <text x="118" y="380" font-size="22" opacity="0.75">0?:??</text>
-      <text x="218" y="380" font-size="22" opacity="0.75">3番ホーム、足跡 復路</text>
+      <text x="118" y="380" font-size="22" opacity="0.85">04:37</text>
+      <text x="218" y="380" font-size="22" opacity="0.85">3番ホーム、足跡 復路。ベンチの前で止まる。</text>
+      <text x="118" y="430" font-size="21" opacity="0.45">  :  </text>
+      <text x="218" y="430" font-size="21" opacity="0.45">手袋（左）受取。12月25日。</text>
     </g>
-    <ellipse cx="520" cy="420" rx="210" ry="46" fill="#5C6A7A" opacity="0.28" filter="url(#blot)"/>
+    <ellipse cx="560" cy="470" rx="230" ry="40" fill="#5C6A7A" opacity="0.28" filter="url(#blot)"/>
     <text x="760" y="566" text-anchor="end" font-family="serif" font-size="14" fill="#7A6E60">様式 KSR-13</text>
   </g>
 </svg>
