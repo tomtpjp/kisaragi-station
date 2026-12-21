@@ -4,172 +4,174 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>きさらぎ駅 公式案内</title>
-  <meta name="description" content="きさらぎ駅の架空公式ホームページ。時刻表、お知らせ、駅構内図をご案内します。">
-  <link rel="stylesheet" href="styles.css?v=20261221">
+  <meta name="description" content="きさらぎ駅の架空公式ホームページ。発車案内、運行記録、お知らせをご案内します。">
+  <link rel="stylesheet" href="styles.css?v=20261222">
 </head>
 <body>
-  <div class="film-grain" aria-hidden="true"></div>
-  <div class="star-layer" aria-hidden="true"></div>
-
-  <header class="hero">
-    <p class="station-code">KT-00 / Unknown Line</p>
-    <h1>きさらぎ駅</h1>
-    <p class="subtitle">雪はやみました。当駅は通常どおり営業しております。お帰りの際は、来た道をお戻りください。</p>
-    <div class="hero-frame">
-      <!-- AUTO_HERO_START -->
-      <img src="assets/generated-hero.svg?v=20261221" alt="雪のやんだ星空の下の3番ホーム。低い位置から撮影。積もった雪の上に、ホームの奥から手前のベンチへ戻ってくる足跡が一列続き、ベンチの前で両足が揃って止まっている。ベンチの座面は中央だけ雪がなく、左端の手袋は雪が払われている。線路の遠くに赤い信号が一つ">
-      <div class="hero-caption">
-        <span>構内記録写真 / 3番ホーム（降雪やむ・積雪10cm・足跡 復路）</span>
-        <span>記録時刻 2026/12/21 04:20</span>
+  <!-- 2026-12-22 冬至: 発車標 → 二枚の運行記録 → 写真／点呼簿 → 縦書きの告知 → お預かり棚 → 過去の掲示（畳む） -->
+  <header class="board">
+    <div class="board-inner">
+      <div class="board-head">
+        <h1>きさらぎ駅</h1>
+        <p>3番ホーム 発車ご案内 <span>KT-00</span></p>
       </div>
-      <!-- AUTO_HERO_END -->
+      <table>
+        <caption class="vh">下り列車の発車案内</caption>
+        <thead><tr><th>種別</th><th>列車</th><th>発車</th><th>行先</th><th>ご案内</th></tr></thead>
+        <tbody>
+          <tr><td>普通</td><td>721M</td><td>22:41</td><td>比奈</td><td class="g">定刻</td></tr>
+          <tr><td>普通</td><td>743M</td><td>23:17</td><td>比奈</td><td class="g">定刻</td></tr>
+          <tr><td class="r">最終</td><td>777M</td><td>23:58</td><td>比奈</td><td>一席 空けております</td></tr>
+          <tr><td>回送</td><td>000M</td><td>00:00</td><td>終点</td><td>停車しません</td></tr>
+          <tr><td class="r">特別</td><td>999M</td><td>25:00</td><td>――</td><td>手をお振りになりませんよう</td></tr>
+        </tbody>
+      </table>
+      <p class="board-msg">本日は冬至です。夜が明けるまで、しばらくお待ちください。</p>
     </div>
   </header>
 
-  <main class="container layout-starlit">
-    <section class="panel notice">
-      <h2>お知らせ</h2>
-      <ul id="notice-list">
-        <!-- AUTO_NOTICE_START -->
-        <li class="new"><span class="date">2026/12/21</span>雪は0時40分ごろにやみました。積雪は約10cmです。今朝、3番ホームの奥からベンチへ戻ってくる足跡が一列確認されました。ベンチの前で両足が揃って止まっており、そこから先の足跡はございません。</li>
-        <li class="new"><span class="date">2026/12/21</span>昨夜の 999M は、当駅に停車いたしました。お降りになったお客さまは1名で、両手に手袋をされていたとの報告がございます。当駅でお預かりしている手袋（左）は、引き続きベンチの上にございます。</li>
-        <li class="new"><span class="date">2026/12/21</span>明日12月22日は冬至です。一年でもっとも夜の長い日となりますため、夜間の運行記録が一枚では足りない場合がございます。用紙が増えていても、お手を触れないでください。</li>
-        <li><span class="date">2026/12/20</span>3番ホームのベンチは、座面の中央だけ雪が積もっておりません。お掛けになる際は、端の席をご利用ください。</li>
-        <li>構内時計が停止している場合は、係員の指示に従ってください。</li>
-        <!-- AUTO_NOTICE_END -->
+  <main>
+    <section class="sheets" aria-labelledby="sheets-title">
+      <div class="sheets-intro">
+        <h2 id="sheets-title">昨夜の運行記録は、二枚ございます</h2>
+        <p>冬至を待たずに、用紙が一枚増えておりました。一枚目は当直の係員が記入したものです。二枚目は、一枚目の下に重なっておりました。</p>
+      </div>
+
+      <div class="pair">
+        <article class="sheet first" aria-labelledby="s1">
+          <h3 id="s1">運行記録 <small>一枚目</small></h3>
+          <p class="meta">12月21日 夜間 ／ 晴れ ／ −8℃ ／ 記録者 当直</p>
+          <ol>
+            <li><time>23:58</time><span>777M 発車。乗車 0名。</span></li>
+            <li><time>25:00</time><span>999M 通過。停車せず。</span></li>
+            <li><time>02:40</time><span>構内時計 停止。昨夜と同じ時刻。</span></li>
+            <li class="blank"><time>--:--</time><span>（記入なし）</span></li>
+            <li class="blank"><time>--:--</time><span>（記入なし）</span></li>
+            <li><time>04:37</time><span>構内時計 再始動。ベンチに柚子が 1個。異状なし。</span></li>
+          </ol>
+          <p class="form-no">様式 KSR-13</p>
+        </article>
+
+        <article class="sheet second" aria-labelledby="s2">
+          <h3 id="s2">運行記録 <small>二枚目</small></h3>
+          <p class="meta">12月21日 夜間 ／ 晴れ ／ さむい ／ 記録者 <span class="void"></span></p>
+          <ol>
+            <li><time>23:58</time><span>777M 発車。窓ぎわの席が一つ空いている。</span></li>
+            <li><time>25:00</time><span>999M 通過。中から手を振られる。</span></li>
+            <li><time>02:40</time><span>時計が止まったので、ベンチに座る。</span></li>
+            <li><time>02:40</time><span>駅務室の窓に、係の方が二人。</span></li>
+            <li><time>02:40</time><span>一人が柚子を持ってきてくれる。あたたかい。もう一人は、窓から動かない。</span></li>
+            <li><time>04:37</time><span>時計が動いたので、奥へ戻る。</span></li>
+          </ol>
+          <p class="faint">あと三日。</p>
+          <p class="form-no">様式 KSR-13</p>
+        </article>
+      </div>
+      <p class="sheets-note">※ 昨夜の当直は 1名です。柚子をお渡しした記録はございません。</p>
+    </section>
+
+    <section class="evidence">
+      <figure>
+        <img src="assets/generated-hero.svg?v=20261222" width="1200" height="780" alt="星空の未明、3番ホームの奥から駅の方を振り返った写真。雪の上の足跡が、遠くのベンチから手前へ続いている。ベンチには線路を向いて座る人影と、小さな黄色い実。右手前の駅務室の窓には明かりがつき、制帽の人影が二つ、こちらを向いて並んでいる">
+        <figcaption>
+          <strong>駅務室のカメラに残っていた一枚</strong>
+          3番ホームの奥から撮影。撮影者、撮影時刻は不明です。室内の時計は 2時40分を指しております。奥へ戻る足跡が、お掛けの方より先に写っております。
+        </figcaption>
+      </figure>
+
+      <div class="rollcall">
+        <h2>当直点呼簿</h2>
+        <table>
+          <thead><tr><th>夜</th><th>出勤</th><th>退勤</th></tr></thead>
+          <tbody>
+            <tr><td>12月18日</td><td>1名</td><td>1名</td></tr>
+            <tr><td>12月19日</td><td>1名</td><td>1名</td></tr>
+            <tr><td>12月20日</td><td>1名</td><td>1名</td></tr>
+            <tr class="odd"><td>12月21日</td><td>1名</td><td><s>1名</s> <b>2名</b></td></tr>
+            <tr><td>12月22日</td><td>2名</td><td></td></tr>
+          </tbody>
+        </table>
+        <p>退勤欄の訂正印は、当直の係員のものです。本人は押した覚えがないと申しております。</p>
+        <div class="reply">
+          <h3>比奈駅からの回答</h3>
+          <p>「きさらぎ駅さんの夜勤は、以前からお二人と伺っております。いつも電話に出られるのは、もうお一方のほうです。」</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="nightbar" aria-labelledby="night-title">
+      <h2 id="night-title">昨夜の長さ</h2>
+      <div class="bar" role="img" aria-label="日の入り16時32分から日の出6時48分まで。2時40分から4時37分までは時計が止まっていた時間">
+        <i class="stop"></i>
+        <span class="t0">16:32<br>日の入り</span><span class="t1">02:40<br>停止</span><span class="t2">04:37<br>再始動</span><span class="t3">06:48<br>日の出</span>
+      </div>
+      <p>暦の上では 14時間16分です。時計の止まっていた 1時間57分は、どちらの日にも含めておりません。</p>
+    </section>
+
+    <section class="posters" aria-labelledby="posters-title">
+      <h2 id="posters-title">お知らせ</h2>
+      <div class="hang">
+        <article>
+          <h3>冬至の夜について</h3>
+          <p>今夜は一年でもっとも長い夜です。運行記録の用紙は、はじめから二枚ご用意いたします。一枚は駅務室に、もう一枚は白紙のままベンチに置いてまいります。</p>
+          <p class="d">十二月二十二日</p>
+        </article>
+        <article class="yuzu">
+          <h3>柚子をお配りします</h3>
+          <p>改札口にて、お一人さま一個ずつお渡しします。すでにお持ちの方は、どなたから受け取られたかを係員にお知らせください。</p>
+          <p class="d">十二月二十二日</p>
+        </article>
+        <article>
+          <h3>窓口のご利用について</h3>
+          <p>駅務室の窓に係員が二名見える場合は、手前の係員にお声がけください。奥の係員は、お答えできないことがございます。</p>
+          <p class="d">十二月二十二日</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="shelf" aria-labelledby="shelf-title">
+      <h2 id="shelf-title">お預かり棚</h2>
+      <ul>
+        <li>
+          <svg viewBox="0 0 120 90" aria-hidden="true"><path d="M40 82V50L27 38q-5-7 3-9l14 9V16q1-6 6-5 4 0 5 5v17l1-23q2-6 7-5 4 1 4 6v22l4-19q2-5 6-4 5 1 4 7l-3 19 4-9q3-4 7-2 4 2 2 8L79 60v22z" fill="#59616E"/><path d="M40 72h39" stroke="#3C434E" stroke-width="3"/></svg>
+          <h3>手袋（左）</h3><p>ベンチから棚へお移ししましたが、朝にはベンチへ戻っておりました。</p><b>期限 あと三日</b>
+        </li>
+        <li>
+          <svg viewBox="0 0 120 90" aria-hidden="true"><g transform="rotate(-5 60 45)"><path d="M18 24h84v42H18z" fill="#C9B79A"/><path d="M18 31h84M18 59h84" stroke="#8C6F56"/><text x="60" y="50" text-anchor="middle" font-size="14" font-family="serif" fill="#3A2C22">比奈ゆき</text></g></svg>
+          <h3>乗車券（比奈ゆき）</h3><p>日付は「12.25」で乾きました。列車名の欄は、まだ湿っております。</p><b>改札口にて保管</b>
+        </li>
+        <li>
+          <svg viewBox="0 0 120 90" aria-hidden="true"><ellipse cx="60" cy="80" rx="30" ry="4" opacity=".25"/><circle cx="60" cy="50" r="30" fill="#E5B52C"/><path d="M38 42q8-17 24-18" stroke="#F8DE86" stroke-width="5" stroke-linecap="round" fill="none"/><path d="M60 22l-2-8" stroke="#5B4A20" stroke-width="4"/><path d="M59 17q15-13 27-4-12 11-27 4" fill="#4E6A3A"/></svg>
+          <h3>柚子 1個</h3><p>ベンチの中央にございました。気温−8℃の中、お預かりした時点で温かいままでした。</p><b>本日 追加</b>
+        </li>
       </ul>
-      <p class="panel-note">晴れた夜は足音がよく響きます。ご自分の足音が一歩ぶん遅れて聞こえた場合は、立ち止まらずにお進みください。</p>
-      <p class="auto-updated">最終自動更新: <time id="last-updated" datetime="2026-12-21T04:41:00+09:00">2026/12/21 04:41</time></p>
     </section>
 
-    <section class="panel timetable">
-      <h2>時刻表（下り）</h2>
-      <table>
-        <thead>
-          <tr>
-            <th>列車</th>
-            <th>発車</th>
-            <th>行先</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr>
-            <td>普通 721M</td>
-            <td>22:41</td>
-            <td>比奈</td>
-          </tr>
-          <tr>
-            <td>普通 743M</td>
-            <td>23:17</td>
-            <td>比奈</td>
-          </tr>
-          <tr class="delayed">
-            <td>最終 777M</td>
-            <td>23:58</td>
-            <td>比奈（照会中・乗車1名）</td>
-          </tr>
-          <tr>
-            <td>回送 801M</td>
-            <td>--:--</td>
-            <td>記録なし</td>
-          </tr>
-          <tr>
-            <td>回送 000M</td>
-            <td>00:00</td>
-            <td>終点（停車なし）</td>
-          </tr>
-          <tr>
-            <td>臨時 XM-0</td>
-            <td>--:--</td>
-            <td>不明</td>
-          </tr>
-          <tr>
-            <td>特別 999M</td>
-            <td>25:00</td>
-            <td>当駅止まり（12/20 停車）</td>
-          </tr>
-        </tbody>
-      </table>
-      <p class="panel-note">※ 999M は12月20日夜間、記録用紙の記載どおり停車いたしました。今後の停車は未定です。</p>
-    </section>
-
-    <section class="panel sheet">
-      <div class="sheet-image">
-        <img src="assets/record-sheet.svg?v=20261221" alt="罫線入りの運行記録用紙。日付欄に青いインクの手書きで「12月20日 夜間」。23時58分777M乗車1名、25時999M停車・降車1名・手袋をしている、2時40分ベンチの雪の無いところに座る、と書かれ、4時37分3番ホーム足跡復路・ベンチの前で止まる、と書かれ、今朝はその下に薄いインクで「手袋（左）受取。12月25日。」の一行が増えている">
+    <details class="past">
+      <summary>過去の掲示・構内のご案内</summary>
+      <div class="past-in">
+        <div>
+          <img src="assets/record-sheet.svg?v=20261221" alt="12月20日夜間の記録用紙。最下行に薄いインクで、手袋（左）受取、12月25日、とある">
+          <p>12月20日の用紙です。掲示は終了いたしました。最下行の「12月25日」だけ、インクが濃くなっております。</p>
+        </div>
+        <div>
+          <img src="assets/kisaragi-notice.svg" alt="深夜巡回のお知らせの古い掲示物">
+          <p>掲示番号 KSR-13。今朝は「22」に見えました。係員 1名は「23」と読んでおります。</p>
+        </div>
+        <ul>
+          <li>左手の通路は、深夜0時以降ご利用いただけません。</li>
+          <li>待合室への入室は、22時以降禁止です。</li>
+          <li>B出口は長期閉鎖中です。奥の通路は現在封鎖されています。</li>
+          <li>公衆電話は現在ご利用いただけません。呼び出し音が鳴った場合も同様です。</li>
+        </ul>
       </div>
-      <div class="sheet-copy">
-        <h2>掲示：記録用紙（写し）</h2>
-        <p>12月18日の夜から駅務室の控えに紛れていた用紙です。昨夜（12月20日 夜間）、ここに書かれていたことは、ほぼすべて記載どおりに起きました。</p>
-        <p>にじんで読めなかった最終行の時刻は、今朝になって「04:37」と読めるようになりました。また、その下に一行、昨日はなかった薄いインクの書き込みが増えています。</p>
-        <p class="sheet-warn">「手袋（左）受取。12月25日。」—— 手袋（左）の保管期限の日付です。</p>
-        <p class="panel-note">※ 当駅はこの用紙の内容を予定として扱いません。手袋（左）の受取に来られた方には、通常どおりご署名をお願いいたします。</p>
-      </div>
-    </section>
-
-    <section class="panel oplog">
-      <h2>運行記録</h2>
-      <p class="oplog-head">2026/12/20 夜間 ／ 天候: 雪のち晴れ ／ 気温: −5℃ ／ 記録者: 駅務室</p>
-      <ol>
-        <li><time>23:58</time>最終 777M、定刻に発車。乗車 1名。改札の通過記録はありません。</li>
-        <li><time>00:00</time>回送 000M、通過。</li>
-        <li><time>00:40</time>雪やむ。星が見えはじめる。</li>
-        <li><time>25:00</time>特別 999M、3番ホームに停車。降車 1名。両手に手袋。</li>
-        <li><time>02:40</time>降車された方が、ベンチの雪の無いところに座る。声をかける前に構内時計が止まる。</li>
-        <li><time>04:20</time>ベンチは空。奥から戻る足跡が、ベンチの前で止まっているのを撮影。</li>
-      </ol>
-      <p class="panel-note">※ 構内時計は04:37に再び動き出しました。止まっていた間の記録はありません。</p>
-    </section>
-
-    <section class="panel lostfound">
-      <h2>落とし物案内</h2>
-      <dl>
-        <div><dt>手袋（灰・左手）</dt><dd>3番ホーム ベンチ左端 ／ 今朝、上の雪だけが払われていました。保管期限 12月25日</dd></div>
-        <div><dt>手袋（灰・右手）</dt><dd class="done">受取済 ／ 署名なし</dd></div>
-        <div><dt>乗車券（比奈ゆき）</dt><dd>改札口 ／ 日付欄の「12.2」の続きは、乾くと「5」に見えます</dd></div>
-        <div><dt>記録用紙 1枚</dt><dd class="moved">掲示中 ／ 上記「記録用紙（写し）」をご覧ください</dd></div>
-      </dl>
-      <p class="panel-note">保管期間は7日間です。期間を過ぎたものは、元の場所へお返しします。受取のご予定がある方は、当日の夜間にお越しください。</p>
-    </section>
-
-    <section class="panel map">
-      <h2>構内図</h2>
-      <p>改札を出て左手の通路は、深夜0時以降ご利用いただけません。霧が晴れても、3番線の位置は図と異なる場合があります。積雪時、ホームの奥から戻る足跡は、ベンチより手前には残りません。</p>
-      <div class="map-box" role="img" aria-label="古い駅構内図">
-        <div class="line horizontal"></div>
-        <div class="line vertical"></div>
-        <span class="tag gate">改札</span>
-        <span class="tag home1">1番線</span>
-        <span class="tag home2">2番線</span>
-        <span class="tag home3">3番線</span>
-      </div>
-      <div class="legend">
-        <span>改札口は1か所のみ</span>
-        <span>公衆電話は現在ご利用いただけません</span>
-        <span>非常灯が点滅した場合はホーム中央へ</span>
-        <span>待合室への入室は22時以降禁止です。</span>
-        <span>B出口は長期閉鎖中です。</span>
-        <span>奥の通路は現在封鎖されています。</span>
-      </div>
-    </section>
-
-    <section class="panel archive">
-      <div class="archive-copy">
-        <h2>駅務掲示</h2>
-        <p>旧駅舎から移設した掲示板です。霜で紙が縮み、掲示番号の「13」が、今朝は「21」に見えました。この数日、掲示番号は日付と同じ数字に見えています。12月25日に何に見えるかは、記録いたしません。増えていた記録用紙の右下にも、同じ「KSR-13」が印刷されています。</p>
-        <p class="archive-meta">掲示番号: KSR-13 / 保存状態: 良好ではありません</p>
-      </div>
-      <div class="archive-image">
-        <img src="assets/kisaragi-notice.svg" alt="きさらぎ駅の古い掲示物を模した案内画像">
-      </div>
-    </section>
+    </details>
   </main>
 
   <footer>
-    <p>きさらぎ駅 駅務室</p>
-    <p>※ 駅係員が不在の場合、ホーム内放送は繰り返されます。</p>
-    <p>※ 夜間の構内撮影はお控えください。記録写真は駅務室が撮影しております。</p>
-    <p>※ 帰りの足跡がベンチで止まっている場合は、ベンチにお掛けにならないでください。</p>
-    <p>※ 最終案内後、駅務室への連絡はできません。</p>
+    <p>きさらぎ駅 駅務室（当直 <s>1名</s> 2名）</p>
+    <p>夜が明けない場合は、窓口までお申し出ください。</p>
+    <p class="auto-updated">最終自動更新: <time id="last-updated" datetime="2026-12-22T04:40:00+09:00">2026/12/22 04:40</time></p>
   </footer>
 </body>
 </html>
