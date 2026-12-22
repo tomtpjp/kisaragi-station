@@ -1,6 +1,6 @@
 # きさらぎ駅 (GitHub Pages + 定時自動更新)
 
-このサイトは GitHub Pages（`main` ブランチのルートから配信）で公開し、Claude の予定タスクが毎日、新しい文章・レイアウト・画像を自分で作って更新します。手順は `prompts/daily-update.md` を参照してください。
+このサイトは GitHub Pages（`main` ブランチのルートから配信）で公開し、Claude の予定タスクが毎日、新しい文章・レイアウト・画像を自分で作って更新します。手順と品質の基準は `prompts/daily-update.md`、写真の撮り方は `tools/render/README.md` を参照してください。
 
 （以前は GitHub Actions で更新していましたが、ワークフローは削除しました。以下の 3〜5 は当時の手順です。）
 

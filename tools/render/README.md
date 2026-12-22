@@ -1,0 +1,19 @@
+# 記録写真の撮り方（Blender / Cycles）
+
+SVG の手描きではなく、3D の情景を組んで実際に光を計算し、写真として書き出す。
+
+```bash
+# 準備（毎回の環境で最初に一度。約1分）
+uv venv -q --python 3.13 /tmp/bv && uv pip install -q --python /tmp/bv/bin/python bpy numpy pillow fonttools brotli
+
+cd tools/render
+KSR_DRAFT=1 /tmp/bv/bin/python scene.py /tmp/draft.png    # 下見（約30秒）。構図と光が決まるまで繰り返す
+/tmp/bv/bin/python scene.py /tmp/full.png                 # 本番（1600×1040、数分）。タイムアウトに注意し、裏で動かす
+/tmp/bv/bin/python finish.py /tmp/full.png ../../assets/hero.webp   # 現像（にじみ・周辺減光・粒子）
+```
+
+- `kisaragi3d.py` … 部品集（材質、ガラス、雪面と足跡、星空、人影、映り込みだけに写る人、灯り、カメラ）
+- `platform_train.py` … 雪の3番ホームと停車中の 777M（屋外の手本）
+- `train_interior.py` … 777M の車内（屋内の手本）
+
+新しい場面は手本をコピーして作る。新しい部品（駅務室、改札、ベンチなど）は `kisaragi3d.py` に関数として足し、翌日以降も使えるようにする。
