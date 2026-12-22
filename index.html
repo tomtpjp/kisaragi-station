@@ -4,174 +4,122 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>きさらぎ駅 公式案内</title>
-  <meta name="description" content="きさらぎ駅の架空公式ホームページ。発車案内、運行記録、お知らせをご案内します。">
-  <link rel="stylesheet" href="styles.css?v=20261222">
+  <meta name="description" content="きさらぎ駅の架空公式ホームページ。12月25日の列車、構内電話の通話記録、お知らせをご案内します。">
+  <link rel="stylesheet" href="styles.css?v=20261223">
 </head>
 <body>
-  <!-- 2026-12-22 冬至: 発車標 → 二枚の運行記録 → 写真／点呼簿 → 縦書きの告知 → お預かり棚 → 過去の掲示（畳む） -->
-  <header class="board">
-    <div class="board-inner">
-      <div class="board-head">
-        <h1>きさらぎ駅</h1>
-        <p>3番ホーム 発車ご案内 <span>KT-00</span></p>
-      </div>
-      <table>
-        <caption class="vh">下り列車の発車案内</caption>
-        <thead><tr><th>種別</th><th>列車</th><th>発車</th><th>行先</th><th>ご案内</th></tr></thead>
-        <tbody>
-          <tr><td>普通</td><td>721M</td><td>22:41</td><td>比奈</td><td class="g">定刻</td></tr>
-          <tr><td>普通</td><td>743M</td><td>23:17</td><td>比奈</td><td class="g">定刻</td></tr>
-          <tr><td class="r">最終</td><td>777M</td><td>23:58</td><td>比奈</td><td>一席 空けております</td></tr>
-          <tr><td>回送</td><td>000M</td><td>00:00</td><td>終点</td><td>停車しません</td></tr>
-          <tr><td class="r">特別</td><td>999M</td><td>25:00</td><td>――</td><td>手をお振りになりませんよう</td></tr>
-        </tbody>
-      </table>
-      <p class="board-msg">本日は冬至です。夜が明けるまで、しばらくお待ちください。</p>
+  <!-- 2026-12-23: 乗車券（タイトル） → 座席表（左の縦長の欄）｜車内写真・通話記録・二つの証言・お知らせ・発車時刻（右） -->
+  <header class="ticket">
+    <div class="main-part">
+      <p class="kind">普通乗車券 <span>改札口にて保管中</span></p>
+      <h1>きさらぎ駅 <span aria-hidden="true">→</span><span class="vh">から</span> 比奈</h1>
+      <dl>
+        <div><dt>日付</dt><dd>12.25</dd></div>
+        <div><dt>列車</dt><dd class="wet">777M</dd></div>
+        <div><dt>号車</dt><dd>3</dd></div>
+        <div><dt>座席</dt><dd class="wet">7A</dd></div>
+      </dl>
+    </div>
+    <div class="stub">
+      <p>お名前</p>
+      <p class="name"><span class="vh">空欄</span></p>
+      <p>列車名の欄が、今朝乾きました。お名前の欄は、これから湿るものと思われます。</p>
     </div>
   </header>
 
   <main>
-    <section class="sheets" aria-labelledby="sheets-title">
-      <div class="sheets-intro">
-        <h2 id="sheets-title">昨夜の運行記録は、二枚ございます</h2>
-        <p>冬至を待たずに、用紙が一枚増えておりました。一枚目は当直の係員が記入したものです。二枚目は、一枚目の下に重なっておりました。</p>
+    <aside class="car" aria-labelledby="car-title">
+      <h2 id="car-title">ベンチに置いた用紙</h2>
+      <p>昨夜、白紙のままベンチに置いた運行記録の用紙です。今朝、座席表になっておりました。</p>
+      <div class="plan" role="img" aria-label="777M 3号車の座席表。48席のうち47席にばつ印があり、7番Aの窓側の席だけが空いて丸で囲まれている">
+        <p>777M ３号車</p>
+        <div class="row"><b>×</b><b>×</b><i>1</i><b>×</b><b>×</b></div><div class="row"><b>×</b><b>×</b><i>2</i><b>×</b><b>×</b></div><div class="row"><b>×</b><b>×</b><i>3</i><b>×</b><b>×</b></div><div class="row"><b>×</b><b>×</b><i>4</i><b>×</b><b>×</b></div><div class="row"><b>×</b><b>×</b><i>5</i><b>×</b><b>×</b></div><div class="row"><b>×</b><b>×</b><i>6</i><b>×</b><b>×</b></div><div class="door">乗降口</div><div class="row"><b class="open">7A</b><b>×</b><i>7</i><b>×</b><b>×</b></div><div class="row"><b>×</b><b>×</b><i>8</i><b>×</b><b>×</b></div><div class="row"><b>×</b><b>×</b><i>9</i><b>×</b><b>×</b></div><div class="row"><b>×</b><b>×</b><i>10</i><b>×</b><b>×</b></div><div class="row"><b>×</b><b>×</b><i>11</i><b>×</b><b>×</b></div><div class="row"><b>×</b><b>×</b><i>12</i><b>×</b><b>×</b></div>
+        <p class="hand">あと二日。</p>
       </div>
+      <p class="count">ご着席 47名／空席 1</p>
+      <p>当駅からご乗車になった方の記録は、1名さま分しかございません。</p>
+    </aside>
 
-      <div class="pair">
-        <article class="sheet first" aria-labelledby="s1">
-          <h3 id="s1">運行記録 <small>一枚目</small></h3>
-          <p class="meta">12月21日 夜間 ／ 晴れ ／ −8℃ ／ 記録者 当直</p>
-          <ol>
-            <li><time>23:58</time><span>777M 発車。乗車 0名。</span></li>
-            <li><time>25:00</time><span>999M 通過。停車せず。</span></li>
-            <li><time>02:40</time><span>構内時計 停止。昨夜と同じ時刻。</span></li>
-            <li class="blank"><time>--:--</time><span>（記入なし）</span></li>
-            <li class="blank"><time>--:--</time><span>（記入なし）</span></li>
-            <li><time>04:37</time><span>構内時計 再始動。ベンチに柚子が 1個。異状なし。</span></li>
-          </ol>
-          <p class="form-no">様式 KSR-13</p>
-        </article>
-
-        <article class="sheet second" aria-labelledby="s2">
-          <h3 id="s2">運行記録 <small>二枚目</small></h3>
-          <p class="meta">12月21日 夜間 ／ 晴れ ／ さむい ／ 記録者 <span class="void"></span></p>
-          <ol>
-            <li><time>23:58</time><span>777M 発車。窓ぎわの席が一つ空いている。</span></li>
-            <li><time>25:00</time><span>999M 通過。中から手を振られる。</span></li>
-            <li><time>02:40</time><span>時計が止まったので、ベンチに座る。</span></li>
-            <li><time>02:40</time><span>駅務室の窓に、係の方が二人。</span></li>
-            <li><time>02:40</time><span>一人が柚子を持ってきてくれる。あたたかい。もう一人は、窓から動かない。</span></li>
-            <li><time>04:37</time><span>時計が動いたので、奥へ戻る。</span></li>
-          </ol>
-          <p class="faint">あと三日。</p>
-          <p class="form-no">様式 KSR-13</p>
-        </article>
-      </div>
-      <p class="sheets-note">※ 昨夜の当直は 1名です。柚子をお渡しした記録はございません。</p>
-    </section>
-
-    <section class="evidence">
+    <div class="aisle">
       <figure>
-        <img src="assets/generated-hero.svg?v=20261222" width="1200" height="780" alt="星空の未明、3番ホームの奥から駅の方を振り返った写真。雪の上の足跡が、遠くのベンチから手前へ続いている。ベンチには線路を向いて座る人影と、小さな黄色い実。右手前の駅務室の窓には明かりがつき、制帽の人影が二つ、こちらを向いて並んでいる">
-        <figcaption>
-          <strong>駅務室のカメラに残っていた一枚</strong>
-          3番ホームの奥から撮影。撮影者、撮影時刻は不明です。室内の時計は 2時40分を指しております。奥へ戻る足跡が、お掛けの方より先に写っております。
-        </figcaption>
+        <img src="assets/generated-hero.svg?v=20261223" width="1200" height="780" alt="夜の777Mの車内。赤い座席が通路の両側に並び、どの席にも人はいない。左手前の窓側の席に柚子が一つ置かれている。暗い窓には、座席に腰掛けた大勢の人影が映っている">
+        <figcaption><strong>12月22日 23時58分、発車直前の 777M 車内</strong>満席のため、ご乗車になれるのは左手前の窓側 1席のみでした。柚子は、お席をお取りするために置かれたものと思われます。</figcaption>
       </figure>
 
-      <div class="rollcall">
-        <h2>当直点呼簿</h2>
+      <section class="call" aria-labelledby="call-title">
+        <h2 id="call-title">構内電話の通話記録</h2>
+        <p class="lead">12月23日 午前2時40分、比奈駅からの着信。時計が止まっていたため、通話時間は 0分です。</p>
+        <dl>
+          <div><dt>比奈駅</dt><dd>夜分に恐れ入ります。25日の 777M の件で。</dd></div>
+          <div class="k"><dt>当駅</dt><dd>はい。そちらには設定がないと伺っておりましたが。</dd></div>
+          <div><dt>比奈駅</dt><dd>25日だけ、ございました。到着番線も空けてあります。お一人さまで、お間違いないですか。</dd></div>
+          <div class="k"><dt>当駅</dt><dd>はい。手袋は、そろえてお持ちになります。</dd></div>
+          <div><dt>比奈駅</dt><dd>承知しました。……あの、もうお一方は。</dd></div>
+          <div class="k"><dt>当駅</dt><dd>眠っております。毎晩、この時間だけ。</dd></div>
+          <div><dt>比奈駅</dt><dd>ご本人には。</dd></div>
+          <div class="k"><dt>当駅</dt><dd>起こさないでやってください。あと二日ですから。</dd></div>
+          <div class="noise"><dt>――</dt><dd>（受話器を置く音。二回）</dd></div>
+        </dl>
+        <p class="after">当直の係員は、電話には出ていないと申しております。眠ってもいないと申しております。</p>
+      </section>
+
+      <section class="two" aria-labelledby="two-title">
+        <h2 id="two-title">12月22日 夜間の運行記録</h2>
+        <p class="lead">係員 2名の記入を並べて掲示いたします。</p>
         <table>
-          <thead><tr><th>夜</th><th>出勤</th><th>退勤</th></tr></thead>
+          <thead><tr><th>時刻</th><th>手前の係員</th><th>奥の係員</th></tr></thead>
           <tbody>
-            <tr><td>12月18日</td><td>1名</td><td>1名</td></tr>
-            <tr><td>12月19日</td><td>1名</td><td>1名</td></tr>
-            <tr><td>12月20日</td><td>1名</td><td>1名</td></tr>
-            <tr class="odd"><td>12月21日</td><td>1名</td><td><s>1名</s> <b>2名</b></td></tr>
-            <tr><td>12月22日</td><td>2名</td><td></td></tr>
+            <tr><th>23:58</th><td>777M 発車。乗車 0名。車内は無人。</td><td>777M 発車。満席。一席を残す。</td></tr>
+            <tr><th>25:00</th><td>999M 通過。手は振らなかった。</td><td>999M 通過。手を振り返す。</td></tr>
+            <tr><th>02:40</th><td>構内時計 停止。</td><td>静かになる。電話に出る。</td></tr>
+            <tr><th>04:37</th><td>構内時計 再始動。椅子に毛布が掛かっていた。</td><td>毛布を掛けて、窓へ戻る。</td></tr>
+            <tr><th>06:49</th><td>日の出。異状なし。</td><td class="none"><span class="vh">記入なし</span></td></tr>
           </tbody>
         </table>
-        <p>退勤欄の訂正印は、当直の係員のものです。本人は押した覚えがないと申しております。</p>
-        <div class="reply">
-          <h3>比奈駅からの回答</h3>
-          <p>「きさらぎ駅さんの夜勤は、以前からお二人と伺っております。いつも電話に出られるのは、もうお一方のほうです。」</p>
-        </div>
-      </div>
-    </section>
+      </section>
 
-    <section class="nightbar" aria-labelledby="night-title">
-      <h2 id="night-title">昨夜の長さ</h2>
-      <div class="bar" role="img" aria-label="日の入り16時32分から日の出6時48分まで。2時40分から4時37分までは時計が止まっていた時間">
-        <i class="stop"></i>
-        <span class="t0">16:32<br>日の入り</span><span class="t1">02:40<br>停止</span><span class="t2">04:37<br>再始動</span><span class="t3">06:48<br>日の出</span>
-      </div>
-      <p>暦の上では 14時間16分です。時計の止まっていた 1時間57分は、どちらの日にも含めておりません。</p>
-    </section>
-
-    <section class="posters" aria-labelledby="posters-title">
-      <h2 id="posters-title">お知らせ</h2>
-      <div class="hang">
+      <section class="news" aria-labelledby="news-title">
+        <h2 id="news-title">お知らせ <time datetime="2026-12-23">12月23日</time></h2>
         <article>
-          <h3>冬至の夜について</h3>
-          <p>今夜は一年でもっとも長い夜です。運行記録の用紙は、はじめから二枚ご用意いたします。一枚は駅務室に、もう一枚は白紙のままベンチに置いてまいります。</p>
-          <p class="d">十二月二十二日</p>
-        </article>
-        <article class="yuzu">
-          <h3>柚子をお配りします</h3>
-          <p>改札口にて、お一人さま一個ずつお渡しします。すでにお持ちの方は、どなたから受け取られたかを係員にお知らせください。</p>
-          <p class="d">十二月二十二日</p>
+          <h3>25日の 777M は、当駅に長めに停車いたします</h3>
+          <p>通常 30秒のところ、お一人さまがお乗りになるまで停車いたします。発車時刻の繰り下げはございません。</p>
         </article>
         <article>
-          <h3>窓口のご利用について</h3>
-          <p>駅務室の窓に係員が二名見える場合は、手前の係員にお声がけください。奥の係員は、お答えできないことがございます。</p>
-          <p class="d">十二月二十二日</p>
+          <h3>車内の空席について</h3>
+          <p>空いているように見えるお席にも、先のお客さまがいらっしゃいます。お掛けになる前に、窓をご確認ください。</p>
         </article>
-      </div>
-    </section>
+        <article>
+          <h3>手袋（左）のお預かりは 25日までです</h3>
+          <p>今朝は棚にもベンチにもございました。どちらも左手用です。片方は、まだ少し温かいようです。</p>
+        </article>
+      </section>
 
-    <section class="shelf" aria-labelledby="shelf-title">
-      <h2 id="shelf-title">お預かり棚</h2>
-      <ul>
-        <li>
-          <svg viewBox="0 0 120 90" aria-hidden="true"><path d="M40 82V50L27 38q-5-7 3-9l14 9V16q1-6 6-5 4 0 5 5v17l1-23q2-6 7-5 4 1 4 6v22l4-19q2-5 6-4 5 1 4 7l-3 19 4-9q3-4 7-2 4 2 2 8L79 60v22z" fill="#59616E"/><path d="M40 72h39" stroke="#3C434E" stroke-width="3"/></svg>
-          <h3>手袋（左）</h3><p>ベンチから棚へお移ししましたが、朝にはベンチへ戻っておりました。</p><b>期限 あと三日</b>
-        </li>
-        <li>
-          <svg viewBox="0 0 120 90" aria-hidden="true"><g transform="rotate(-5 60 45)"><path d="M18 24h84v42H18z" fill="#C9B79A"/><path d="M18 31h84M18 59h84" stroke="#8C6F56"/><text x="60" y="50" text-anchor="middle" font-size="14" font-family="serif" fill="#3A2C22">比奈ゆき</text></g></svg>
-          <h3>乗車券（比奈ゆき）</h3><p>日付は「12.25」で乾きました。列車名の欄は、まだ湿っております。</p><b>改札口にて保管</b>
-        </li>
-        <li>
-          <svg viewBox="0 0 120 90" aria-hidden="true"><ellipse cx="60" cy="80" rx="30" ry="4" opacity=".25"/><circle cx="60" cy="50" r="30" fill="#E5B52C"/><path d="M38 42q8-17 24-18" stroke="#F8DE86" stroke-width="5" stroke-linecap="round" fill="none"/><path d="M60 22l-2-8" stroke="#5B4A20" stroke-width="4"/><path d="M59 17q15-13 27-4-12 11-27 4" fill="#4E6A3A"/></svg>
-          <h3>柚子 1個</h3><p>ベンチの中央にございました。気温−8℃の中、お預かりした時点で温かいままでした。</p><b>本日 追加</b>
-        </li>
-      </ul>
-    </section>
-
-    <details class="past">
-      <summary>過去の掲示・構内のご案内</summary>
-      <div class="past-in">
-        <div>
-          <img src="assets/record-sheet.svg?v=20261221" alt="12月20日夜間の記録用紙。最下行に薄いインクで、手袋（左）受取、12月25日、とある">
-          <p>12月20日の用紙です。掲示は終了いたしました。最下行の「12月25日」だけ、インクが濃くなっております。</p>
-        </div>
-        <div>
-          <img src="assets/kisaragi-notice.svg" alt="深夜巡回のお知らせの古い掲示物">
-          <p>掲示番号 KSR-13。今朝は「22」に見えました。係員 1名は「23」と読んでおります。</p>
-        </div>
+      <section class="times" aria-labelledby="times-title">
+        <h2 id="times-title">今夜の発車時刻</h2>
         <ul>
-          <li>左手の通路は、深夜0時以降ご利用いただけません。</li>
-          <li>待合室への入室は、22時以降禁止です。</li>
-          <li>B出口は長期閉鎖中です。奥の通路は現在封鎖されています。</li>
-          <li>公衆電話は現在ご利用いただけません。呼び出し音が鳴った場合も同様です。</li>
+          <li><b>22:41</b><span>721M 普通 比奈</span></li>
+          <li><b>23:17</b><span>743M 普通 比奈</span></li>
+          <li><b>23:58</b><span>777M 最終 比奈<br>満席（一席を除く）</span></li>
+          <li><b>00:00</b><span>000M 回送 終点<br>停車しません</span></li>
+          <li><b>25:00</b><span>999M 特別<br>通過の予定</span></li>
         </ul>
-      </div>
-    </details>
+      </section>
+    </div>
   </main>
 
   <footer>
-    <p>きさらぎ駅 駅務室（当直 <s>1名</s> 2名）</p>
-    <p>夜が明けない場合は、窓口までお申し出ください。</p>
-    <p class="auto-updated">最終自動更新: <time id="last-updated" datetime="2026-12-22T04:40:00+09:00">2026/12/22 04:40</time></p>
+    <div>
+      <p><b>きさらぎ駅 駅務室</b>（当直 2名）</p>
+      <p>お電話は、午前2時40分から 4時37分の間が比較的つながりやすくなっております。</p>
+      <p class="auto-updated">最終自動更新: <time id="last-updated" datetime="2026-12-23T04:40:00+09:00">2026/12/23 04:40</time></p>
+    </div>
+    <ul>
+      <li>左手の通路は、深夜0時以降ご利用いただけません。</li>
+      <li>待合室への入室は、22時以降禁止です。</li>
+      <li>B出口は長期閉鎖中です。</li>
+      <li>過去の掲示は撤去いたしました。画鋲は残してあります。</li>
+      <li>掲示番号 KSR-13（今朝は「23」。係員 1名は「25」と読んでおります）</li>
+    </ul>
   </footer>
 </body>
 </html>
