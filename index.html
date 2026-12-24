@@ -4,16 +4,16 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>きさらぎ駅 公式案内</title>
-  <meta name="description" content="きさらぎ駅の架空公式ホームページ。駅務室の定点写真、明日の777Mのご案内、お知らせを掲示しています。">
+  <meta name="description" content="きさらぎ駅の架空公式ホームページ。本日23時58分発の777Mのご案内、改札口の記録写真、お知らせを掲示しています。">
   <meta property="og:title" content="きさらぎ駅 公式案内">
-  <meta property="og:description" content="明日の 777M は、定刻に発車いたします。係員は起きております。">
+  <meta property="og:description" content="本日 23時58分、777M が発車いたします。お乗りになる方は、お一人です。">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://tomtpjp.github.io/kisaragi-station/">
-  <meta property="og:image" content="https://tomtpjp.github.io/kisaragi-station/assets/hero.webp?v=20261224">
+  <meta property="og:image" content="https://tomtpjp.github.io/kisaragi-station/assets/hero.webp?v=20261225">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="theme-color" content="#04060c">
-  <link rel="preload" href="assets/fonts/ksr-mincho.woff2?v=20261224" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="styles.css?v=20261224">
+  <link rel="preload" href="assets/fonts/ksr-mincho.woff2?v=20261225" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="styles.css?v=20261225">
 </head>
 <body>
   <div class="film-grain" aria-hidden="true"></div>
@@ -22,109 +22,154 @@
   <header class="hero">
     <p class="station-code">KT-00 / Unknown Line</p>
     <h1>きさらぎ駅</h1>
-    <p class="subtitle">明日の 777M は、定刻に発車いたします。係員は起きております。</p>
+    <p class="subtitle"><span data-when="before">本日 23時58分、777M が発車いたします。お乗りになる方は、お一人です。</span><span data-when="after" hidden>777M は、定刻に発車いたしました。ご乗車は 1名です。</span></p>
     <div class="hero-frame">
-      <img src="assets/hero.webp?v=20261224" width="1600" height="1040" fetchpriority="high" alt="夜の駅務室。卓上灯のともる木の机に、開いた運行記録と柚子、黒電話が置かれ、手前の椅子には毛布だけが掛かっている。柱時計は2時40分。窓の外の雪のホームに、制帽の人影がこちらを向いて立っている。右手には火の入ったストーブ">
-      <div class="hero-caption">
-        <span>構内記録写真 / 駅務室、当直の係員が「席を外していない」時刻（奥の係員が撮影）</span>
-        <span>記録時刻 2026/12/24 02:40</span>
+      <img data-when="before" src="assets/hero.webp?v=20261225" width="1600" height="1040" fetchpriority="high" alt="夜の改札口。木の柵と改札の台の向こう、雪のホームに緑とクリーム色の列車が停まり、3号車の扉がひとつだけ開いている。扉の脇に制帽の係員が立ち、改札から扉の前まで一人分の足跡が続く。台の上には灰色の手袋が二つと乗車券。柱時計は2時40分">
+      <img data-when="after" hidden loading="lazy" src="assets/hero-after.webp?v=20261225" width="1600" height="1040" alt="同じ改札口。列車も係員の姿もなく、足跡だけがホームの縁まで続いて終わっている。遠くに小さな灯がひとつ。台の上には制帽と、灰色の手袋が片方。柱時計は23時59分">
+      <div class="hero-caption" data-when="before">
+        <span>構内記録写真 / 改札口。停車位置の確認のため、一度だけ入線した 777M（奥の係員が撮影）</span>
+        <span>記録時刻 2026/12/25 02:40</span>
+      </div>
+      <div class="hero-caption" data-when="after" hidden>
+        <span>構内記録写真 / 改札口。発車のあと（奥の係員が撮影）</span>
+        <span>記録時刻 2026/12/25 23:59</span>
       </div>
     </div>
   </header>
 
   <main class="container">
+    <section class="panel today" aria-labelledby="today-title">
+      <div class="clock">
+        <svg viewBox="-110 -110 220 220" role="img" aria-label="構内時計の文字盤">
+          <circle r="104" class="rim"/><circle r="94" class="face"/>
+          <g id="ticks"></g>
+          <path id="h" class="hand" d="M-3.4 14 L-2.4 -50 L2.4 -50 L3.4 14Z" transform="rotate(80)"/>
+          <path id="m" class="hand" d="M-2.6 18 L-1.6 -78 L1.6 -78 L2.6 18Z" transform="rotate(240)"/>
+          <path id="s" class="sec" d="M0 22 L0 -82"/>
+          <circle r="5" class="hub"/>
+        </svg>
+        <p class="until" id="until">本日 23時58分発</p>
+        <p class="panel-note"><span data-when="before">発車までの時間です。時計が止まっている間も、列車は近づいております。</span><span data-when="after" hidden>この時計は、今夜から 2時40分にも停止いたしません。</span></p>
+      </div>
+      <div class="steps">
+        <h2 id="today-title">本日の次第<time class="date" datetime="2026-12-25">12月25日</time></h2>
+        <ol id="steps">
+          <li data-at="17:00"><time>17:00</time><p>3番ホームの除雪<small>改札から 3号車の扉まで、一人分の幅で行います。</small></p></li>
+          <li data-at="22:00"><time>22:00</time><p>待合室を閉めます<small>お待ちの方は、駅務室へどうぞ。椅子は二つございます。</small></p></li>
+          <li data-at="23:30"><time>23:30</time><p>改札開始<small>お一人さまに限ります。</small></p></li>
+          <li data-at="23:45"><time>23:45</time><p>お名前の確認<small>お呼びします。ご自分の名前でしたら、お返事ください。</small></p></li>
+          <li data-at="23:52"><time>23:52</time><p>777M 入線<small>扉は、3号車の一か所だけが開きます。</small></p></li>
+          <li data-at="23:58" class="dep"><time>23:58</time><p>発車<small>制帽は、改札の台にお返しください。</small></p></li>
+        </ol>
+      </div>
+    </section>
+
     <section class="panel notice" aria-labelledby="news-title">
-      <h2 id="news-title">お知らせ<time class="date" datetime="2026-12-24">2026/12/24</time></h2>
-      <article>
-        <h3>明日 25日の 777M について（前日のご案内）</h3>
-        <p>23時58分、定刻に発車いたします。お一人さまがお乗りになるまで停車しますが、これまでに遅れた記録はございません。お見送りは、係員 1名で承ります。</p>
+      <h2 id="news-title">お知らせ<time class="date" datetime="2026-12-25">2026/12/25</time></h2>
+      <article data-when="after" hidden>
+        <h3>777M は発車いたしました</h3>
+        <p>23時58分、定刻です。ご乗車は 1名、改札の通過記録もございます。お忘れ物の手袋（左手）は、当駅でお預かりしております。</p>
       </article>
       <article>
-        <h3>26日からの当直は 1名です</h3>
-        <p>窓口の時間、列車の時刻に変更はございません。当直の係員より「聞いていない」との申し出があり、本人に説明する者を探しております。</p>
+        <h3>本日のお見送りは、当直の係員が務めます</h3>
+        <p>当直の係員より「お客さまがお見えになるまで、扉の前でお待ちしたい」との申し出があり、承認いたしました。奥の係員は、改札に残ります。</p>
       </article>
       <article>
-        <h3>右手用の手袋が見つかりました</h3>
-        <p>受取済みとなっていた手袋（灰・右手）は、当直の係員の外套のポケットにございました。寸法は、合うそうです。</p>
+        <h3>特別 999M の運転を終了しました</h3>
+        <p>最終列車は昨夜 25時00分、当駅に停車いたしました。お降りの方はございません。長らくのご利用、ありがとうございました。</p>
       </article>
-      <p class="auto-updated">最終自動更新: <time id="last-updated" datetime="2026-12-24T05:15:00+09:00">2026/12/24 05:15</time></p>
+      <article data-when="before">
+        <h3>未明に列車をご覧になった方へ</h3>
+        <p>2時40分ごろの 777M は、停車位置を確かめるためのものです。ご乗車にはなれません。車内から手を振られた場合も、本日の夜までお待ちください。</p>
+      </article>
+      <p class="auto-updated">最終自動更新: <time id="last-updated" datetime="2026-12-25T05:08:00+09:00">2026/12/25 05:08</time></p>
     </section>
 
-    <section class="panel clock" aria-labelledby="clock-title">
-      <h2 id="clock-title">構内時計</h2>
-      <svg viewBox="-110 -110 220 220" role="img" aria-label="構内時計の文字盤">
-        <circle r="104" class="rim"/><circle r="94" class="face"/>
-        <g id="ticks"></g>
-        <path id="h" class="hand" d="M-3.4 14 L-2.4 -50 L2.4 -50 L3.4 14Z" transform="rotate(80)"/>
-        <path id="m" class="hand" d="M-2.6 18 L-1.6 -78 L1.6 -78 L2.6 18Z" transform="rotate(240)"/>
-        <path id="s" class="sec" d="M0 22 L0 -82"/>
-        <circle r="5" class="hub"/>
-      </svg>
-      <p class="until" id="until">明日 23時58分発</p>
-      <p class="panel-note" id="clock-note">この時計は、毎日 2時40分から 4時37分まで停止いたします。発車までの時間に、停止中の 1時間57分は含まれておりません。</p>
-    </section>
-
-    <section class="panel fixed" aria-labelledby="fixed-title">
-      <div class="fixed-photo">
-        <img class="on" src="assets/room-0239.webp?v=20261224" width="1280" height="832" alt="天井近くから見下ろした駅務室。制帽の係員が机に向かって座り、運行記録を開いている。時計は2時39分">
-        <img src="assets/room-0240.webp?v=20261224" width="1280" height="832" alt="同じ駅務室。椅子には毛布だけが掛かり、窓の外のホームに制帽の人影が立っている。時計は2時40分" aria-hidden="true">
-        <img src="assets/room-0437.webp?v=20261224" width="1280" height="832" alt="同じ駅務室。係員が肩に毛布を掛けて机に向かっている。戸口から椅子まで、雪の付いた濡れた足あとが続く。時計は4時37分" aria-hidden="true">
-      </div>
-      <div class="fixed-side">
-        <h2 id="fixed-title">定点写真 三枚</h2>
-        <p>「眠っていない」ことを確かめるため、当直の係員が自ら写真機を据えました。時刻を押すと、写真が替わります。</p>
-        <div class="shots" role="group" aria-label="写真の時刻">
-          <button type="button" aria-pressed="true">02:39</button>
-          <button type="button" aria-pressed="false">02:40</button>
-          <button type="button" aria-pressed="false">04:37</button>
+    <section class="panel lostfound" aria-labelledby="lost-title">
+      <h2 id="lost-title">改札の台でのお預かり</h2>
+      <div class="ticket">
+        <div>
+          <p>普通乗車券</p>
+          <p class="route">きさらぎ駅 <span aria-hidden="true">→</span><span class="vh">から</span> 比奈</p>
+          <p class="detail">12.25　<b>777M</b>　3号車　<b>7A</b></p>
         </div>
-        <dl id="shot-note" aria-live="polite">
-          <div><dt>当直の係員</dt><dd>記入中です。眠気はありません。</dd></div>
-          <div class="k"><dt>奥の係員</dt><dd>あと一分です。</dd></div>
-        </dl>
+        <div class="stub"><p>お名前</p>
+          <p class="name" data-when="before"><span class="blot" aria-hidden="true">当直</span><span class="vh">二文字目までにじんでいて、読めません</span></p>
+          <p class="name called" data-when="after" hidden>ご本人</p>
+        </div>
+      </div>
+      <p class="panel-note"><span data-when="before">お名前は、二文字目まで湿って参りました。当直の係員は「見覚えのある字だが、お客さまのことなので」と、読むのを控えております。</span><span data-when="after" hidden>お名前は、ご本人が読み上げました。はっきりとしたお声でした。</span></p>
+      <dl data-when="before">
+        <div><dt>手袋（灰・左手）</dt><dd>改札の台 ／ 保管期限 本日</dd></div>
+        <div><dt>手袋（灰・左手）</dt><dd>改札の台 ／ 夜明けに乾く</dd></div>
+        <div><dt>手袋（灰・右手）</dt><dd>当直の係員が着用中 ／ お気づきでない</dd></div>
+      </dl>
+      <dl data-when="after" hidden>
+        <div><dt>制帽</dt><dd>お返しいただきました ／ まだ温かい</dd></div>
+        <div><dt>手袋（灰・左手）</dt><dd>一つ残りました ／ どなたの分か、承っておりません</dd></div>
+      </dl>
+    </section>
+
+    <section class="panel seat" aria-labelledby="seat-title">
+      <div class="seat-photo">
+        <img src="assets/seat-7a.webp?v=20261225" width="1440" height="936" loading="lazy" alt="777M の車内。臙脂色の座席の窓側に、たたんだ毛布と柚子、小さな切符が置かれている。座席には誰もいないが、暗い窓の映り込みには、その席に座る制帽の人影がある">
+        <i id="mark" aria-hidden="true"></i>
+      </div>
+      <div class="seat-side">
+        <h2 id="seat-title">3号車 7A のご用意</h2>
+        <p>扉の開いている間に撮影しました。気になるところをお選びください。</p>
+        <div class="shots" role="group" aria-label="写真の見どころ">
+          <button type="button" aria-pressed="false">柚子</button>
+          <button type="button" aria-pressed="false">毛布</button>
+          <button type="button" aria-pressed="false">窓</button>
+        </div>
+        <p class="seat-note" id="seat-note" aria-live="polite">お席は清掃済みです。先にお掛けの方は、いらっしゃいません。</p>
       </div>
     </section>
 
-    <section class="panel wire" aria-labelledby="wire-title">
-      <h2 id="wire-title">比奈駅との電報</h2>
-      <div class="form">
-        <p class="form-head"><span>着信</span><span>12月24日 2時40分</span></p>
-        <p class="tape"><span>アスノ オヒトリ</span> <span>ゴトウチャクヲ マツ</span> <span>ホームノ アカリ</span> <span>ツケテオク</span> <span>オナマエ シラセ コウ</span> <span>ヒナ</span></p>
+    <section class="panel handover" aria-labelledby="hand-title">
+      <h2 id="hand-title">引き継ぎ書</h2>
+      <div class="sheet">
+        <p class="sheet-head"><span>26日からの当直 殿</span><span>当直の係員 記</span></p>
+        <ol>
+          <li><p>時計は毎晩 2時40分に止まる。故障ではない。待っていれば動く。</p><p class="ao">明日からは、止まりません。</p></li>
+          <li><p>椅子の毛布は片付けないこと。誰のものかは、聞きそびれた。</p><p class="ao">お席へお持ちします。</p></li>
+          <li><p>ストーブの石炭は、奥の係員が足してくれる。礼を言うこと。</p><p class="ao">毎朝、言っていただきました。</p></li>
+          <li><p>777M のお客さまがお見えにならないときは、名前をお呼びすること。</p><p class="ao">私がお呼びします。</p></li>
+          <li><p>後任が誰なのか、まだ聞いていない。よろしく伝えてほしい。</p><p class="ao">伝わっております。</p></li>
+        </ol>
       </div>
-      <div class="form reply">
-        <p class="form-head"><span>返信の控え</span><span>同 2時40分</span></p>
-        <p class="tape"><span>ナマエ ホンニンガ</span> <span>マダ シラナイ</span> <span>キサラギ</span></p>
-      </div>
-      <p class="panel-note">返信は、奥の係員が打ったものです。当直の係員には、まだお見せしておりません。</p>
+      <p class="panel-note">青い字は、奥の係員が今朝書き足したものです。当直の係員は「引き継ぎが済んでいるように見える」と申しております。</p>
     </section>
 
-    <section class="panel check" aria-labelledby="check-title">
-      <h2 id="check-title">明日ご乗車になる方へ　お持ち物の点検</h2>
-      <p class="lead">お手元にあるものに印をお付けください。</p>
-      <ul id="checks">
-        <li><label><input type="checkbox" data-say="どちらの左手用かは、はめていただければ分かります。"><span>手袋（左）</span></label></li>
-        <li><label><input type="checkbox" data-say="外套のポケットを、もう一度ご確認ください。"><span>手袋（右）</span></label></li>
-        <li><label><input type="checkbox" data-say="改札はお通りにならなくて結構です。いつもどおりに。"><span>乗車券（12.25　777M　7A）</span></label></li>
-        <li><label><input type="checkbox" data-say="お席に、先に置いてございます。"><span>柚子 1個</span></label></li>
-        <li><label><input type="checkbox" data-refuse data-say="お名前は、こちらでお預かりしております。印は不要です。"><span>お名前</span></label></li>
-      </ul>
-      <p class="answer" id="answer" aria-live="polite">制帽は、お持ちにならなくて結構です。駅でお返しください。</p>
+    <section class="panel broadcast" aria-labelledby="bc-title">
+      <h2 id="bc-title">999M 最後の車内放送</h2>
+      <p class="lead">12月24日 25時00分。扉が開いている間に、ホームで聞き取れた分です。</p>
+      <blockquote>
+        <p>きさらぎ、きさらぎです。お降りの方は、もういらっしゃいません。</p>
+        <p class="gap">（雑音 四秒）</p>
+        <p>20日にこちらでお降りになったお客さまは、改札をまだお通りになっておりません。</p>
+        <p>お見かけの際は、駅の方からお声がけください。</p>
+        <p class="gap">（雑音 二秒）</p>
+        <p>制服が、よくお似合いでした。</p>
+      </blockquote>
+      <p class="panel-note">当直の係員は、放送中ずっとホームに立っておりましたが、「雑音しか聞こえなかった」と記しております。</p>
     </section>
 
     <section class="panel oplog" aria-labelledby="log-title">
-      <h2 id="log-title">12月23日 夜間の運行記録</h2>
+      <h2 id="log-title">12月24日 夜間の運行記録</h2>
       <table>
         <thead><tr><th>時刻</th><th>当直の係員</th><th>奥の係員</th></tr></thead>
         <tbody>
-          <tr><th>23:58</th><td>777M 発車。乗車 0名。</td><td>777M 発車。車掌に、明日の停車位置を伝える。</td></tr>
-          <tr><th>25:00</th><td>999M 通過。車内は消灯。</td><td>999M 通過。今夜は誰も手を振らない。</td></tr>
-          <tr><th>02:39</th><td>写真機を据える。眠気なし。</td><td>シャッターを預かる。</td></tr>
-          <tr><th>02:40</th><td class="none"><span class="vh">記入なし</span></td><td>毛布を椅子に掛ける。窓の外へ会釈。</td></tr>
-          <tr><th>04:37</th><td>記入中。外套の肩が濡れている。結露か。</td><td>肩の雪を払い、毛布を掛ける。</td></tr>
-          <tr><th>06:50</th><td>日の出。異状なし。</td><td>よく働く人だった。</td></tr>
+          <tr><th>23:58</th><td>777M 発車。乗車 0名。</td><td>777M 発車。乗車 0名。あと一日。</td></tr>
+          <tr><th>25:00</th><td>999M 停車。降車 0名。雑音あり。</td><td>999M 停車。運転士に礼を言う。</td></tr>
+          <tr><th>02:40</th><td class="none"><span class="vh">記入なし</span></td><td>777M 入線。3号車の扉を開ける。あの人は扉の前で、中を見ている。</td></tr>
+          <tr><th>03:10</th><td class="none"><span class="vh">記入なし</span></td><td>まだ見ている。名前は呼ばない。今日の夜でよい。</td></tr>
+          <tr><th>04:37</th><td>記入中。袖から柚子の匂いがする。</td><td>扉を閉める。おかえりなさい。</td></tr>
+          <tr><th>05:00</th><td>本日のお見送りを志願する。</td><td>承認。</td></tr>
+          <tr data-when="after" hidden class="last"><th>23:58</th><td class="none"><span class="vh">記入なし</span></td><td>777M 定刻に発車。乗車 1名。</td></tr>
         </tbody>
       </table>
-      <p class="panel-note">最後の行は過去形になっておりますが、訂正の申し出はございません。</p>
     </section>
 
     <section class="panel timetable" aria-labelledby="times-title">
@@ -134,85 +179,44 @@
         <tbody>
           <tr><td>普通 721M</td><td>22:41</td><td>比奈</td></tr>
           <tr><td>普通 743M</td><td>23:17</td><td>比奈</td></tr>
-          <tr><td>最終 777M</td><td>23:58</td><td>比奈<small>満席（一席を除く）</small></td></tr>
+          <tr class="delayed"><td>最終 777M</td><td>23:58</td><td>比奈<small><span data-when="before">満席（お一人さまのお席を含む）</span><span data-when="after" hidden>発車済み ／ 満席</span></small></td></tr>
           <tr><td>回送 000M</td><td>00:00</td><td>終点<small>停車しません</small></td></tr>
-          <tr><td>特別 999M</td><td>25:00</td><td>――<small>今夜で運転を終了します</small></td></tr>
-          <tr class="delayed"><td>明日 777M</td><td>23:58</td><td>比奈<small>お一人さまをお待ちします</small></td></tr>
+          <tr class="ended"><td>特別 999M</td><td>25:00</td><td>――<small>運転を終了しました</small></td></tr>
         </tbody>
       </table>
-    </section>
-
-    <section class="panel lostfound" aria-labelledby="lost-title">
-      <h2 id="lost-title">改札口でのお預かり</h2>
-      <div class="ticket">
-        <div>
-          <p>普通乗車券</p>
-          <p class="route">きさらぎ駅 <span aria-hidden="true">→</span><span class="vh">から</span> 比奈</p>
-          <p class="detail">12.25　<b>777M</b>　3号車　<b>7A</b></p>
-        </div>
-        <div class="stub"><p>お名前</p><p class="name"><span class="blot" aria-hidden="true">当</span><span class="vh">一文字目がにじんでいて、読めません</span></p></div>
-      </div>
-      <p class="panel-note">今朝、お名前の欄に一文字目が湿って参りました。まだ読めませんが、当直の係員は「自分の字に似ている」と申しております。</p>
-      <dl>
-        <div><dt>手袋（灰・左手）</dt><dd>お預かり棚 ／ 保管期限 明日</dd></div>
-        <div><dt>手袋（灰・左手）</dt><dd>今朝、当直の机の上へ移動 ／ 濡れている</dd></div>
-        <div><dt>手袋（灰・右手）</dt><dd>当直の外套のポケット ／ 温かい</dd></div>
-      </dl>
-    </section>
-
-    <section class="panel archive" aria-labelledby="arc-title">
-      <h2 id="arc-title">当直表と駅務掲示</h2>
-      <table class="duty">
-        <tbody>
-          <tr><th>23日</th><td><i></i><i></i></td><td>二名</td></tr>
-          <tr><th>24日</th><td><i></i><i></i></td><td>二名</td></tr>
-          <tr><th>25日</th><td><i></i><i class="until-dep"></i></td><td>二名（23時58分まで）</td></tr>
-          <tr><th>26日</th><td><i></i></td><td>一名</td></tr>
-        </tbody>
-      </table>
-      <ul>
+      <ul class="rules">
         <li>左手の通路は、深夜0時以降ご利用いただけません。</li>
-        <li>待合室への入室は、22時以降禁止です。</li>
         <li>B出口は長期閉鎖中です。</li>
       </ul>
-      <p class="archive-meta">掲示番号 KSR-13（今朝は「24」。両名とも「25」と読んでおります）</p>
+      <p class="archive-meta">掲示番号 KSR-13（今朝は「25」。どなたがお読みになっても「25」です）</p>
     </section>
   </main>
 
   <footer>
-    <p>きさらぎ駅 駅務室（当直 2名、明日まで）</p>
-    <p>22日のホームの写真に写っていた制帽の者は、当直の係員本人と確認されました。本人は、心当たりがないと申しております。</p>
+    <p>きさらぎ駅 駅務室（<span data-when="before">当直 2名、23時58分まで</span><span data-when="after" hidden>当直 1名</span>）</p>
+    <p><span data-when="before">このページは、発車のあとに内容の一部が変わります。</span><span data-when="after" hidden>このページは、発車にあわせて内容の一部が変わりました。元には戻りません。</span></p>
   </footer>
 
   <script>
-    // 定点写真: 時刻を押すと、同じ場所の三枚が入れ替わる
+    // 7A の写真: 選んだところに印を付け、案内を出す
     (() => {
-      const imgs = [...document.querySelectorAll(".fixed-photo img")];
-      const btns = [...document.querySelectorAll(".shots button")];
-      const says = [...document.querySelectorAll("#shot-note dd")];
-      const notes = [
-        ["記入中です。眠気はありません。", "あと一分です。"],
-        ["席は外しておりません。写真機の故障と思われます。", "外の方に、会釈をしました。毎晩いらっしゃいます。"],
-        ["ご覧のとおり、同じ姿勢です。眠っておりません。", "おかえりなさい、と声をかけました。床は拭いておきます。"]
+      const mark = document.getElementById("mark"), note = document.getElementById("seat-note");
+      const spots = [
+        [49, 72, 9, "奥の係員が、冬至の夜の残りを置きました。22日に当直の係員へ渡したものと、同じ枝の実です。"],
+        [47, 82, 22, "駅務室の椅子に掛けてあった毛布です。車内は冷えませんが、比奈までは長くかかります。"],
+        [31, 36, 20, "23日の写真では、この席の映り込みだけが空いておりました。撮影のとき、車内には誰もおりません。"]
       ];
+      const btns = [...document.querySelectorAll(".shots button")];
       btns.forEach((b, i) => b.addEventListener("click", () => {
         btns.forEach(x => x.setAttribute("aria-pressed", x === b));
-        imgs.forEach((im, k) => { im.classList.toggle("on", k === i); im.setAttribute("aria-hidden", k !== i); });
-        says.forEach((d, k) => { d.textContent = notes[i][k]; });
+        const [x, y, r, t] = spots[i];
+        mark.style.cssText = `left:${x}%;top:${y}%;width:${r}%`;
+        mark.className = "on";
+        note.textContent = t;
       }));
     })();
 
-    // 持ち物の点検: 「お名前」の印だけは、少しすると消える
-    (() => {
-      const out = document.getElementById("answer");
-      const first = out.textContent;
-      document.querySelectorAll("#checks input").forEach(c => c.addEventListener("change", () => {
-        out.textContent = c.checked ? c.dataset.say : first;
-        if (c.checked && "refuse" in c.dataset) setTimeout(() => { c.checked = false; }, 1100);
-      }));
-    })();
-
-    // 構内時計: 日本時間で動き、2:40〜4:37 は止まる
+    // 構内時計と本日の次第: 日本時間で進む。23:58 を過ぎると、ページは発車後の内容に替わる
     (() => {
       const $ = id => document.getElementById(id), NS = "http://www.w3.org/2000/svg";
       for (let i = 0; i < 60; i++) {
@@ -222,20 +226,26 @@
         if (i % 5 === 0) l.setAttribute("class", "five");
         $("ticks").append(l);
       }
-      const HOUR = 3600, DEP = Date.UTC(2026, 11, 25, 14, 58), note = $("clock-note").textContent;
+      const HOUR = 3600, DEP = Date.UTC(2026, 11, 25, 14, 58);
+      const steps = [...document.querySelectorAll("#steps li")];
+      const at = steps.map(li => Date.parse(`2026-12-25T${li.dataset.at}:00+09:00`));
+      let gone = false;
       const tick = () => {
         const now = Date.now();
+        if (!gone && now >= DEP) {
+          gone = true;
+          document.querySelectorAll("[data-when]").forEach(e => { e.hidden = e.dataset.when === "before"; });
+        }
         let t = Math.floor(now / 1000 + 9 * HOUR) % (24 * HOUR);
-        const stopped = t >= 9600 && t < 16620;
+        const stopped = !gone && t >= 9600 && t < 16620;
         if (stopped) t = 9600;
         $("h").setAttribute("transform", `rotate(${t / 120})`);
         $("m").setAttribute("transform", `rotate(${t / 10})`);
         $("s").setAttribute("transform", `rotate(${t % 60 * 6})`);
         const left = Math.ceil((DEP - now) / 60000);
-        $("until").textContent = stopped ? "ただいま停止しております"
-          : left > 0 ? `777M の発車まで ${Math.floor(left / 60)}時間${String(left % 60).padStart(2, "0")}分`
-          : "777M は定刻に発車いたしました";
-        $("clock-note").textContent = stopped ? "係員は席を外しておりません。窓の外はご覧にならないでください。" : note;
+        $("until").textContent = gone ? "777M は定刻に発車いたしました" : `発車まで ${left >= 60 ? Math.floor(left / 60) + "時間" : ""}${left % 60}分`;
+        const next = at.findIndex(a => a > now);
+        steps.forEach((li, i) => { li.className = next < 0 || i < next ? "done" : i === next ? "next" : ""; });
       };
       tick();
       setInterval(tick, 1000);

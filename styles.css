@@ -4,7 +4,7 @@
  */
 @font-face {
   font-family: "KSR Mincho";
-  src: url("assets/fonts/ksr-mincho.woff2?v=20261224") format("woff2");
+  src: url("assets/fonts/ksr-mincho.woff2?v=20261225") format("woff2");
   font-weight: 400 700;
   font-display: swap;
 }
@@ -144,16 +144,16 @@ h1 {
   animation: riseIn 0.9s ease both;
 }
 
-/* 2026-12-24 並び: お知らせ／構内時計 → 定点写真(全幅) → 電報／持ち物の点検 → 運行記録／時刻表 → 乗車券・手袋／当直表 */
-.fixed { grid-column: span 12; }
-.notice { grid-column: span 8; animation-delay: 0.08s; }
-.clock { grid-column: span 4; animation-delay: 0.12s; }
-.wire { grid-column: span 5; animation-delay: 0.14s; }
-.check { grid-column: span 7; animation-delay: 0.16s; }
-.oplog { grid-column: span 7; animation-delay: 0.18s; }
-.timetable { grid-column: span 5; animation-delay: 0.2s; }
-.lostfound { grid-column: span 7; animation-delay: 0.24s; }
-.archive { grid-column: span 5; animation-delay: 0.28s; }
+/* 2026-12-25 並び: 本日の次第(時計・全幅) → お知らせ／改札の台 → 7A の写真(全幅) → 引き継ぎ書／最後の放送 → 運行記録／時刻表 */
+.today, .seat { grid-column: span 12; }
+.notice { grid-column: span 7; animation-delay: 0.08s; }
+.lostfound { grid-column: span 5; animation-delay: 0.12s; }
+.handover { grid-column: span 7; animation-delay: 0.16s; }
+.broadcast { grid-column: span 5; animation-delay: 0.2s; }
+.oplog { grid-column: span 7; animation-delay: 0.24s; }
+.timetable { grid-column: span 5; animation-delay: 0.28s; }
+
+[hidden] { display: none !important; }
 
 h2 {
   margin: 0 0 12px;
@@ -166,6 +166,7 @@ ul { margin: 0; padding-left: 1.2em; }
 
 .panel-note,
 .archive-meta {
+  text-wrap: pretty;
   margin: 14px 0 0;
   font-size: 0.9rem;
   color: rgba(206, 220, 244, 0.8);
@@ -249,17 +250,6 @@ h2 { letter-spacing: 0.08em; }
 .lostfound dd.moved { color: #f0c98c; }
 .lostfound dd.done { color: #e3a9a3; text-decoration: line-through; text-decoration-color: rgba(227,169,163,0.6); }
 
-#notice-list li { margin-bottom: 8px; }
-
-#notice-list .date {
-  display: inline-block;
-  margin-right: 8px;
-  padding: 0 6px;
-  font-size: 0.78rem;
-  font-variant-numeric: tabular-nums;
-  border: 1px solid color-mix(in srgb, var(--accent) 70%, transparent);
-  color: #f0c890;
-}
 
 @keyframes twinkle {
   0% { opacity: 0.35; }
@@ -289,38 +279,36 @@ h2 { letter-spacing: 0.08em; }
 }
 
 
-/* 定点写真: 同じ場所の三枚を重ね、押した時刻の一枚だけを見せる */
-.fixed { display: grid; grid-template-columns: minmax(0, 8fr) minmax(0, 4fr); gap: 28px; align-items: center; }
-.fixed-photo { position: relative; border: 1px solid rgba(206, 220, 244, 0.3); box-shadow: 0 16px 38px rgba(0, 0, 0, 0.55); }
-.fixed-photo img { display: block; width: 100%; height: auto; opacity: 0; transition: opacity 0.9s ease; }
-.fixed-photo img + img { position: absolute; inset: 0; }
-.fixed-photo img.on { opacity: 1; }
-.fixed-side p { margin: 0; }
+/* 7A の写真: 選んだところに琥珀の輪が付く */
+.seat { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); gap: 28px; align-items: center; }
+.seat-photo { order: 2; position: relative; overflow: hidden; border: 1px solid rgba(206, 220, 244, 0.3); box-shadow: 0 16px 38px rgba(0, 0, 0, 0.55); }
+.seat-photo img { display: block; width: 100%; height: auto; }
+#mark { position: absolute; aspect-ratio: 1; border: 2px solid #f0c890; border-radius: 50%; box-shadow: 0 0 0 1px rgba(4, 6, 12, 0.6), 0 0 22px rgba(240, 200, 144, 0.5); transform: translate(-50%, -50%) scale(1.6); opacity: 0; transition: all 0.6s ease; pointer-events: none; }
+#mark.on { opacity: 1; transform: translate(-50%, -50%); }
+.seat-side p { margin: 0; }
 .shots { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin: 20px 0; }
-.shots button {
-  min-height: 48px;
-  padding: 0;
-  font: inherit;
-  font-size: 1.12rem;
-  font-variant-numeric: tabular-nums;
-  color: var(--paper);
-  background: rgba(206, 220, 244, 0.06);
-  border: 1px solid rgba(206, 220, 244, 0.38);
-  cursor: pointer;
-  transition: background 0.3s, color 0.3s;
-}
+.shots button { min-height: 48px; padding: 0; font: inherit; font-size: 1.08rem; color: var(--paper); background: rgba(206, 220, 244, 0.06); border: 1px solid rgba(206, 220, 244, 0.38); cursor: pointer; transition: background 0.3s, color 0.3s; }
 .shots button:hover { background: rgba(215, 154, 78, 0.2); }
 .shots button[aria-pressed="true"] { color: #24160a; background: #e2ab62; border-color: #e2ab62; }
 .shots button:focus-visible { outline: 3px solid #f6e6cc; outline-offset: 2px; }
-#shot-note { margin: 0; min-height: 11.5em; }
-#shot-note div + div { margin-top: 12px; padding-top: 12px; border-top: 1px dotted var(--line); }
-#shot-note dt { font-size: 0.86rem; color: var(--accent-soft); }
-#shot-note dd { margin: 0; font-size: 1.06rem; }
-#shot-note .k dt { color: #f0c890; }
-#shot-note .k dd { color: #f6e6cc; }
+.seat-side .seat-note { min-height: 9em; padding-top: 14px; border-top: 1px dotted var(--line); font-size: 1.06rem; color: #f6e6cc; }
+
+/* 本日の次第: 時刻が来ると灯が進む */
+.today { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); gap: 36px; align-items: center; }
+#steps { margin: 0; padding: 0; list-style: none; }
+#steps li { position: relative; display: grid; grid-template-columns: 5.2em 1fr; padding: 9px 0 9px 34px; border-bottom: 1px dotted var(--line); }
+#steps li::before { content: ""; position: absolute; left: 6px; top: 18px; width: 12px; height: 12px; border: 1.5px solid var(--accent-soft); border-radius: 50%; background: #0b0f1b; z-index: 1; }
+#steps li:not(:last-child)::after { content: ""; position: absolute; left: 13px; top: 30px; bottom: -18px; width: 1px; background: rgba(206, 220, 244, 0.35); }
+#steps p { margin: 0; font-size: 1.1rem; }
+#steps small { display: block; font-size: 0.92rem; line-height: 1.7; color: var(--accent-soft); }
+#steps time { font-size: 1.1rem; font-variant-numeric: tabular-nums; color: #f0c890; }
+#steps .next::before { border-color: #ffe2ad; background: radial-gradient(circle at 40% 35%, #ffe2ad, #d79a4e 70%); box-shadow: 0 0 14px rgba(226, 171, 98, 0.9); animation: twinkle 2.4s ease-in-out infinite alternate; }
+#steps .next p { color: #ffe9c6; }
+#steps .done::before { background: #8c6a3c; border-color: #8c6a3c; }
+#steps .done::after { background: #8c6a3c; }
+#steps .done p, #steps .done time { color: rgba(206, 220, 244, 0.72); }
 
 /* 構内時計 */
-.clock { display: flex; flex-direction: column; }
 .clock svg { display: block; width: min(100%, 236px); margin: 6px auto 14px; filter: drop-shadow(0 12px 18px rgba(0, 0, 0, 0.55)); }
 .clock .rim { fill: #2a1a10; stroke: #6e4a2a; stroke-width: 3; }
 .clock .face { fill: #ddd0ac; }
@@ -331,68 +319,27 @@ h2 { letter-spacing: 0.08em; }
 .clock .hub { fill: #14110e; }
 .until { margin: 0; text-align: center; font-size: 1.16rem; color: #f0c890; font-variant-numeric: tabular-nums; }
 
-/* 電報: 用紙に貼られた紙テープ */
-.form {
-  padding: 12px 16px 18px;
-  color: #2c2219;
-  background: repeating-linear-gradient(0deg, transparent 0 43px, rgba(120, 60, 40, 0.25) 43px 44px), linear-gradient(168deg, #dccfae, #c2b086);
-  box-shadow: 0 12px 26px rgba(0, 0, 0, 0.45), inset 0 0 26px rgba(110, 80, 36, 0.28);
-  transform: rotate(-0.8deg);
-}
-.form.reply { width: 84%; margin: 18px 0 0 auto; transform: rotate(0.9deg); }
-.form p { margin: 0; }
-.form-head { display: flex; justify-content: space-between; gap: 12px; font-size: 0.88rem; color: #6a2f1e; }
-.tape { line-height: 2.2; }
-.tape span {
-  display: inline-block;
-  margin: 4px 2px 0 0;
-  padding: 0 9px;
-  line-height: 1.75;
-  letter-spacing: 0.08em;
-  background: #f3ecd8;
-  box-shadow: 0 1px 3px rgba(50, 30, 10, 0.5);
-}
-.tape span:nth-child(3n + 1) { transform: rotate(-0.6deg); }
-.tape span:nth-child(3n) { transform: rotate(0.7deg); }
+/* 引き継ぎ書: 黒いインクの本文に、青い書き足し */
+.sheet { padding: 14px 22px 20px; color: #2c2219; background: linear-gradient(168deg, #e2d6b8, #c8b78f); box-shadow: 0 12px 26px rgba(0, 0, 0, 0.45), inset 0 0 30px rgba(110, 80, 36, 0.3); transform: rotate(-0.5deg); }
+.sheet p { margin: 0; }
+.sheet-head { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0 16px; padding-bottom: 6px; border-bottom: 2px solid rgba(90, 50, 30, 0.6); }
+.sheet ol { margin: 0; padding-left: 1.5em; }
+.sheet li { padding: 8px 0 7px; border-bottom: 1px solid rgba(120, 60, 40, 0.25); }
+.sheet .ao { width: fit-content; margin-left: auto; color: #1f3f86; font-size: 1.06rem; transform: rotate(-1.2deg); }
+.sheet li:nth-child(even) .ao { transform: rotate(0.8deg) translateX(-14px); }
 
-/* 持ち物の点検 */
-.check .lead { margin: 0 0 8px; color: var(--accent-soft); }
-.check ul { padding: 0; list-style: none; }
-.check li { border-bottom: 1px dotted var(--line); }
-.check label { display: flex; align-items: center; gap: 14px; min-height: 48px; font-size: 1.08rem; cursor: pointer; }
-.check input {
-  appearance: none;
-  flex: none;
-  width: 24px;
-  height: 24px;
-  margin: 0;
-  border: 1.5px solid var(--accent-soft);
-  background: rgba(4, 6, 12, 0.6);
-  cursor: pointer;
-  position: relative;
-}
-.check input::after {
-  content: "";
-  position: absolute;
-  left: 7px;
-  top: -3px;
-  width: 9px;
-  height: 18px;
-  border: solid #f0b968;
-  border-width: 0 3px 3px 0;
-  transform: rotate(40deg);
-  opacity: 0;
-  transition: opacity 0.7s;
-}
-.check input:checked::after { opacity: 1; transition-duration: 0.1s; }
-.check input:focus-visible { outline: 3px solid #f0c890; outline-offset: 3px; }
-.answer { min-height: 3.6em; margin: 18px 0 0; padding: 10px 14px; border-left: 3px solid var(--accent); background: rgba(215, 154, 78, 0.10); color: #f1dcc0; }
+/* 最後の車内放送 */
+.lead { margin: 0 0 14px; color: var(--accent-soft); }
+.broadcast blockquote { margin: 0; padding: 4px 0 4px 18px; border-left: 1px solid rgba(240, 200, 144, 0.55); }
+.broadcast blockquote p { margin: 0 0 12px; font-size: 1.1rem; }
+.broadcast blockquote p:last-child { margin: 0; color: #f6d9a8; }
+.broadcast blockquote .gap { font-size: 0.9rem; color: rgba(206, 220, 244, 0.68); }
 
 /* お知らせ */
-.notice article + article { margin-top: 16px; padding-top: 16px; border-top: 1px dotted var(--line); }
-.notice h3 { margin: 0 0 4px; font-size: 1.12rem; line-height: 1.6; color: #f6e6cc; font-weight: 600; }
+.notice article:not([hidden]) ~ article { margin-top: 16px; padding-top: 16px; border-top: 1px dotted var(--line); }
+.notice h3 { text-wrap: balance; margin: 0 0 4px; font-size: 1.12rem; line-height: 1.6; color: #f6e6cc; font-weight: 600; }
 .notice article p { margin: 0; }
-.notice h2 .date { margin-left: 12px; font-size: 0.9rem; font-weight: 400; color: #f0c890; }
+h2 .date { margin-left: 12px; font-size: 0.9rem; font-weight: 400; color: #f0c890; }
 
 /* 二つの運行記録 */
 .oplog table { margin-top: 10px; }
@@ -409,15 +356,15 @@ h2 { letter-spacing: 0.08em; }
 /* 乗車券と手袋 */
 .ticket {
   display: grid;
-  grid-template-columns: 1fr 150px;
+  grid-template-columns: 1fr 118px;
   margin: 4px 0 18px;
   color: #2c2219;
   background: repeating-linear-gradient(115deg, rgba(150, 90, 40, 0.10) 0 2px, transparent 2px 8px), linear-gradient(165deg, #ead9b4, #cdb88c);
   clip-path: polygon(0 0, 56% 0, 56% 12px, calc(56% + 15px) 12px, calc(56% + 15px) 0, 100% 0, 100% 100%, 0 100%);
 }
 .ticket p { margin: 0; }
-.ticket > div { padding: 16px 20px 18px; }
-.ticket .route { font-size: 1.7rem; line-height: 1.5; letter-spacing: 0.06em; }
+.ticket > div { padding: 16px 16px 18px; }
+.ticket .route { font-size: 1.4rem; line-height: 1.5; letter-spacing: 0.06em; }
 .ticket .detail { font-variant-numeric: tabular-nums; }
 .ticket .detail b { color: #23427f; text-shadow: 0 0 5px rgba(35, 66, 127, 0.45); }
 .ticket .stub { border-left: 2px dashed rgba(90, 66, 30, 0.55); font-size: 0.9rem; }
@@ -425,14 +372,12 @@ h2 { letter-spacing: 0.08em; }
 
 .blot { display: inline-block; font-size: 1.9rem; line-height: 40px; color: #23427f; filter: blur(3.4px); transform: rotate(-4deg); }
 
-/* 当直表と駅務掲示 */
-.duty { margin-bottom: 14px; }
-.duty th { width: 3.6em; font-weight: 400; }
-.duty td:nth-child(2) { width: 64px; white-space: nowrap; }
-.duty i { display: inline-block; width: 15px; height: 15px; margin-right: 8px; border-radius: 50%; background: radial-gradient(circle at 40% 35%, #ffe2ad, #d79a4e 60%, #8c5820); box-shadow: 0 0 9px rgba(226, 171, 98, 0.55); vertical-align: -2px; }
-.duty .until-dep { opacity: 0.38; box-shadow: none; }
-.archive ul { margin: 0; padding: 0; list-style: none; }
-.archive li { padding: 9px 0; border-bottom: 1px dotted var(--line); }
+.called { font-size: 1.35rem; line-height: 40px; color: #23427f; }
+.last th, .last td { border-top: 1px solid var(--accent); }
+.ended td { color: rgba(206, 220, 244, 0.68); }
+.ended td:nth-child(-n+2) { text-decoration: line-through; }
+.rules { margin: 14px 0 0; padding: 0; list-style: none; font-size: 0.95rem; }
+.rules li { padding: 7px 0; border-bottom: 1px dotted var(--line); }
 
 .vh { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
 
@@ -443,11 +388,13 @@ h2 { letter-spacing: 0.08em; }
   .hero-caption { display: grid; gap: 2px; }
   .container { grid-template-columns: minmax(0, 1fr); width: min(560px, 94%); gap: 16px; margin-top: 20px; }
   .container > .panel { grid-column: 1; grid-row: auto; padding: 32px 18px 22px; }
-  .container > .fixed { grid-template-columns: minmax(0, 1fr); gap: 18px; padding-top: 24px; }
-  .fixed-photo { margin-inline: -18px; border-inline: 0; }
-  #shot-note { min-height: 10.5em; }
-  .form { padding-inline: 12px; }
-  .form.reply { width: 90%; }
+  .container > .today, .container > .seat { grid-template-columns: minmax(0, 1fr); gap: 18px; }
+  #steps li { grid-template-columns: 4.2em 1fr; padding-left: 30px; }
+  .clock svg { width: 190px; }
+  .container > .seat { padding-top: 24px; }
+  .seat-photo { order: 0; margin-inline: -18px; border-inline: 0; }
+  .seat-side .seat-note { min-height: 7.5em; }
+  .sheet { padding-inline: 14px; }
   .oplog th, .oplog td { padding: 10px 7px; font-size: 0.94rem; }
   .oplog tbody th { width: 3.2em; }
   .ticket { grid-template-columns: 1fr; }

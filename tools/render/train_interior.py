@@ -1,6 +1,6 @@
 """777M 3号車の車内（2026-12-23）。座席は無人、窓の映り込みだけが満席。
 
-  python train_interior.py out.png     （下見は KSR_DRAFT=1 を付ける）
+  python train_interior.py out.png [7a]     （7a=7A 席の寄り、2026-12-25。下見は KSR_DRAFT=1 を付ける）
 """
 import math
 import random
@@ -10,6 +10,7 @@ import bpy
 
 from kisaragi3d import *
 
+SEAT = sys.argv[2:] == ["7a"]
 reset(23)
 world((0.003, 0.006, 0.014), 1)
 
@@ -137,12 +138,22 @@ for y in rows:
                 continue                           # 7A だけは映り込みも空いている
             ghosts += person(x, y - .17, .45, random.choice(coats), skin, hair, hat=random.random() < .3,
                              h=random.uniform(.93, 1.06), tilt=random.uniform(-.05, .05))
+if SEAT:                                           # 7A の映り込みにだけ、制帽の係員
+    parts, _ = officer(-1.09, 1.90, .45, mat("uni", (.03, .038, .065), .9), mat("shade", (.10, .065, .045), .7), mat("capm", (.022, .027, .045), .7), brass, sit=True, facing=-1)
+    ghosts += parts
 only_reflection(ghosts)
 
 # 柚子（7A）
 yz = mat("yuzu", (.95, .58, .03), .38, vary=.25, vary_scale=14, bump=.7, bump_scale=55)
-yo = ball((-1.09, 1.74, .455 + .044), .052, yz, (1, 1, .86), 48)
-ball((-1.09, 1.735, .546), .007, mat("stem", (.09, .13, .03), .7), (1, 1, 1.4), 12)
+zy = 0
+if SEAT:                                           # たたんだ毛布の上に置く
+    zy = .10
+    wool = mat("wool", (.34, .12, .07), .95, sheen=.15, vary=.35, vary_scale=5, bump=.6, bump_scale=190)
+    for i in range(3):
+        box(-1.27 + .004 * i, -.92 - .003 * i, 1.55 + .005 * i, 1.83, .452 + .034 * i, .488 + .034 * i, wool, .017, 5, rot=(0, 0, 1.5 * i - 2))
+    ticket(-.99, 1.63, .558, 14)
+yo = ball((-1.09, 1.74, .455 + zy + .044), .052, yz, (1, 1, .86), 48)
+ball((-1.09, 1.735, .546 + zy), .007, mat("stem", (.09, .13, .03), .7), (1, 1, 1.4), 12)
 
 # 灯り。奥から二つ目は切れかけている
 for i in range(8):
@@ -167,5 +178,9 @@ point((-9, 6, 9), 160, (.4, .55, 1), 2)
 snowfall(420, (-6, -1.6, -2, 14, -.3, 3.5), flake, (.005, .011), 1.5)
 snowfall(420, (1.7, 6, -2, 14, 0, 3.5), flake, (.005, .011), 1.5)
 
-camera((0.42, -0.30, 1.36), (-0.62, 3.2, 0.98), lens=24, fstop=4, focus=(-1.0, 1.8, .7), roll=-0.6)
-render(sys.argv[1], samples=72, exposure=0.6)
+if SEAT:
+    camera((-.34, .42, 1.24), (-1.20, 1.98, .86), lens=27, fstop=4, focus=(-1.05, 1.75, .6), roll=-.5)
+    render(sys.argv[1], w=1440, h=936, samples=110, exposure=.7)
+else:
+    camera((0.42, -0.30, 1.36), (-0.62, 3.2, 0.98), lens=24, fstop=4, focus=(-1.0, 1.8, .7), roll=-0.6)
+    render(sys.argv[1], samples=72, exposure=0.6)

@@ -679,3 +679,173 @@ def drape(cx, cy, z, w, d, m, over, turn=0, frames=60, cells=56):
     for p in o.data.polygons:
         p.use_smooth = True
     return o
+
+
+# ---------- 改札口の部品（2026-12-25 で追加） ----------
+def fuse(objs, m, voxel=.004, smooth=6):
+    """部品をひと続きの形に融かす（手袋や布物の継ぎ目を消す）。"""
+    bpy.ops.object.select_all(action="DESELECT")
+    for o in objs:
+        o.select_set(True)
+    bpy.context.view_layer.objects.active = objs[0]
+    bpy.ops.object.convert(target="MESH")
+    bpy.ops.object.join()
+    b = bpy.context.object
+    bpy.ops.object.transform_apply(location=True, rotation=True, scale=True)
+    b.data.materials.clear()
+    b.data.materials.append(m)
+    r = b.modifiers.new("r", "REMESH")
+    r.mode, r.voxel_size, r.use_smooth_shade = "VOXEL", voxel, True
+    s = b.modifiers.new("s", "SMOOTH")
+    s.factor, s.iterations = .5, smooth
+    return b
+
+
+def glove(x, y, z, m, turn=0, left=True, curl=.012):
+    """置いてある手袋（甲が上、指先が +y）。left=False で右手用。"""
+    s = 1 if left else -1                                        # 左手の甲を上にすると親指は右
+    p = [ball((0, 0, .016), .046, m, (1, 1.15, .40)), ball((0, -.035, .016), .040, m, (1, 1.2, .42))]
+    for i, (fx, L) in enumerate(((.038, .072), (.013, .084), (-.013, .078), (-.038, .058))):
+        fx *= s
+        p.append(tube([(fx, .03, .015), (fx * 1.2, .03 + L * .55, .015 + curl), (fx * 1.36, .03 + L, .011)], .0098, m))
+    p.append(tube([(s * .030, -.028, .015), (s * .062, .004, .017), (s * .073, .036, .013)], .012, m))
+    p.append(ball((0, -.092, .015), .036, m, (1, 1.15, .40)))
+    b = fuse(p, m, .0025, 3)
+    b.location, b.rotation_euler = (x, y, z), (0, 0, math.radians(turn))
+    return b
+
+
+def cap(x, y, z, m, m_brass, turn=0, tilt=0):
+    """置いてある制帽（つばが -y）。tilt は手前への傾き。"""
+    root = bpy.data.objects.new("cap", None)
+    bpy.context.collection.objects.link(root)
+    red = mat("capband2", (.16, .014, .014), .7)
+    ring = [(.1335 * math.cos(k * math.pi / 32), .1335 * math.sin(k * math.pi / 32), .073) for k in range(65)]
+    ps = [lathe([(.098, 0), (.100, .036), (.118, .054), (.131, .067), (.133, .074), (.122, .086), (.085, .099), (.04, .105), (0, .106)], (0, 0, 0), m),
+          lathe([(.0995, .003), (.1025, .006), (.1035, .032), (.1005, .036)], (0, 0, 0), red),
+          tube(ring, .0022, red),
+          ball((0, -.082, .004), .088, mat("peak", (.008, .008, .010), .12, coat=.8), (.98, .85, .09)),
+          tube([(-.098, -.030, .010), (-.07, -.082, .012), (0, -.110, .014), (.07, -.082, .012), (.098, -.030, .010)], .0035, m_brass),
+          lathe([(0, .009), (.012, .008), (.017, 0)], (0, -.106, .046), m_brass, rot=(80, 0, 0))]
+    for o in ps:
+        o.parent = root
+    root.location, root.rotation_euler = (x, y, z), (math.radians(tilt), 0, math.radians(turn))
+    return root
+
+
+def ticket(x, y, z, turn=0):
+    """硬券の乗車券。"""
+    t = mat("tick", (.62, .47, .25), .8, vary=.15, vary_scale=60)
+    k = mat("tickink", (.03, .03, .05), .7)
+    a = math.radians(turn)
+    box(x - .029, x + .029, y - .016, y + .016, z, z + .0012, t, rot=(0, 0, turn))
+    text("777M", (x - math.sin(a) * .004, y + math.cos(a) * .004, z + .0014), .013, k, rot=(0, 0, turn), depth=.0001)
+
+
+def train_side(ty, x0, x1, door, plate="777M　比 奈", people=True, seed=3):
+    """改札やベンチから見た、横向きに停車中の 777M（側板は y=ty、手前向き）。door=開いている扉の左端の x。"""
+    rnd = random.Random(seed)
+    green = mat("ts_green", (.035, .085, .065), .3, vary=.35, vary_scale=3, coat=.5, bump=.05, bump_scale=9)
+    cream = mat("ts_cream", (.55, .46, .30), .32, vary=.28, vary_scale=3, coat=.5, bump=.05, bump_scale=9)
+    fr = wood("ts_frame", (.05, .024, .012), (.16, .08, .036), .45, "z", coat=.2)
+    ins = wood("ts_inside", (.20, .10, .045), (.42, .24, .11), .5, "z", coat=.2)
+    iron = mat("ts_iron", (.03, .03, .033), .5, .5, bump=.1)
+    brass = mat("ts_brass", (.6, .42, .18), .3, 1)
+    seat = mat("ts_seat", (.24, .018, .022), .9, sheen=.4)
+    linen = mat("ts_linen", (.70, .66, .57), .9)
+    white = mat("ts_white", (.75, .73, .66), .45, vary=.12)
+    ink = mat("ts_ink", (.012, .012, .014), .5)
+    snow = mat("ts_snow", (.78, .82, .9), .75, bump=.9, bump_scale=26)
+    skin, hair = mat("ts_skin", (.20, .14, .11), .8), mat("ts_hair", (.008, .008, .009), .7)
+    coats = [mat("ts_c%d" % i, c, .9) for i, c in enumerate(((.03, .033, .045), (.06, .045, .033), (.033, .045, .042), (.075, .068, .06)))]
+    glass = window_glass("ts_glass", reflect=.30, frost=.25)
+    dw, wb, wt, T = .92, .98, 1.80, .05
+    wins = []
+    x = door - .30
+    while x > x0:
+        wins.append((x - .82, x))
+        x -= .98
+    x = door + dw + .30
+    while x < x1:
+        wins.append((x, x + .82))
+        x += .98
+    wins.sort()
+    # 側板: 窓と扉をよける。鋲と帯
+    for a, b in ((x0 - 1, door), (door + dw, x1 + 1)):
+        box(a, b, ty, ty + T, -.12, wb - .07, green, .006)
+        box(a, b, ty, ty + T, wb - .07, wb, cream)
+        for z in (.90, .28):
+            tube([(a, ty - .004, z), (b, ty - .004, z)], .010, green)
+        q = a + .06
+        while q < b:
+            for z in (.86, .32):
+                ball((q, ty, z), .0065, green, (1, .6, 1), 8)
+            q += .115
+    box(x0 - 1, x1 + 1, ty, ty + T, 1.92, 2.24, cream)
+    tube([(x0 - 1, ty - .004, 1.97), (x1 + 1, ty - .004, 1.97)], .010, cream)
+    for a, b in ((x0 - 1, door), (door + dw, x1 + 1)):
+        box(a, b, ty, ty + T, wt, 1.92, cream)
+    ed = [x0 - 1] + sorted(e for w in wins + [(door, door + dw)] for e in w) + [x1 + 1]
+    for a, b in zip(ed[::2], ed[1::2]):
+        if b - a > .01:
+            box(a, b, ty, ty + T, wb, wt, cream)
+    for a, b in wins:
+        pane([(a, ty + .035, wb), (b, ty + .035, wb), (b, ty + .035, wt), (a, ty + .035, wt)], glass)
+        box(a, b, ty + .012, ty + .05, 1.38, 1.412, fr, .003)
+        for u in (a, b - .026):
+            box(u, u + .026, ty + .004, ty + .05, wb, wt, fr, .003)
+        box(a, b, ty + .004, ty + .05, wt - .026, wt, fr, .003)
+        box(a - .03, b + .03, ty - .022, ty + .03, wb - .03, wb, cream, .006)
+        box(a - .02, b + .02, ty - .026, ty + .02, wb - .002, wb + .018, snow, .008)
+    # 開いた扉と踏み板、手すり
+    for u in (door - .035, door + dw):
+        box(u, u + .035, ty - .008, ty + .07, -.06, 1.95, fr, .006)
+    box(door - .035, door + dw + .035, ty - .008, ty + .07, 1.90, 1.95, fr, .006)
+    box(door - .05, door + dw + .05, ty - .17, ty + .03, -.09, -.05, iron, .006)
+    for u in (door - .085, door + dw + .085):
+        tube([(u, ty - .005, .60), (u, ty - .05, .63), (u, ty - .05, 1.42), (u, ty - .005, 1.45)], .013, brass)
+    # 車内
+    back = ty + 2.7
+    box(x0 - 1, x1 + 1, ty + T, back, -.06, 0, fr)
+    box(x0 - 1, x1 + 1, back, back + .05, 0, 2.4, ins)
+    box(x0 - 1, x1 + 1, ty + T, back, 2.30, 2.34, cream)
+    for u in (door - .16, door + dw + .13):                      # 出入台の仕切り（通路は開いている）
+        box(u, u + .03, ty + T, ty + .95, 0, 2.3, ins)
+        box(u, u + .03, back - .95, back, 0, 2.3, ins)
+    c = door + dw / 2
+    box(c - .42, c + .42, back - .03, back, 0, 1.95, fr, .006)   # 反対側の扉
+    pane([(c - .27, back - .034, .98), (c + .27, back - .034, .98), (c + .27, back - .034, 1.75), (c - .27, back - .034, 1.75)], mat("ts_night", (.004, .008, .018), .06))
+    bulb = emit("ts_bulb", (1, .68, .36), 9)
+    ball((c, ty + 1.35, 2.22), .10, bulb, (1, 1, .6), 24)
+    point((c, ty + 1.35, 2.05), 62, (1, .66, .34), .10)
+    q = c - 2.1
+    lamps = []
+    while q > x0:
+        lamps.append(q)
+        q -= 2.1
+    q = c + 2.1
+    while q < x1:
+        lamps.append(q)
+        q += 2.1
+    for q in lamps:
+        ball((q, ty + 1.35, 2.22), .10, bulb, (1, 1, .6), 24)
+        point((q, ty + 1.35, 2.05), 48, (1, .66, .34), .10)
+    for a, b in wins:
+        box(a - .02, a + .12, ty + .12, ty + 1.05, .35, 1.14, seat, .045)
+        box(a - .025, a + .125, ty + .17, ty + 1.0, .92, 1.16, linen, .03)
+        if people:
+            for dy in (.70, 1.95):
+                if rnd.random() < (.95 if dy < 1 else .7):
+                    person((a + b) / 2 + rnd.uniform(-.1, .14), ty + dy, .50, rnd.choice(coats), skin, hair, facing=-1, hat=rnd.random() < .22, h=rnd.uniform(.95, 1.06), tilt=rnd.uniform(-.05, .05))
+    # 屋根と雪、床下
+    sec = [(ty + (back - ty) * (1 - math.cos(t)) / 2, 2.22 + .46 * math.sin(t)) for t in [math.pi * k / 24 for k in range(25)]]
+    for off, mm, cut in ((0, iron, 0), (.07, snow, 2)):
+        ss = [(y, z + off) for y, z in sec[cut:25 - cut]]
+        n = len(ss)
+        mesh([(u, y, z) for u in (x0 - 1, x1 + 1) for y, z in ss], [(i, i + 1, i + 1 + n, i + n) for i in range(n - 1)], mm, True, .05 if off else 0)
+    tube([(x0 - 1, ty - .012, 2.225), (x1 + 1, ty - .012, 2.225)], .018, iron)
+    box(x0 - 1, x1 + 1, ty + .15, back - .15, -.95, -.13, ink)
+    box(door + dw + .42, door + dw + 1.10, ty - .012, ty, .50, .68, white, .004)
+    text(plate, (door + dw + .76, ty - .014, .59), .105, ink)
+    box(door - .62, door - .34, ty - .012, ty, .46, .74, white, .004)
+    text("3", (door - .48, ty - .014, .60), .24, ink)
