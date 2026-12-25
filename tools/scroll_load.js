@@ -8,7 +8,7 @@ const fs = require("fs");
 const path = require("path");
 const { chromium } = require("playwright");
 
-const MAX_LOAD = 3.5;
+const MAX_LOAD = 2;
 const MAX_IMAGE_KB = 900;
 const MAX_BLOCK_MS = 100;
 const DISTANCE = 4000;
@@ -25,14 +25,17 @@ function findHeavy() {
       const c = getComputedStyle(e, pseudo);
       if (pseudo && c.content === "none") continue;
       const n = name(e) + (pseudo || "");
+      const blur = Math.max(0, ...[...c.boxShadow.matchAll(/(?:-?[\d.]+px ){2}([\d.]+)px/g)].map(m => +m[1]));
+      if (!pseudo && blur > 16 && area(e) > screen / 4) found.add(`大きな要素の影のぼかし ${blur}px: ` + n);
       if ((c.backdropFilter || "none") !== "none") found.add("backdrop-filter: " + n);
+      if (c.position === "fixed" && c.display !== "none" && (pseudo || area(e) > screen / 3)) found.add("画面に固定した大きな層: " + n);
       if (c.backgroundAttachment.includes("fixed")) found.add("background-attachment: fixed: " + n);
-      if (!pseudo && area(e) > screen / 3 && (c.filter !== "none" || c.mixBlendMode !== "normal")) found.add("大きな要素の filter / mix-blend-mode: " + n);
+      if (!pseudo && area(e) > 12000 && (c.filter !== "none" || c.mixBlendMode !== "normal")) found.add("大きな要素の filter / mix-blend-mode: " + n);
     }
   }
   for (const a of document.getAnimations()) {
     const t = a.effect.target;
-    if (t && !a.effect.pseudoElement && a.effect.getTiming().iterations === Infinity && area(t) > screen / 3) found.add("大きな要素の終わらないアニメーション: " + name(t));
+    if (t && a.effect.getTiming().iterations === Infinity) found.add("終わらないアニメーション: " + name(t) + (a.effect.pseudoElement || ""));
   }
   return [...found];
 }
