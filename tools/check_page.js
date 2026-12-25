@@ -2,12 +2,14 @@
 /* 公開前の品質チェック。
  *   node tools/check_page.js [出力先=/tmp/ksr-check]
  * 今のページを「基準（12/21版）」「前回公開版（origin/main）」と同じ条件で撮影して横に並べ、
- * 画像切れ・横はみ出し・スクリプトのエラー・更新日時も調べる。問題があれば終了コード 1。
+ * 画像切れ・横はみ出し・スクリプトのエラー・更新日時も調べる。
+ * スマホ相当のスクロールの重さも測る（tools/scroll_load.js、40秒ほど）。問題があれば終了コード 1。
  */
 const { execSync } = require("child_process");
 const fs = require("fs");
 const path = require("path");
 const { chromium } = require("playwright");
+const checkScroll = require("./scroll_load");
 
 const BASE = "3cf6f7bfbf268d070dc6a207f52ce6ff5f956752";
 const root = path.resolve(__dirname, "..");
@@ -70,6 +72,7 @@ const pages = { base: unpack(BASE, "base"), prev: unpack("origin/main", "prev"),
     await c.screenshot({ path: path.join(out, `compare-${view}.png`), fullPage: true });
   }
   await b.close();
+  bad.push(...await checkScroll(pages.prev, pages.today));
   console.log(bad.length ? "要修正:\n" + bad.join("\n") : "自動チェックは問題なし");
   console.log(`見比べる画像: ${out}/compare-desktop.png, ${out}/compare-mobile.png（左から 基準12/21・前回・今日）`);
   process.exit(bad.length ? 1 : 0);
