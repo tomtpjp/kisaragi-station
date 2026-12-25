@@ -5,7 +5,7 @@
  */
 @font-face {
   font-family: "KSR Mincho";
-  src: url("assets/fonts/ksr-mincho.woff2?v=20261225") format("woff2");
+  src: url("assets/fonts/ksr-mincho.woff2?v=20261226") format("woff2");
   font-weight: 400 700;
   font-display: swap;
 }
@@ -143,14 +143,12 @@ h1 {
   animation: riseIn 0.9s ease backwards;
 }
 
-/* 2026-12-25 並び: 本日の次第(時計・全幅) → お知らせ／改札の台 → 7A の写真(全幅) → 引き継ぎ書／最後の放送 → 運行記録／時刻表 */
-.today, .seat { grid-column: span 12; }
+/* 2026-12-26 並び: 灯の点検(全幅) → お知らせ／着任届 → 絵葉書(全幅) → 改札の台のその後(全幅・4列) → 運行記録／時刻表 */
+.lamps, .postcard, .counter { grid-column: span 12; }
 .notice { grid-column: span 7; animation-delay: 0.08s; }
-.lostfound { grid-column: span 5; animation-delay: 0.12s; }
-.handover { grid-column: span 7; animation-delay: 0.16s; }
-.broadcast { grid-column: span 5; animation-delay: 0.2s; }
-.oplog { grid-column: span 7; animation-delay: 0.24s; }
-.timetable { grid-column: span 5; animation-delay: 0.28s; }
+.arrival { grid-column: span 5; animation-delay: 0.12s; }
+.oplog { grid-column: span 7; animation-delay: 0.2s; }
+.timetable { grid-column: span 5; animation-delay: 0.24s; }
 
 [hidden] { display: none !important; }
 
@@ -239,17 +237,6 @@ footer {
 
 h2 { letter-spacing: 0.08em; }
 
-.lostfound dl { margin: 10px 0 0; }
-.lostfound dl > div {
-  padding: 8px 0;
-  border-bottom: 1px dotted var(--line);
-}
-.lostfound dt { font-size: 0.95rem; color: #f6f0e4; }
-.lostfound dd { margin: 2px 0 0; font-size: 0.92rem; color: var(--accent-soft); }
-.lostfound dd.moved { color: #f0c98c; }
-.lostfound dd.done { color: #e3a9a3; text-decoration: line-through; text-decoration-color: rgba(227,169,163,0.6); }
-
-
 @keyframes twinkle {
   0% { opacity: 0.35; }
   45% { opacity: 0.6; }
@@ -271,103 +258,79 @@ h2 { letter-spacing: 0.08em; }
 }
 
 
-/* 7A の写真: 選んだところに琥珀の輪が付く */
-.seat { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); gap: 28px; align-items: center; }
-.seat-photo { order: 2; position: relative; overflow: hidden; border: 1px solid rgba(206, 220, 244, 0.3); box-shadow: 0 16px 38px rgba(0, 0, 0, 0.55); }
-.seat-photo img { display: block; width: 100%; height: auto; }
-#mark { position: absolute; aspect-ratio: 1; border: 2px solid #f0c890; border-radius: 50%; box-shadow: 0 0 0 1px rgba(4, 6, 12, 0.6), 0 0 22px rgba(240, 200, 144, 0.5); transform: translate(-50%, -50%) scale(1.6); opacity: 0; transition: all 0.6s ease; pointer-events: none; }
-#mark.on { opacity: 1; transform: translate(-50%, -50%); }
-.seat-side p { margin: 0; }
-.shots { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin: 20px 0; }
-.shots button { min-height: 48px; padding: 0; font: inherit; font-size: 1.08rem; color: var(--paper); background: rgba(206, 220, 244, 0.06); border: 1px solid rgba(206, 220, 244, 0.38); cursor: pointer; transition: background 0.3s, color 0.3s; }
-.shots button:hover { background: rgba(215, 154, 78, 0.2); }
-.shots button[aria-pressed="true"] { color: #24160a; background: #e2ab62; border-color: #e2ab62; }
-.shots button:focus-visible { outline: 3px solid #f6e6cc; outline-offset: 2px; }
-.seat-side .seat-note { min-height: 9em; padding-top: 14px; border-top: 1px dotted var(--line); font-size: 1.06rem; color: #f6e6cc; }
-
-/* 本日の次第: 時刻が来ると灯が進む */
-.today { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); gap: 36px; align-items: center; }
-#steps { margin: 0; padding: 0; list-style: none; }
-#steps li { position: relative; display: grid; grid-template-columns: 5.2em 1fr; padding: 9px 0 9px 34px; border-bottom: 1px dotted var(--line); }
-#steps li::before { content: ""; position: absolute; left: 6px; top: 18px; width: 12px; height: 12px; border: 1.5px solid var(--accent-soft); border-radius: 50%; background: #0b0f1b; z-index: 1; }
-#steps li:not(:last-child)::after { content: ""; position: absolute; left: 13px; top: 30px; bottom: -18px; width: 1px; background: rgba(206, 220, 244, 0.35); }
-#steps p { margin: 0; font-size: 1.1rem; }
-#steps small { display: block; font-size: 0.92rem; line-height: 1.7; color: var(--accent-soft); }
-#steps time { font-size: 1.1rem; font-variant-numeric: tabular-nums; color: #f0c890; }
-#steps .next::before { border-color: #ffe2ad; background: radial-gradient(circle at 40% 35%, #ffe2ad, #d79a4e 70%); box-shadow: 0 0 14px rgba(226, 171, 98, 0.9); animation: twinkle 2.4s ease-in-out infinite alternate; }
-#steps .next p { color: #ffe9c6; }
-#steps .done::before { background: #8c6a3c; border-color: #8c6a3c; }
-#steps .done::after { background: #8c6a3c; }
-#steps .done p, #steps .done time { color: rgba(206, 220, 244, 0.72); }
-
-/* 構内時計 */
-.clock svg { display: block; width: min(100%, 236px); margin: 6px auto 14px; overflow: visible; will-change: transform; }
-.clock .rim { fill: #2a1a10; stroke: #6e4a2a; stroke-width: 3; }
-.clock .face { fill: #ddd0ac; }
-.clock #ticks path { stroke: #1b1712; stroke-width: 1.2; }
-.clock #ticks .five { stroke-width: 3.2; }
-.clock .hand { fill: #14110e; }
-.clock .sec { stroke: #9c3220; stroke-width: 1.2; }
-.clock .hub { fill: #14110e; }
-.until { margin: 0; text-align: center; font-size: 1.16rem; color: #f0c890; font-variant-numeric: tabular-nums; }
-
-/* 引き継ぎ書: 黒いインクの本文に、青い書き足し */
-.sheet { padding: 14px 22px 20px; color: #2c2219; background: linear-gradient(168deg, #e2d6b8, #c8b78f); box-shadow: 0 12px 26px rgba(0, 0, 0, 0.45), inset 0 0 30px rgba(110, 80, 36, 0.3); transform: rotate(-0.5deg); }
-.sheet p { margin: 0; }
-.sheet-head { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0 16px; padding-bottom: 6px; border-bottom: 2px solid rgba(90, 50, 30, 0.6); }
-.sheet ol { margin: 0; padding-left: 1.5em; }
-.sheet li { padding: 8px 0 7px; border-bottom: 1px solid rgba(120, 60, 40, 0.25); }
-.sheet .ao { width: fit-content; margin-left: auto; color: #1f3f86; font-size: 1.06rem; transform: rotate(-1.2deg); }
-.sheet li:nth-child(even) .ao { transform: rotate(0.8deg) translateX(-14px); }
-
-/* 最後の車内放送 */
-.lead { margin: 0 0 14px; color: var(--accent-soft); }
-.broadcast blockquote { margin: 0; padding: 4px 0 4px 18px; border-left: 1px solid rgba(240, 200, 144, 0.55); }
-.broadcast blockquote p { margin: 0 0 12px; font-size: 1.1rem; }
-.broadcast blockquote p:last-child { margin: 0; color: #f6d9a8; }
-.broadcast blockquote .gap { font-size: 0.9rem; color: rgba(206, 220, 244, 0.68); }
-
 /* お知らせ */
 .notice article:not([hidden]) ~ article { margin-top: 16px; padding-top: 16px; border-top: 1px dotted var(--line); }
 .notice h3 { text-wrap: balance; margin: 0 0 4px; font-size: 1.12rem; line-height: 1.6; color: #f6e6cc; font-weight: 600; }
 .notice article p { margin: 0; }
 h2 .date { margin-left: 12px; font-size: 0.9rem; font-weight: 400; color: #f0c890; }
 
-/* 二つの運行記録 */
-.oplog table { margin-top: 10px; }
-.oplog th, .oplog td { vertical-align: top; padding: 11px 10px; }
-.oplog tbody th { width: 4.2em; padding-left: 0; font-weight: 400; color: #f0c890; font-variant-numeric: tabular-nums; }
-.oplog thead th:first-child { padding-left: 0; }
-.oplog td:last-child { color: #a9c3f7; background: rgba(120, 150, 220, 0.09); }
+/* 運行記録: 時刻の柱に沿って読む */
+.lead { margin: 0 0 14px; color: var(--accent-soft); }
+.log { margin: 0; padding: 0; list-style: none; }
+.log li { display: grid; grid-template-columns: 4.4em 1fr; padding: 9px 0; border-bottom: 1px dotted var(--line); }
+.log time { color: #f0c890; font-variant-numeric: tabular-nums; }
+.log p { margin: 0; color: #c3d4f8; }
+.log .key { margin-inline: -12px; padding-inline: 12px; border-bottom-color: transparent; background: rgba(215, 154, 78, 0.13); }
+.log .key p { color: #ffe9c6; }
 
 /* 時刻表 */
 .timetable td { font-variant-numeric: tabular-nums; }
 .timetable td:first-child, .timetable td:nth-child(2) { white-space: nowrap; }
 .timetable small { display: block; font-size: 0.84rem; color: var(--accent-soft); }
 
-/* 乗車券と手袋 */
-.ticket {
-  display: grid;
-  grid-template-columns: 1fr 118px;
-  margin: 4px 0 18px;
-  color: #2c2219;
-  background: repeating-linear-gradient(115deg, rgba(150, 90, 40, 0.10) 0 2px, transparent 2px 8px), linear-gradient(165deg, #ead9b4, #cdb88c);
-  clip-path: polygon(0 0, 56% 0, 56% 12px, calc(56% + 15px) 12px, calc(56% + 15px) 0, 100% 0, 100% 100%, 0 100%);
-}
-.ticket p { margin: 0; }
-.ticket > div { padding: 16px 16px 18px; }
-.ticket .route { font-size: 1.4rem; line-height: 1.5; letter-spacing: 0.06em; }
-.ticket .detail { font-variant-numeric: tabular-nums; }
-.ticket .detail b { color: #23427f; text-shadow: 0 0 5px rgba(35, 66, 127, 0.45); }
-.ticket .stub { border-left: 2px dashed rgba(90, 66, 30, 0.55); font-size: 0.9rem; }
-.ticket .name { height: 40px; border-bottom: 1px solid rgba(60, 42, 20, 0.7); }
+/* 灯の点検: 天井から下がる七つの灯 */
+.lamps-head { display: grid; grid-template-columns: auto 1fr; gap: 4px 28px; align-items: baseline; }
+.lamps-head p { margin: 0; }
+.lamp-row { display: grid; grid-template-columns: repeat(7, 1fr); margin-top: 14px; border-top: 3px solid #4a3524; background: linear-gradient(180deg, rgba(4, 6, 12, 0.55), rgba(74, 53, 36, 0.24)); }
+.lamp-row button { display: grid; justify-items: center; gap: 2px; padding: 0 2px 14px; font: inherit; line-height: 1.5; color: var(--accent-soft); background: none; border: 0; border-bottom: 3px solid transparent; cursor: pointer; }
+.lamp-row svg { display: block; width: 100%; max-width: 128px; height: auto; }
+.lamp-row b { font-size: 1.3rem; font-weight: 600; color: #f6e6cc; }
+.lamp-row span { font-size: 0.92rem; }
+.lamp-row .wire { stroke: #6b625a; stroke-width: 1.6; }
+.lamp-row .shade { fill: #2f5a4c; stroke: #6f9585; stroke-width: 1; }
+.lamp-row .bulb { fill: #ffe3b3; }
+.lamp-row .beam { fill: #f0b566; opacity: 0.16; transition: opacity 0.4s; }
+.lamp-row button:hover .beam { opacity: 0.3; }
+.lamp-row [aria-pressed="true"] { border-bottom-color: #e2ab62; }
+.lamp-row [aria-pressed="true"] .beam { opacity: 0.55; }
+.lamp-row [aria-pressed="true"] span { color: #ffe9c6; }
+.lamp-row button:focus-visible { outline: 3px solid #f6e6cc; outline-offset: -3px; }
+.lamp-row.lit .beam, .lamp-row.lit .bulb { animation: lampOn 0.5s calc(var(--i) * 0.28s) steps(4, end) backwards; }
+@keyframes lampOn { 0%, 40% { opacity: 0; } 25% { opacity: 0.5; } }
+.lamp-note { min-height: 1.8em; margin: 16px 0 0; font-size: 1.12rem; color: #f6e6cc; text-wrap: pretty; }
 
-.blot { display: inline-block; font-size: 1.9rem; line-height: 40px; color: #23427f; filter: blur(3.4px); transform: rotate(-4deg); }
+/* 着任届: 生成りの用紙に青い代筆 */
+.form { position: relative; padding: 8px 20px 18px; color: #2c2219; background: linear-gradient(168deg, #e2d6b8, #c8b78f); }
+.form dl { margin: 0; }
+.form dl > div { display: grid; grid-template-columns: 4.4em 1fr; padding: 10px 0 8px; border-bottom: 1px solid rgba(120, 60, 40, 0.35); }
+.form dt { font-size: 0.95rem; }
+.form dd { margin: 0; }
+.ao { color: #1f3f86; font-size: 1.06rem; }
+.seal { position: absolute; right: 16px; top: 86px; padding: 2px 7px; font-size: 1.05rem; line-height: 1.5; color: #a5301f; border: 2px solid; border-radius: 4px; transform: rotate(-9deg); opacity: 0.8; }
 
-.called { font-size: 1.35rem; line-height: 40px; color: #23427f; }
-.last th, .last td { border-top: 1px solid var(--accent); }
-.ended td { color: rgba(206, 220, 244, 0.68); }
-.ended td:nth-child(-n+2) { text-decoration: line-through; }
+/* 絵葉書: 表と裏を、少しずらして重ねる */
+.cards { display: grid; grid-template-columns: minmax(0, 13fr) minmax(0, 11fr); align-items: center; padding: 6px 4px 10px; }
+.card-front, .card-back { background: #ddd0b0; color: #2c2219; border: 1px solid #a8966c; }
+.card-front { margin: 0; padding: 14px 14px 8px; transform: rotate(-1.4deg); }
+.card-front img { display: block; width: 100%; height: auto; }
+.card-front figcaption { padding-top: 6px; letter-spacing: 0.3em; text-align: center; font-size: 0.95rem; }
+.card-back { position: relative; display: grid; grid-template-columns: 1fr 150px; margin-left: -26px; transform: rotate(1.1deg); background: linear-gradient(160deg, #e6dbbf, #cfc09a); box-shadow: -8px 10px 16px rgba(0, 0, 0, 0.4); }
+.msg { padding: 20px 16px 20px 22px; border-right: 1px solid rgba(90, 66, 30, 0.5); }
+.msg p { margin: 0 0 10px; line-height: 1.75; }
+.msg p:last-child { margin: 16px 0 0; }
+.addr { padding: 12px 10px; }
+.addr svg { display: block; width: 100%; overflow: visible; }
+.addr .to { margin: 34px auto 0; writing-mode: vertical-rl; font-size: 1.05rem; line-height: 2; }
+.addr .to b { font-size: 1.5rem; font-weight: 600; letter-spacing: 0.2em; }
+
+/* 改札の台のその後 */
+.msg p, .log p, .counter p, .notice article p, .rules li { text-wrap: pretty; }
+.counter ul { display: grid; grid-template-columns: repeat(4, 1fr); padding: 0; list-style: none; }
+.counter li { padding: 4px 18px; border-left: 1px solid var(--line); }
+.counter li:first-child { padding-left: 0; border-left: 0; }
+.counter b { font-weight: 600; font-size: 1.12rem; color: #f0c890; }
+.counter p { margin: 4px 0 0; }
+
 .rules { margin: 14px 0 0; padding: 0; list-style: none; font-size: 0.95rem; }
 .rules li { padding: 7px 0; border-bottom: 1px dotted var(--line); }
 
@@ -377,26 +340,28 @@ h2 .date { margin-left: 12px; font-size: 0.9rem; font-weight: 400; color: #f0c89
   /* スマホ: 画面に固定した全面の層・動き続けるもの・大きな影のぼかしを置かない（prompts/daily-update.md「軽さの基準」）。
      星は焼き込んだ画像を地に敷き、ページと一緒に流す */
   .film-grain, .star-layer { display: none; }
-  body { background: url("assets/stars.webp?v=20261225") 0 0 / 340px 460px, linear-gradient(170deg, var(--bg-1), var(--bg-2)); }
+  body { background: url("assets/stars.webp?v=20261226") 0 0 / 340px 460px, linear-gradient(170deg, var(--bg-1), var(--bg-2)); }
   .hero { background: radial-gradient(ellipse 62% 90% at 30% 40%, rgba(232, 168, 84, 0.09), transparent); }
-  h1, #steps .next::before { animation-iteration-count: 2; }
-  .panel, .hero-frame, .seat-photo { box-shadow: none; }
-  .sheet { box-shadow: none; background: linear-gradient(90deg, rgba(110, 80, 36, 0.22), transparent 24px calc(100% - 24px), rgba(110, 80, 36, 0.22)), linear-gradient(168deg, #e2d6b8, #c8b78f); }
+  h1 { animation-iteration-count: 2; }
+  .panel, .hero-frame, .card-back { box-shadow: none; }
   .hero { padding: 48px 12px 24px; }
   .hero-frame { width: 100%; padding: 6px; }
   .hero-frame::before { inset: 6px; }
   .hero-caption { display: grid; gap: 2px; }
   .container { grid-template-columns: minmax(0, 1fr); width: min(560px, 94%); gap: 16px; margin-top: 20px; }
   .container > .panel { grid-column: 1; grid-row: auto; padding: 32px 18px 22px; }
-  .container > .today, .container > .seat { grid-template-columns: minmax(0, 1fr); gap: 18px; }
-  #steps li { grid-template-columns: 4.2em 1fr; padding-left: 30px; }
-  .clock svg { width: 190px; }
-  .container > .seat { padding-top: 24px; }
-  .seat-photo { order: 0; margin-inline: -18px; border-inline: 0; }
-  .seat-side .seat-note { min-height: 7.5em; }
-  .sheet { padding-inline: 14px; }
-  .oplog th, .oplog td { padding: 10px 7px; font-size: 0.94rem; }
-  .oplog tbody th { width: 3.2em; }
-  .ticket { grid-template-columns: 1fr; }
-  .ticket .stub { border-left: 0; border-top: 2px dashed rgba(90, 66, 30, 0.55); }
+  .lamps-head { grid-template-columns: minmax(0, 1fr); }
+  .lamp-row { margin-inline: -18px; }
+  .lamp-row.lit .beam, .lamp-row.lit .bulb { animation: none; }
+  .lamp-row button { padding-inline: 0; }
+  .lamp-row span { display: none; }
+  .lamp-note { min-height: 7em; }
+  .form { padding-inline: 14px; }
+  .cards { grid-template-columns: minmax(0, 1fr); padding: 4px 0; }
+  .card-front { margin-inline: -8px; padding: 10px 10px 6px; }
+  .card-back { grid-template-columns: minmax(0, 1fr) 104px; margin: -8px -6px 0; }
+  .msg { padding: 18px 12px 18px 14px; }
+  .addr { padding: 10px 8px; }
+  .counter ul { grid-template-columns: minmax(0, 1fr); }
+  .counter li, .counter li:first-child { padding: 10px 0; border-left: 0; border-bottom: 1px dotted var(--line); }
 }

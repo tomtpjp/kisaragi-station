@@ -4,16 +4,16 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>きさらぎ駅 公式案内</title>
-  <meta name="description" content="きさらぎ駅の架空公式ホームページ。本日23時58分発の777Mのご案内、改札口の記録写真、お知らせを掲示しています。">
+  <meta name="description" content="きさらぎ駅の架空公式ホームページ。後任の当直の着任、左手の通路の点検結果、比奈から届いた絵葉書を掲示しています。">
   <meta property="og:title" content="きさらぎ駅 公式案内">
-  <meta property="og:description" content="本日 23時58分、777M が発車いたします。お乗りになる方は、お一人です。">
+  <meta property="og:description" content="後任の当直が、B出口より着任いたしました。B出口は、長期閉鎖中です。">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://tomtpjp.github.io/kisaragi-station/">
-  <meta property="og:image" content="https://tomtpjp.github.io/kisaragi-station/assets/hero.webp?v=20261225">
+  <meta property="og:image" content="https://tomtpjp.github.io/kisaragi-station/assets/hero.webp?v=20261226">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="theme-color" content="#04060c">
-  <link rel="preload" href="assets/fonts/ksr-mincho.woff2?v=20261225" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="styles.css?v=20261225c">
+  <link rel="preload" href="assets/fonts/ksr-mincho.woff2?v=20261226" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="styles.css?v=20261226">
 </head>
 <body>
   <div class="film-grain" aria-hidden="true"></div>
@@ -22,155 +22,120 @@
   <header class="hero">
     <p class="station-code">KT-00 / Unknown Line</p>
     <h1>きさらぎ駅</h1>
-    <p class="subtitle"><span data-when="before">本日 23時58分、777M が発車いたします。お乗りになる方は、お一人です。</span><span data-when="after" hidden>777M は、定刻に発車いたしました。ご乗車は 1名です。</span></p>
+    <p class="subtitle">後任の当直が、B出口より着任いたしました。B出口は、長期閉鎖中です。</p>
     <div class="hero-frame">
-      <img data-when="before" src="assets/hero.webp?v=20261225" width="1600" height="1040" fetchpriority="high" alt="夜の改札口。木の柵と改札の台の向こう、雪のホームに緑とクリーム色の列車が停まり、3号車の扉がひとつだけ開いている。扉の脇に制帽の係員が立ち、改札から扉の前まで一人分の足跡が続く。台の上には灰色の手袋が二つと乗車券。柱時計は2時40分">
-      <img data-when="after" hidden loading="lazy" decoding="async" src="assets/hero-after.webp?v=20261225" width="1600" height="1040" alt="同じ改札口。列車も係員の姿もなく、足跡だけがホームの縁まで続いて終わっている。遠くに小さな灯がひとつ。台の上には制帽と、灰色の手袋が片方。柱時計は23時59分">
-      <div class="hero-caption" data-when="before">
-        <span>構内記録写真 / 改札口。停車位置の確認のため、一度だけ入線した 777M（奥の係員が撮影）</span>
-        <span>記録時刻 2026/12/25 02:40</span>
-      </div>
-      <div class="hero-caption" data-when="after" hidden>
-        <span>構内記録写真 / 改札口。発車のあと（奥の係員が撮影）</span>
-        <span>記録時刻 2026/12/25 23:59</span>
+      <img src="assets/hero.webp?v=20261226" width="1600" height="1040" fetchpriority="high" alt="古いタイル張りの地下通路。天井から緑の笠の灯が奥へ一列に七つ下がり、濡れた石の床に映っている。床には雪の付いた足跡が、奥から手前まで続く。「この先 閉鎖中」の柵は左の壁ぎわへ寄せられ、「B出口」の看板の先、突き当たりの階段の上で扉が開いている。青い雪明かりを背に、外套の人影がひとり立っている">
+      <div class="hero-caption">
+        <span>構内記録写真 / 左手の通路。突き当たりが B出口（奥の係員が撮影）</span>
+        <span>記録時刻 2026/12/26 02:41</span>
       </div>
     </div>
   </header>
 
   <main class="container">
-    <section class="panel today" aria-labelledby="today-title">
-      <div class="clock">
-        <svg viewBox="-110 -110 220 220" role="img" aria-label="構内時計の文字盤">
-          <radialGradient id="shade"><stop offset="0.72" stop-opacity="0.6"/><stop offset="0.86" stop-opacity="0.24"/><stop offset="1" stop-opacity="0"/></radialGradient>
-          <circle cy="11" r="132" fill="url(#shade)"/><circle r="104" class="rim"/><circle r="94" class="face"/>
-          <g id="ticks"></g>
-          <path id="h" class="hand" d="M-3.4 14 L-2.4 -50 L2.4 -50 L3.4 14Z" transform="rotate(80)"/>
-          <path id="m" class="hand" d="M-2.6 18 L-1.6 -78 L1.6 -78 L2.6 18Z" transform="rotate(240)"/>
-          <path id="s" class="sec" d="M0 22 L0 -82"/>
-          <circle r="5" class="hub"/>
-        </svg>
-        <p class="until" id="until">本日 23時58分発</p>
-        <p class="panel-note"><span data-when="before">発車までの時間です。時計が止まっている間も、列車は近づいております。</span><span data-when="after" hidden>この時計は、今夜から 2時40分にも停止いたしません。</span></p>
+    <section class="panel lamps" aria-labelledby="lamps-title">
+      <div class="lamps-head">
+        <h2 id="lamps-title">左手の通路 灯の点検</h2>
+        <p>設備台帳では、灯は六か所です。昨夜は七つ点きました。お確かめになりたい灯をお選びください。</p>
       </div>
-      <div class="steps">
-        <h2 id="today-title">本日の次第<time class="date" datetime="2026-12-25">12月25日</time></h2>
-        <ol id="steps">
-          <li data-at="17:00"><time>17:00</time><p>3番ホームの除雪<small>改札から 3号車の扉まで、一人分の幅で行います。</small></p></li>
-          <li data-at="22:00"><time>22:00</time><p>待合室を閉めます<small>お待ちの方は、駅務室へどうぞ。椅子は二つございます。</small></p></li>
-          <li data-at="23:30"><time>23:30</time><p>改札開始<small>お一人さまに限ります。</small></p></li>
-          <li data-at="23:45"><time>23:45</time><p>お名前の確認<small>お呼びします。ご自分の名前でしたら、お返事ください。</small></p></li>
-          <li data-at="23:52"><time>23:52</time><p>777M 入線<small>扉は、3号車の一か所だけが開きます。</small></p></li>
-          <li data-at="23:58" class="dep"><time>23:58</time><p>発車<small>制帽は、改札の台にお返しください。</small></p></li>
-        </ol>
+      <div class="lamp-row" role="group" aria-label="通路の灯（手前から）">
+        <button type="button" aria-pressed="false" data-note="異状なし。夜間の点検は、この灯が見えれば済んだことになっておりました。" style="--i:6"><svg viewBox="0 0 80 96" aria-hidden="true"><path class="beam" d="M20 46 L60 46 L78 96 L2 96Z"/><path class="wire" d="M40 0 V24"/><path class="shade" d="M34 24 H46 L64 44 H16Z"/><circle class="bulb" cx="40" cy="47" r="6"/></svg><b>一</b><span>手前の灯</span></button>
+        <button type="button" aria-pressed="false" data-note="異状なし。左の壁の「点検済」には、灯は六か所とあります。紙は、今朝も新しいままです。" style="--i:5"><svg viewBox="0 0 80 96" aria-hidden="true"><path class="beam" d="M20 46 L60 46 L78 96 L2 96Z"/><path class="wire" d="M40 0 V24"/><path class="shade" d="M34 24 H46 L64 44 H16Z"/><circle class="bulb" cx="40" cy="47" r="6"/></svg><b>二</b><span>掲示の前</span></button>
+        <button type="button" aria-pressed="false" data-note="異状なし。灯の下に、雪の付いた足跡がございます。写真のご本人は、まだ階段の上にいらっしゃいます。" style="--i:4"><svg viewBox="0 0 80 96" aria-hidden="true"><path class="beam" d="M20 46 L60 46 L78 96 L2 96Z"/><path class="wire" d="M40 0 V24"/><path class="shade" d="M34 24 H46 L64 44 H16Z"/><circle class="bulb" cx="40" cy="47" r="6"/></svg><b>三</b><span>看板の先</span></button>
+        <button type="button" aria-pressed="false" data-note="異状なし。奥から数えても四つ目です。灯が七つになったため、初めて真ん中ができました。" style="--i:3"><svg viewBox="0 0 80 96" aria-hidden="true"><path class="beam" d="M20 46 L60 46 L78 96 L2 96Z"/><path class="wire" d="M40 0 V24"/><path class="shade" d="M34 24 H46 L64 44 H16Z"/><circle class="bulb" cx="40" cy="47" r="6"/></svg><b>四</b><span>真ん中</span></button>
+        <button type="button" aria-pressed="false" data-note="異状なし。入口から 31歩。戻りは 30歩でした。歩幅の都合と思われます。" style="--i:2"><svg viewBox="0 0 80 96" aria-hidden="true"><path class="beam" d="M20 46 L60 46 L78 96 L2 96Z"/><path class="wire" d="M40 0 V24"/><path class="shade" d="M34 24 H46 L64 44 H16Z"/><circle class="bulb" cx="40" cy="47" r="6"/></svg><b>五</b><span>地上の下</span></button>
+        <button type="button" aria-pressed="false" data-note="設備台帳にある最後の灯です。球切れのまま、取り替えの順番を待っておりました。昨夜は点きました。" style="--i:1"><svg viewBox="0 0 80 96" aria-hidden="true"><path class="beam" d="M20 46 L60 46 L78 96 L2 96Z"/><path class="wire" d="M40 0 V24"/><path class="shade" d="M34 24 H46 L64 44 H16Z"/><circle class="bulb" cx="40" cy="47" r="6"/></svg><b>六</b><span>台帳の終わり</span></button>
+        <button type="button" aria-pressed="true" data-note="台帳にございません。傘にほこりがなく、球は新品です。奥の係員は「お迎えの日だけ点きます」と申しております。" style="--i:0"><svg viewBox="0 0 80 96" aria-hidden="true"><path class="beam" d="M20 46 L60 46 L78 96 L2 96Z"/><path class="wire" d="M40 0 V24"/><path class="shade" d="M34 24 H46 L64 44 H16Z"/><circle class="bulb" cx="40" cy="47" r="6"/></svg><b>七</b><span>B出口</span></button>
       </div>
+      <p class="lamp-note" id="lamp-note" aria-live="polite">台帳にございません。傘にほこりがなく、球は新品です。奥の係員は「お迎えの日だけ点きます」と申しております。</p>
     </section>
 
     <section class="panel notice" aria-labelledby="news-title">
-      <h2 id="news-title">お知らせ<time class="date" datetime="2026-12-25">2026/12/25</time></h2>
-      <article data-when="after" hidden>
-        <h3>777M は発車いたしました</h3>
-        <p>23時58分、定刻です。ご乗車は 1名、改札の通過記録もございます。お忘れ物の手袋（左手）は、当駅でお預かりしております。</p>
+      <h2 id="news-title">お知らせ<time class="date" datetime="2026-12-26">2026/12/26</time></h2>
+      <article>
+        <h3>本日からの当直は、1名です</h3>
+        <p>未明 2時41分、後任の係員が着任いたしました。なお、奥の係員は、もとより人数に含めておりません。</p>
       </article>
       <article>
-        <h3>本日のお見送りは、当直の係員が務めます</h3>
-        <p>当直の係員より「お客さまがお見えになるまで、扉の前でお待ちしたい」との申し出があり、承認いたしました。奥の係員は、改札に残ります。</p>
+        <h3>B出口は、引き続き閉鎖中です</h3>
+        <p>扉は開いておりますが、閉鎖中です。内側から打ち付けてあった板は、内側から外されておりました。昨夜、通路に入った者はおりません。</p>
       </article>
       <article>
-        <h3>特別 999M の運転を終了しました</h3>
-        <p>最終列車は昨夜 25時00分、当駅に停車いたしました。お降りの方はございません。長らくのご利用、ありがとうございました。</p>
+        <h3>構内時計は、止まりませんでした</h3>
+        <p>2時40分を過ぎても動いたのは、記録のある限り初めてです。この時刻にお待ち合わせの方は、お相手がお見えにならないことがございます。</p>
       </article>
-      <article data-when="before">
-        <h3>未明に列車をご覧になった方へ</h3>
-        <p>2時40分ごろの 777M は、停車位置を確かめるためのものです。ご乗車にはなれません。車内から手を振られた場合も、本日の夜までお待ちください。</p>
-      </article>
-      <p class="auto-updated">最終自動更新: <time id="last-updated" datetime="2026-12-25T05:08:00+09:00">2026/12/25 05:08</time></p>
+      <p class="auto-updated">最終自動更新: <time id="last-updated" datetime="2026-12-26T04:59:00+09:00">2026/12/26 04:59</time></p>
     </section>
 
-    <section class="panel lostfound" aria-labelledby="lost-title">
-      <h2 id="lost-title">改札の台でのお預かり</h2>
-      <div class="ticket">
-        <div>
-          <p>普通乗車券</p>
-          <p class="route">きさらぎ駅 <span aria-hidden="true">→</span><span class="vh">から</span> 比奈</p>
-          <p class="detail">12.25　<b>777M</b>　3号車　<b>7A</b></p>
+    <section class="panel arrival" aria-labelledby="arr-title">
+      <h2 id="arr-title">着任届</h2>
+      <div class="form">
+        <dl>
+          <div><dt>氏名</dt><dd class="ao">23時45分に呼ばれたら、思い出すそうです</dd></div>
+          <div><dt>前任地</dt><dd class="ao">比奈駅（夜勤）</dd></div>
+          <div><dt>経路</dt><dd class="ao">線路沿いに徒歩。B出口より</dd></div>
+          <div><dt>携行品</dt><dd class="ao">手袋 右手のみ ／ 絵葉書 一枚</dd></div>
+          <div><dt>質問</dt><dd class="ao">「時計は、もう止まりませんか」</dd></div>
+        </dl>
+        <span class="seal" aria-hidden="true">承認</span>
+      </div>
+      <p class="panel-note">青い字は、奥の係員の代筆です。筆跡を見た後任の係員は「自分で書いたのかと思った」と申しております。</p>
+    </section>
+
+    <section class="panel postcard" aria-labelledby="card-title">
+      <h2 id="card-title">比奈からの絵葉書</h2>
+      <p class="lead">後任の係員の外套に入っておりました。預かった覚えはないとのことです。</p>
+      <div class="cards">
+        <figure class="card-front">
+          <img src="assets/postcard-hina.webp?v=20261226" width="1200" height="780" loading="lazy" decoding="async" alt="単色刷りの古い絵葉書。雪の比奈駅のホームに、外套と帽子の人々が線路の方を向いて一列に並んでいる。列は奥まで続き、手前に一人分だけ間が空いている">
+          <figcaption>比奈驛 お出迎へ</figcaption>
+        </figure>
+        <div class="card-back">
+          <div class="msg">
+            <p>無事に着きました。定刻だそうです。</p>
+            <p>ホームには皆さんがお並びで、一人分だけ空けてありました。立ってみると、ちょうどでした。</p>
+            <p>こちらでは、名前で呼ばれます。まだ慣れません。</p>
+            <p>毛布と柚子を、ありがとう。</p>
+            <p>追伸　B出口の灯を、つけておいてください。</p>
+          </div>
+          <div class="addr">
+            <svg viewBox="0 0 150 104" role="img" aria-label="切手と消印。消印は、比奈、12月20日">
+              <rect x="78" y="6" width="62" height="78" fill="#d8cba6" stroke="#a08a5a" stroke-width="3" stroke-dasharray="3 3"/>
+              <rect x="84" y="12" width="50" height="66" fill="#3f5f55"/>
+              <path d="M109 12 V32 M99 32 H119 L126 44 H92Z" fill="#d8cba6" stroke="#d8cba6"/><path d="M96 46 H122 L132 78 H86Z" fill="#d8cba6" opacity=".45"/>
+              <g fill="none" stroke="#2a2724" stroke-width="2.2" opacity=".82" transform="rotate(-11 56 56)"><circle cx="56" cy="56" r="40"/><circle cx="56" cy="56" r="35" stroke-width="1"/><path d="M21 46 H91 M21 66 H91"/></g>
+              <g fill="#2a2724" opacity=".88" text-anchor="middle" transform="rotate(-11 56 56)"><text x="56" y="40" font-size="15">比奈</text><text x="56" y="61.5" font-size="15">12.20</text><text x="56" y="83" font-size="13">前0-6</text></g>
+            </svg>
+            <p class="to">きさらぎ驛<br><b>当直 殿</b></p>
+          </div>
         </div>
-        <div class="stub"><p>お名前</p>
-          <p class="name" data-when="before"><span class="blot" aria-hidden="true">当直</span><span class="vh">二文字目までにじんでいて、読めません</span></p>
-          <p class="name called" data-when="after" hidden>ご本人</p>
-        </div>
       </div>
-      <p class="panel-note"><span data-when="before">お名前は、二文字目まで湿って参りました。当直の係員は「見覚えのある字だが、お客さまのことなので」と、読むのを控えております。</span><span data-when="after" hidden>お名前は、ご本人が読み上げました。はっきりとしたお声でした。</span></p>
-      <dl data-when="before">
-        <div><dt>手袋（灰・左手）</dt><dd>改札の台 ／ 保管期限 本日</dd></div>
-        <div><dt>手袋（灰・左手）</dt><dd>改札の台 ／ 夜明けに乾く</dd></div>
-        <div><dt>手袋（灰・右手）</dt><dd>当直の係員が着用中 ／ お気づきでない</dd></div>
-      </dl>
-      <dl data-when="after" hidden>
-        <div><dt>制帽</dt><dd>お返しいただきました ／ まだ温かい</dd></div>
-        <div><dt>手袋（灰・左手）</dt><dd>一つ残りました ／ どなたの分か、承っておりません</dd></div>
-      </dl>
+      <p class="panel-note">消印は 12月20日です。差出人の方が当駅をお発ちになったのは、昨夜 23時58分でした。お並びの方は 47名です。お数えになる際は、空いているところを含めないでください。</p>
     </section>
 
-    <section class="panel seat" aria-labelledby="seat-title">
-      <div class="seat-photo">
-        <img src="assets/seat-7a.webp?v=20261225" width="1440" height="936" loading="lazy" decoding="async" alt="777M の車内。臙脂色の座席の窓側に、たたんだ毛布と柚子、小さな切符が置かれている。座席には誰もいないが、暗い窓の映り込みには、その席に座る制帽の人影がある">
-        <i id="mark" aria-hidden="true"></i>
-      </div>
-      <div class="seat-side">
-        <h2 id="seat-title">3号車 7A のご用意</h2>
-        <p>扉の開いている間に撮影しました。気になるところをお選びください。</p>
-        <div class="shots" role="group" aria-label="写真の見どころ">
-          <button type="button" aria-pressed="false">柚子</button>
-          <button type="button" aria-pressed="false">毛布</button>
-          <button type="button" aria-pressed="false">窓</button>
-        </div>
-        <p class="seat-note" id="seat-note" aria-live="polite">お席は清掃済みです。先にお掛けの方は、いらっしゃいません。</p>
-      </div>
-    </section>
-
-    <section class="panel handover" aria-labelledby="hand-title">
-      <h2 id="hand-title">引き継ぎ書</h2>
-      <div class="sheet">
-        <p class="sheet-head"><span>26日からの当直 殿</span><span>当直の係員 記</span></p>
-        <ol>
-          <li><p>時計は毎晩 2時40分に止まる。故障ではない。待っていれば動く。</p><p class="ao">明日からは、止まりません。</p></li>
-          <li><p>椅子の毛布は片付けないこと。誰のものかは、聞きそびれた。</p><p class="ao">お席へお持ちします。</p></li>
-          <li><p>ストーブの石炭は、奥の係員が足してくれる。礼を言うこと。</p><p class="ao">毎朝、言っていただきました。</p></li>
-          <li><p>777M のお客さまがお見えにならないときは、名前をお呼びすること。</p><p class="ao">私がお呼びします。</p></li>
-          <li><p>後任が誰なのか、まだ聞いていない。よろしく伝えてほしい。</p><p class="ao">伝わっております。</p></li>
-        </ol>
-      </div>
-      <p class="panel-note">青い字は、奥の係員が今朝書き足したものです。当直の係員は「引き継ぎが済んでいるように見える」と申しております。</p>
-    </section>
-
-    <section class="panel broadcast" aria-labelledby="bc-title">
-      <h2 id="bc-title">999M 最後の車内放送</h2>
-      <p class="lead">12月24日 25時00分。扉が開いている間に、ホームで聞き取れた分です。</p>
-      <blockquote>
-        <p>きさらぎ、きさらぎです。お降りの方は、もういらっしゃいません。</p>
-        <p class="gap">（雑音 四秒）</p>
-        <p>20日にこちらでお降りになったお客さまは、改札をまだお通りになっておりません。</p>
-        <p>お見かけの際は、駅の方からお声がけください。</p>
-        <p class="gap">（雑音 二秒）</p>
-        <p>制服が、よくお似合いでした。</p>
-      </blockquote>
-      <p class="panel-note">当直の係員は、放送中ずっとホームに立っておりましたが、「雑音しか聞こえなかった」と記しております。</p>
+    <section class="panel counter" aria-labelledby="counter-title">
+      <h2 id="counter-title">改札の台のその後</h2>
+      <ul>
+        <li><b>制帽</b><p>後任の係員へ貸与。寸法の直しは、必要ございませんでした。</p></li>
+        <li><b>手袋（灰・左手）</b><p>後任の係員がお受け取りになりました。右手と、対でした。</p></li>
+        <li><b>乗車券</b><p>切り取った小さな紙片だけが残っております。お名前の側です。</p></li>
+        <li><b>毛布</b><p>7A へお持ちしました。今朝、駅務室の椅子にも掛かっております。</p></li>
+      </ul>
     </section>
 
     <section class="panel oplog" aria-labelledby="log-title">
-      <h2 id="log-title">12月24日 夜間の運行記録</h2>
-      <table>
-        <thead><tr><th>時刻</th><th>当直の係員</th><th>奥の係員</th></tr></thead>
-        <tbody>
-          <tr><th>23:58</th><td>777M 発車。乗車 0名。</td><td>777M 発車。乗車 0名。あと一日。</td></tr>
-          <tr><th>25:00</th><td>999M 停車。降車 0名。雑音あり。</td><td>999M 停車。運転士に礼を言う。</td></tr>
-          <tr><th>02:40</th><td class="none"><span class="vh">記入なし</span></td><td>777M 入線。3号車の扉を開ける。あの人は扉の前で、中を見ている。</td></tr>
-          <tr><th>03:10</th><td class="none"><span class="vh">記入なし</span></td><td>まだ見ている。名前は呼ばない。今日の夜でよい。</td></tr>
-          <tr><th>04:37</th><td>記入中。袖から柚子の匂いがする。</td><td>扉を閉める。おかえりなさい。</td></tr>
-          <tr><th>05:00</th><td>本日のお見送りを志願する。</td><td>承認。</td></tr>
-          <tr data-when="after" hidden class="last"><th>23:58</th><td class="none"><span class="vh">記入なし</span></td><td>777M 定刻に発車。乗車 1名。</td></tr>
-        </tbody>
-      </table>
+      <h2 id="log-title">12月25日 夜間の運行記録</h2>
+      <p class="lead">当直の交代により、奥の係員が記入しました。</p>
+      <ol class="log">
+        <li><time>23:45</time><p>お名前をお呼びする。一度でお返事があった。</p></li>
+        <li><time>23:58</time><p>777M 定刻に発車。乗車 1名。改札の通過記録あり。</p></li>
+        <li><time>00:30</time><p>ストーブに石炭を足す。今夜は、礼を言う人がいない。</p></li>
+        <li><time>02:40</time><p>構内時計、止まらず。左手の通路の灯が、奥から順に点く。七つ。</p></li>
+        <li class="key"><time>02:41</time><p>B出口より 1名。雪を払わずにお入りになる。</p></li>
+        <li><time>02:55</time><p>制帽をお渡しする。「まだ温かいですね」とのこと。</p></li>
+        <li><time>04:37</time><p>後任の係員、運行記録の綴りを開く。12月18日の頁から読みはじめる。</p></li>
+        <li class="key"><time>05:00</time><p>比奈駅より着信。「定刻に到着。お一人、確かに」</p></li>
+      </ol>
     </section>
 
     <section class="panel timetable" aria-labelledby="times-title">
@@ -180,83 +145,36 @@
         <tbody>
           <tr><td>普通 721M</td><td>22:41</td><td>比奈</td></tr>
           <tr><td>普通 743M</td><td>23:17</td><td>比奈</td></tr>
-          <tr class="delayed"><td>最終 777M</td><td>23:58</td><td>比奈<small><span data-when="before">満席（お一人さまのお席を含む）</span><span data-when="after" hidden>発車済み ／ 満席</span></small></td></tr>
+          <tr class="delayed"><td>最終 777M</td><td>23:58</td><td>比奈<small>全 48席、空いております</small></td></tr>
           <tr><td>回送 000M</td><td>00:00</td><td>終点<small>停車しません</small></td></tr>
-          <tr class="ended"><td>特別 999M</td><td>25:00</td><td>――<small>運転を終了しました</small></td></tr>
         </tbody>
       </table>
       <ul class="rules">
-        <li>左手の通路は、深夜0時以降ご利用いただけません。</li>
-        <li>B出口は長期閉鎖中です。</li>
+        <li>左手の通路は、深夜0時以降ご利用いただけません。奥から来られる方は、この限りではございません。</li>
+        <li>B出口の外は、当駅の案内図に記載がございません。</li>
+        <li>待合室は、22時に閉めます。</li>
       </ul>
-      <p class="archive-meta">掲示番号 KSR-13（今朝は「25」。どなたがお読みになっても「25」です）</p>
+      <p class="archive-meta">掲示番号 KSR-13（今朝は「13」。本来の番号に戻りました。後任の係員だけが「31」と読みます）</p>
     </section>
   </main>
 
   <footer>
-    <p>きさらぎ駅 駅務室（<span data-when="before">当直 2名、23時58分まで</span><span data-when="after" hidden>当直 1名</span>）</p>
-    <p><span data-when="before">このページは、発車のあとに内容の一部が変わります。</span><span data-when="after" hidden>このページは、発車にあわせて内容の一部が変わりました。元には戻りません。</span></p>
+    <p>きさらぎ駅 駅務室（当直 1名）</p>
+    <p>通路の灯は、朝になっても消えておりません。</p>
   </footer>
 
   <script>
-    // 7A の写真: 選んだところに印を付け、案内を出す
+    // 通路の灯: 選んだ灯の点検結果を出す。見えたときに一度だけ、奥から順に点く
     (() => {
-      const mark = document.getElementById("mark"), note = document.getElementById("seat-note");
-      const spots = [
-        [49, 72, 9, "奥の係員が、冬至の夜の残りを置きました。22日に当直の係員へ渡したものと、同じ枝の実です。"],
-        [47, 82, 22, "駅務室の椅子に掛けてあった毛布です。車内は冷えませんが、比奈までは長くかかります。"],
-        [31, 36, 20, "23日の写真では、この席の映り込みだけが空いておりました。撮影のとき、車内には誰もおりません。"]
-      ];
-      const btns = [...document.querySelectorAll(".shots button")];
-      btns.forEach((b, i) => b.addEventListener("click", () => {
+      const row = document.querySelector(".lamp-row"), note = document.getElementById("lamp-note");
+      const btns = [...row.querySelectorAll("button")];
+      btns.forEach(b => b.addEventListener("click", () => {
         btns.forEach(x => x.setAttribute("aria-pressed", x === b));
-        const [x, y, r, t] = spots[i];
-        mark.style.cssText = `left:${x}%;top:${y}%;width:${r}%`;
-        mark.className = "on";
-        note.textContent = t;
+        note.textContent = b.dataset.note;
       }));
-    })();
-
-    // 構内時計と本日の次第: 日本時間で進む。23:58 を過ぎると、ページは発車後の内容に替わる
-    (() => {
-      const $ = id => document.getElementById(id), NS = "http://www.w3.org/2000/svg";
-      for (let i = 0; i < 60; i++) {
-        const l = document.createElementNS(NS, "path");
-        l.setAttribute("d", i % 5 ? "M0 -88 V-84" : "M0 -88 V-76");
-        l.setAttribute("transform", `rotate(${i * 6})`);
-        if (i % 5 === 0) l.setAttribute("class", "five");
-        $("ticks").append(l);
-      }
-      const HOUR = 3600, DEP = Date.UTC(2026, 11, 25, 14, 58);
-      const steps = [...document.querySelectorAll("#steps li")];
-      const at = steps.map(li => Date.parse(`2026-12-25T${li.dataset.at}:00+09:00`));
-      let gone = false, seen = true;
-      // 変わったところだけ書き換える。時計が画面の外にある間は針を動かさない
-      const last = new Map();
-      const put = (k, v, f) => { if (last.get(k) !== v) { last.set(k, v); f(v); } };
-      const turn = (id, deg) => put(id, deg, d => $(id).setAttribute("transform", `rotate(${d})`));
-      const tick = () => {
-        const now = Date.now();
-        if (!gone && now >= DEP) {
-          gone = true;
-          document.querySelectorAll("[data-when]").forEach(e => { e.hidden = e.dataset.when === "before"; });
-        }
-        let t = Math.floor(now / 1000 + 9 * HOUR) % (24 * HOUR);
-        const stopped = !gone && t >= 9600 && t < 16620;
-        if (stopped) t = 9600;
-        if (seen) {
-          turn("h", Math.floor(t / 60) / 2);
-          turn("m", Math.floor(t / 10));
-          turn("s", t % 60 * 6);
-        }
-        const left = Math.ceil((DEP - now) / 60000);
-        put("until", gone ? "777M は定刻に発車いたしました" : `発車まで ${left >= 60 ? Math.floor(left / 60) + "時間" : ""}${left % 60}分`, v => { $("until").textContent = v; });
-        const next = at.findIndex(a => a > now);
-        put("steps", next, () => steps.forEach((li, i) => { li.className = next < 0 || i < next ? "done" : i === next ? "next" : ""; }));
-      };
-      tick();
-      setInterval(tick, 1000);
-      new IntersectionObserver(([e]) => { seen = e.isIntersecting; if (seen) tick(); }).observe(document.querySelector(".clock svg"));
+      new IntersectionObserver(([e], o) => {
+        if (e.isIntersecting) { row.classList.add("lit"); o.disconnect(); }
+      }, { threshold: 0.4 }).observe(row);
     })();
   </script>
 </body>

@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 """レンダリングした PNG を「記録写真」に現像し、WebP にする。
 
-  python finish.py in.png out.webp [--grain 0.011] [--bloom 0.35] [--quality 86]
+  python finish.py in.png out.webp [--grain 0.011] [--bloom 0.35] [--quality 86] [--mono] [--width 1200]
+  --mono=古い絵葉書の単色刷り（褪せた黒と生成りの紙）
 """
 import argparse
 
@@ -15,6 +16,8 @@ a.add_argument("--grain", type=float, default=0.011)
 a.add_argument("--bloom", type=float, default=0.35)
 a.add_argument("--vignette", type=float, default=0.42)
 a.add_argument("--quality", type=int, default=86)
+a.add_argument("--mono", action="store_true")
+a.add_argument("--width", type=int, default=0)
 o = a.parse_args()
 
 im = Image.open(o.src).convert("RGB")
@@ -35,4 +38,12 @@ n = Image.fromarray(rng.normal(128, 50, (h, w)).clip(0, 255).astype(np.uint8)).f
 n = (np.asarray(n, np.float32) - 128) / 30
 x += (n * o.grain * (1.15 - x.mean(2)))[..., None]
 x = np.clip(x, 0, 1)
-Image.fromarray((x * 255 + 0.5).astype(np.uint8)).save(o.dst, quality=o.quality, method=6)
+if o.mono:                                                       # 明るさだけを取り出し、褪せた墨色〜紙色に置き換える
+    g = x @ np.array([.3, .59, .11], np.float32)
+    lo, hi = np.percentile(g, (.5, 99.5))
+    g = np.clip((g - lo) / (hi - lo), 0, 1)[..., None] ** .82
+    x = np.array([.15, .125, .105], np.float32) * (1 - g) + np.array([.90, .84, .70], np.float32) * g
+out = Image.fromarray((x * 255 + 0.5).astype(np.uint8))
+if o.width:
+    out = out.resize((o.width, round(h * o.width / w)), Image.LANCZOS)
+out.save(o.dst, quality=o.quality, method=6)

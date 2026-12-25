@@ -17,6 +17,8 @@ KSR_DRAFT=1 /tmp/bv/bin/python scene.py /tmp/draft.png    # 下見（約30秒）
 - `train_interior.py` … 777M の車内（屋内の手本）
 - `duty_room.py` … 駅務室（屋内の手本。同じ部屋を場面・カメラ違いで撮れる: `duty_room.py out.png 0437 fixed`）
 - `ticket_gate.py` … 改札口（屋内から雪のホームを見通す手本。`ticket_gate.py out.png 0240|2359`）
+- `b_passage.py` … 左手の通路と B出口（長い屋内の手本。`tile`＝目地のあるタイル、`wet_floor`＝水たまりの映る石の床）
+- `hina_lineup.py` … 比奈駅のホームの人の列。絵葉書は `finish.py in.png ../../assets/postcard-hina.webp --mono --width 1200 --grain .02`
 - `train_interior.py out.png 7a` … 車内 7A 席の寄り
 
 新しい場面は手本をコピーして作る。新しい部品（駅務室、改札、ベンチなど）は `kisaragi3d.py` に関数として足し、翌日以降も使えるようにする。

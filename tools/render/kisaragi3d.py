@@ -849,3 +849,81 @@ def train_side(ty, x0, x1, door, plate="777M　比 奈", people=True, seed=3):
     text(plate, (door + dw + .76, ty - .014, .59), .105, ink)
     box(door - .62, door - .34, ty - .012, ty, .46, .74, white, .004)
     text("3", (door - .48, ty - .014, .60), .24, ink)
+
+
+def tile(name, color, grout, w=.15, h=.15, axes="yz", rough=.14, dirt=(.10, .07, .035), dirt_amt=.5):
+    """目地のあるタイル張り。axes は面の横・縦の向き（壁なら yz か xz、床なら xy）。一枚ごとに色が違い、むらに汚れる。"""
+    m = bpy.data.materials.new(name)
+    m.use_nodes = True
+    n, l = m.node_tree.nodes, m.node_tree.links
+    b = n["Principled BSDF"]
+    co, sp, cb = n.new("ShaderNodeTexCoord"), n.new("ShaderNodeSeparateXYZ"), n.new("ShaderNodeCombineXYZ")
+    l.new(co.outputs["Object"], sp.inputs[0])
+    for i, a in enumerate(axes):
+        l.new(sp.outputs[a.upper()], cb.inputs[i])
+    br = n.new("ShaderNodeTexBrick")
+    br.offset, br.squash = 0, 1
+    for k, v in (("Scale", 1), ("Mortar Size", .0022), ("Mortar Smooth", .25), ("Bias", 0), ("Brick Width", w), ("Row Height", h)):
+        br.inputs[k].default_value = v
+    br.inputs["Color1"].default_value = (*color, 1)
+    br.inputs["Color2"].default_value = (*[c * .72 for c in color], 1)
+    br.inputs["Mortar"].default_value = (*grout, 1)
+    l.new(cb.outputs[0], br.inputs["Vector"])
+    ns = n.new("ShaderNodeTexNoise")
+    ns.inputs["Scale"].default_value, ns.inputs["Detail"].default_value = 1.3, 9
+    l.new(co.outputs["Object"], ns.inputs["Vector"])
+    rp = n.new("ShaderNodeMapRange")
+    for i, v in enumerate((.48, .78, 0, dirt_amt)):
+        rp.inputs[i + 1].default_value = v
+    l.new(ns.outputs[0], rp.inputs[0])
+    mx = n.new("ShaderNodeMixRGB")
+    mx.inputs[2].default_value = (*dirt, 1)
+    l.new(rp.outputs[0], mx.inputs[0])
+    l.new(br.outputs["Color"], mx.inputs[1])
+    l.new(mx.outputs[0], b.inputs["Base Color"])
+    r = n.new("ShaderNodeMath")
+    r.operation, r.inputs[1].default_value, r.inputs[2].default_value = "MULTIPLY_ADD", .75, rough
+    l.new(rp.outputs[0], r.inputs[0])
+    l.new(r.outputs[0], b.inputs["Roughness"])
+    wv = n.new("ShaderNodeTexNoise")                             # 一枚ごとのわずかな歪み
+    wv.inputs["Scale"].default_value = 5
+    l.new(co.outputs["Object"], wv.inputs["Vector"])
+    ad = n.new("ShaderNodeMath")
+    ad.operation, ad.inputs[1].default_value = "MULTIPLY_ADD", -1
+    l.new(br.outputs["Fac"], ad.inputs[0])
+    l.new(wv.outputs[0], ad.inputs[2])
+    bp = n.new("ShaderNodeBump")
+    bp.inputs["Strength"].default_value, bp.inputs["Distance"].default_value = .55, .004
+    l.new(ad.outputs[0], bp.inputs["Height"])
+    l.new(bp.outputs[0], b.inputs["Normal"])
+    return m
+
+
+def wet_floor(name, dark=(.035, .034, .032), light=(.13, .125, .115), amount=.5, scale=.9):
+    """濡れた石の床。水の溜まったところだけ鏡のように映る。amount=濡れている割合。"""
+    m = mat(name, light, .6, vary=.5, vary_scale=2.4, bump=.3, bump_scale=26)
+    n, l = m.node_tree.nodes, m.node_tree.links
+    b = n["Principled BSDF"]
+    g, ns, rp = n.new("ShaderNodeNewGeometry"), n.new("ShaderNodeTexNoise"), n.new("ShaderNodeMapRange")
+    ns.inputs["Scale"].default_value, ns.inputs["Detail"].default_value = scale, 6
+    l.new(g.outputs["Position"], ns.inputs["Vector"])
+    for i, v in enumerate((.62 - amount * .3, .72 - amount * .3, .46, .05)):
+        rp.inputs[i + 1].default_value = v
+    l.new(ns.outputs[0], rp.inputs[0])
+    for k in list(b.inputs["Roughness"].links):
+        l.remove(k)
+    l.new(rp.outputs[0], b.inputs["Roughness"])
+    dk = n.new("ShaderNodeMapRange")
+    for i, v in enumerate((.05, .46, 0, 1)):
+        dk.inputs[i + 1].default_value = v
+    l.new(rp.outputs[0], dk.inputs[0])
+    mx = n.new("ShaderNodeMixRGB")
+    mx.inputs[1].default_value = (*dark, 1)
+    src = b.inputs["Base Color"].links
+    if src:
+        l.new(src[0].from_socket, mx.inputs[2])
+    else:
+        mx.inputs[2].default_value = (*light, 1)
+    l.new(dk.outputs[0], mx.inputs[0])
+    l.new(mx.outputs[0], b.inputs["Base Color"])
+    return m
