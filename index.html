@@ -13,7 +13,7 @@
   <meta name="twitter:card" content="summary_large_image">
   <meta name="theme-color" content="#04060c">
   <link rel="preload" href="assets/fonts/ksr-mincho.woff2?v=20261225" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="styles.css?v=20261225b">
+  <link rel="stylesheet" href="styles.css?v=20261225c">
 </head>
 <body>
   <div class="film-grain" aria-hidden="true"></div>
@@ -41,7 +41,8 @@
     <section class="panel today" aria-labelledby="today-title">
       <div class="clock">
         <svg viewBox="-110 -110 220 220" role="img" aria-label="構内時計の文字盤">
-          <circle r="104" class="rim"/><circle r="94" class="face"/>
+          <radialGradient id="shade"><stop offset="0.72" stop-opacity="0.6"/><stop offset="0.86" stop-opacity="0.24"/><stop offset="1" stop-opacity="0"/></radialGradient>
+          <circle cy="11" r="132" fill="url(#shade)"/><circle r="104" class="rim"/><circle r="94" class="face"/>
           <g id="ticks"></g>
           <path id="h" class="hand" d="M-3.4 14 L-2.4 -50 L2.4 -50 L3.4 14Z" transform="rotate(80)"/>
           <path id="m" class="hand" d="M-2.6 18 L-1.6 -78 L1.6 -78 L2.6 18Z" transform="rotate(240)"/>
@@ -229,7 +230,11 @@
       const HOUR = 3600, DEP = Date.UTC(2026, 11, 25, 14, 58);
       const steps = [...document.querySelectorAll("#steps li")];
       const at = steps.map(li => Date.parse(`2026-12-25T${li.dataset.at}:00+09:00`));
-      let gone = false;
+      let gone = false, seen = true;
+      // 変わったところだけ書き換える。時計が画面の外にある間は針を動かさない
+      const last = new Map();
+      const put = (k, v, f) => { if (last.get(k) !== v) { last.set(k, v); f(v); } };
+      const turn = (id, deg) => put(id, deg, d => $(id).setAttribute("transform", `rotate(${d})`));
       const tick = () => {
         const now = Date.now();
         if (!gone && now >= DEP) {
@@ -239,16 +244,19 @@
         let t = Math.floor(now / 1000 + 9 * HOUR) % (24 * HOUR);
         const stopped = !gone && t >= 9600 && t < 16620;
         if (stopped) t = 9600;
-        $("h").setAttribute("transform", `rotate(${t / 120})`);
-        $("m").setAttribute("transform", `rotate(${t / 10})`);
-        $("s").setAttribute("transform", `rotate(${t % 60 * 6})`);
+        if (seen) {
+          turn("h", Math.floor(t / 60) / 2);
+          turn("m", Math.floor(t / 10));
+          turn("s", t % 60 * 6);
+        }
         const left = Math.ceil((DEP - now) / 60000);
-        $("until").textContent = gone ? "777M は定刻に発車いたしました" : `発車まで ${left >= 60 ? Math.floor(left / 60) + "時間" : ""}${left % 60}分`;
+        put("until", gone ? "777M は定刻に発車いたしました" : `発車まで ${left >= 60 ? Math.floor(left / 60) + "時間" : ""}${left % 60}分`, v => { $("until").textContent = v; });
         const next = at.findIndex(a => a > now);
-        steps.forEach((li, i) => { li.className = next < 0 || i < next ? "done" : i === next ? "next" : ""; });
+        put("steps", next, () => steps.forEach((li, i) => { li.className = next < 0 || i < next ? "done" : i === next ? "next" : ""; }));
       };
       tick();
       setInterval(tick, 1000);
+      new IntersectionObserver(([e]) => { seen = e.isIntersecting; if (seen) tick(); }).observe(document.querySelector(".clock svg"));
     })();
   </script>
 </body>
