@@ -19,6 +19,8 @@ KSR_DRAFT=1 /tmp/bv/bin/python scene.py /tmp/draft.png    # 下見（約30秒）
 - `ticket_gate.py` … 改札口（屋内から雪のホームを見通す手本。`ticket_gate.py out.png 0240|2359`）
 - `b_passage.py` … 左手の通路と B出口（長い屋内の手本。`tile`＝目地のあるタイル、`wet_floor`＝水たまりの映る石の床）
 - `hina_lineup.py` … 比奈駅のホームの人の列。絵葉書は `finish.py in.png ../../assets/postcard-hina.webp --mono --width 1200 --grain .02`
+- `b_outside.py` … B出口の外（雪原・建物・街灯の手本。`mailbox`＝丸型ポスト、`night_sky`＝地平が明るい夜空、`icicles`、`dry_grass`）
+- `mail_shelf.py` … 駅務室の郵便の棚（小物の寄りの手本。1600×900）
 - `train_interior.py out.png 7a` … 車内 7A 席の寄り
 
 新しい場面は手本をコピーして作る。新しい部品（駅務室、改札、ベンチなど）は `kisaragi3d.py` に関数として足し、翌日以降も使えるようにする。

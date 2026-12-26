@@ -345,7 +345,7 @@ def person(x, y, z, m_coat, m_skin, m_hair, facing=-1, hat=False, sit=True, h=1.
     return objs
 
 
-def snow_field(x0, x1, y0, y1, z, m, step=0.022, prints=(), drift=0.018):
+def snow_field(x0, x1, y0, y1, z, m, step=0.022, prints=(), drift=0.018, depth=.078):
     """雪面。prints=[(x, y, 向き(度)), ...] の位置を靴底の形にくぼませ、縁をわずかに盛り上げる。"""
     from mathutils import noise
     nx, ny = int((x1 - x0) / step) + 1, int((y1 - y0) / step) + 1
@@ -366,7 +366,7 @@ def snow_field(x0, x1, y0, y1, z, m, step=0.022, prints=(), drift=0.018):
                 w = .046 + .010 * math.cos((v_ + .02) * 26)     # 土踏まずのくびれ
                 d = math.hypot(u / w, v_ / .135)
                 if d < 1.7:
-                    h += -.078 / (1 + math.exp((d - 1) * 14)) + .018 * math.exp(-((d - 1.22) / .2) ** 2)
+                    h += -depth / (1 + math.exp((d - 1) * 14)) + .018 * math.exp(-((d - 1.22) / .2) ** 2)
             vs.append((x, y, z + h))
     fs = [(j * nx + i, j * nx + i + 1, (j + 1) * nx + i + 1, (j + 1) * nx + i) for j in range(ny - 1) for i in range(nx - 1)]
     return mesh(vs, fs, m, smooth=True)
@@ -927,3 +927,96 @@ def wet_floor(name, dark=(.035, .034, .032), light=(.13, .125, .115), amount=.5,
     l.new(dk.outputs[0], mx.inputs[0])
     l.new(mx.outputs[0], b.inputs["Base Color"])
     return m
+
+
+# ---------- 郵便（2026-12-27 B出口の外で追加） ----------
+def mailbox(x, y, z, m_red, m_iron, m_white, m_ink, m_snow, hour="02:40", turn=0):
+    """丸型の郵便ポスト（正面は -y）。雪をかぶり、取集時刻の札が付く。"""
+    root = bpy.data.objects.new("post", None)
+    bpy.context.collection.objects.link(root)
+    R, parts = .195, []
+    a = parts.append
+    a(lathe([(0, 0), (.235, 0), (.24, .02), (.24, .10), (.225, .125), (.205, .13)], (0, 0, 0), m_iron, 96))
+    a(lathe([(.205, .13), (.21, .15), (R, .165), (R, .965), (.204, .972), (.209, .985), (.204, .998), (R + .003, 1.005), (R + .003, 1.165),
+             (.21, 1.18), (.247, 1.195), (.254, 1.208), (.25, 1.222), (.235, 1.235), (.20, 1.275), (.13, 1.318), (.05, 1.34), (.04, 1.36), (.03, 1.38), (0, 1.386)], (0, 0, 0), m_red, 128))
+    # 差入口: 奥の暗がりと、まぶた形のひさし
+    a(box(-.082, .082, -R - .006, -R + .05, 1.070, 1.096, m_ink, .003))
+    arc = lambda r, k0, k1, zz, n=14: [(r * math.sin(math.radians(k0 + (k1 - k0) * i / n)), -r * math.cos(math.radians(k0 + (k1 - k0) * i / n)), zz) for i in range(n + 1)]
+    for zz, rr, t in ((1.106, .213, .0095), (1.060, .204, .0065)):
+        a(tube(arc(rr, -28, 28, zz), t, m_red))
+    # 取り出し口の扉（縁・蝶番・鍵穴）
+    fr = arc(R + .002, -33, 33, .90) + arc(R + .002, 33, -33, .27)
+    a(tube(fr + fr[:1], .0048, m_red))
+    for zz in (.38, .79):
+        a(tube([(-R * .60, -R * .83, zz - .03), (-R * .60, -R * .83, zz + .03)], .011, m_red))
+    a(ball((R * .42, -R * .92, .60), .011, m_iron, seg=16))
+    # 取集時刻の札と「郵便」
+    a(box(-.066, .066, -R - .012, -R + .02, .335, .545, m_white, .005))
+    f = -R - .0125
+    a(text("取集時刻", (0, f, .512), .025, m_ink, depth=.0004))
+    a(text(hour, (0, f, .455), .046, m_ink, depth=.0004))
+    a(text("毎日 一回", (0, f, .400), .023, m_ink, depth=.0004))
+    a(text("B出口", (0, f, .362), .021, m_ink, depth=.0004))
+    for i, c in enumerate("郵便"):
+        a(text(c, (0, -R - .002, .812 - i * .115), .098, m_white, depth=.004))
+    a(text("〒", (0, -R - .005, .950), .055, m_white, depth=.003))
+    # 積もった雪
+    cap_ = [ball((0, 0, 1.30), .235, m_snow, (1, 1, .50), 48), ball((.05, .03, 1.37), .15, m_snow, (1, 1, .52), 32), ball((-.09, .02, 1.33), .14, m_snow, (1, 1, .5), 32)]
+    s = fuse(cap_, m_snow, .008, 8)
+    tx = bpy.data.textures.new("sn", "CLOUDS")
+    tx.noise_scale = .09
+    d = s.modifiers.new("d", "DISPLACE")
+    d.texture, d.strength = tx, .022
+    a(s)
+    for o in parts:
+        o.parent = root
+    root.location, root.rotation_euler = (x, y, z), (0, 0, math.radians(turn))
+    return root
+
+
+def icicles(x0, x1, y, z, m, n=20, axis="x", size=(.04, .22)):
+    """軒先のつらら。axis の向きに並べる。"""
+    for _ in range(n):
+        t, L = random.uniform(x0, x1), random.triangular(*size, size[0])
+        r = .006 + L * .045
+        lathe([(0, -L), (r * .25, -L * .8), (r * .6, -L * .4), (r, 0), (0, .01)], (t, y, z) if axis == "x" else (y, t, z), m, 12)
+
+
+def cards(x, y, z, n, m, size=(.10, .148), t=.0011, turn=0, jitter=.0035, string=None):
+    """はがきの束。平らに積む。string に材質を渡すと、ひもで十文字に括る。"""
+    w, h = size
+    for i in range(n):
+        box(x - w / 2 + random.gauss(0, jitter), x + w / 2 + random.gauss(0, jitter), y - h / 2, y + h / 2, z + i * t, z + (i + .85) * t,
+            m[i % len(m)] if isinstance(m, (list, tuple)) else m, rot=(0, 0, turn + random.gauss(0, jitter * 260)))
+    if string:
+        T, a = n * t + .001, math.radians(turn)
+        for (ux, uy), k in (((math.cos(a), math.sin(a)), w / 2 + .004), ((-math.sin(a), math.cos(a)), h / 2 + .004)):
+            q = [(x + ux * s * k, y + uy * s * k, zz) for s, zz in ((-1, z), (-1, z + T), (1, z + T), (1, z))]
+            tube(q, .0011, string, 3)
+        for s in (-1, 1):
+            tube([(x, y, z + T), (x + s * .012, y - .010, z + T + .009), (x + s * .024, y - .016, z + T + .002), (x + s * .008, y - .004, z + T)], .0011, string, 3)
+
+
+def night_sky(low=(.030, .050, .095), high=(.004, .009, .026), strength=1.0):
+    """地平線がほのかに明るい夜空（world の代わりに使う）。"""
+    world(high, strength)
+    nt = bpy.context.scene.world.node_tree
+    n, l = nt.nodes, nt.links
+    co, sp, r = n.new("ShaderNodeTexCoord"), n.new("ShaderNodeSeparateXYZ"), n.new("ShaderNodeValToRGB")
+    l.new(co.outputs["Generated"], sp.inputs[0])
+    l.new(sp.outputs[2], r.inputs[0])
+    e = r.color_ramp.elements
+    e[0].position, e[1].position = 0, .55
+    e[0].color, e[1].color = (*low, 1), (*high, 1)
+    m = e.new(.16)
+    m.color = (*[a * .42 + b * .58 for a, b in zip(low, high)], 1)
+    l.new(r.outputs[0], n["Background"].inputs[0])
+
+
+def dry_grass(x, y, z, m, n=9, h=.45, spread=.10):
+    """雪から出た枯れ草の株。"""
+    for _ in range(n):
+        a, k, L = random.uniform(0, 6.28), random.uniform(.2, 1), h * random.uniform(.5, 1)
+        bx, by = x + random.gauss(0, spread * .4), y + random.gauss(0, spread * .4)
+        dx, dy = math.cos(a) * spread * k * 2, math.sin(a) * spread * k * 2
+        tube([(bx, by, z - .05), (bx + dx * .25, by + dy * .25, z + L * .5), (bx + dx * .7, by + dy * .7, z + L * .88), (bx + dx * 1.3, by + dy * 1.3, z + L * .97)], .0022, m, 2)
