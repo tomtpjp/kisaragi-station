@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """レンダリングした PNG を「記録写真」に現像し、WebP にする。
 
-  python finish.py in.png out.webp [--grain 0.011] [--bloom 0.35] [--quality 86] [--mono] [--width 1200]
+  python finish.py in.png out.webp [--grain 0.011] [--bloom 0.35] [--quality 86] [--lift 0.88] [--mono] [--width 1200]
   --mono=古い絵葉書の単色刷り（褪せた黒と生成りの紙）
 """
 import argparse
@@ -15,6 +15,7 @@ a.add_argument("dst")
 a.add_argument("--grain", type=float, default=0.011)
 a.add_argument("--bloom", type=float, default=0.35)
 a.add_argument("--vignette", type=float, default=0.42)
+a.add_argument("--lift", type=float, default=1.0)                  # 1より小さいと中間調を起こす（暗すぎた屋内に .88 など）
 a.add_argument("--quality", type=int, default=86)
 a.add_argument("--mono", action="store_true")
 a.add_argument("--width", type=int, default=0)
@@ -28,6 +29,7 @@ glow = Image.blend(small.filter(ImageFilter.GaussianBlur(w / 320)), small.filter
 g = np.asarray(glow.resize((w, h), Image.BICUBIC), np.float32) / 255
 x = np.asarray(im, np.float32) / 255
 x = 1 - (1 - x) * (1 - g * o.bloom * np.array([1, 0.86, 0.66], np.float32))
+x = np.clip(x, 0, 1) ** o.lift
 # 周辺減光
 yy, xx = np.mgrid[0:h, 0:w].astype(np.float32)
 r2 = ((xx / w - 0.5) ** 2 + ((yy / h - 0.5) * h / w) ** 2) / 0.36

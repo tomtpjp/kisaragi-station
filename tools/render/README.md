@@ -21,9 +21,11 @@ KSR_DRAFT=1 /tmp/bv/bin/python scene.py /tmp/draft.png    # 下見（約30秒）
 - `hina_lineup.py` … 比奈駅のホームの人の列。絵葉書は `finish.py in.png ../../assets/postcard-hina.webp --mono --width 1200 --grain .02`
 - `b_outside.py` … B出口の外（雪原・建物・街灯の手本。`mailbox`＝丸型ポスト、`night_sky`＝地平が明るい夜空、`icicles`、`dry_grass`）
 - `mail_shelf.py` … 駅務室の郵便の棚（小物の寄りの手本。1600×900）
+- `waiting_room.py` … 待合室（床の水たまりに映り込む屋内の手本。`umbrella_open` / `umbrella_hung`＝傘、`puddle` と `water`＝水たまり、`slat_bench`＝長椅子。`waiting_room.py out.png hero|rack`）
 - `train_interior.py out.png 7a` … 車内 7A 席の寄り
 
 新しい場面は手本をコピーして作る。新しい部品（駅務室、改札、ベンチなど）は `kisaragi3d.py` に関数として足し、翌日以降も使えるようにする。
 
 時間の目安（4コア）: 屋内の 1600×1040 は 1枚約10分。小さな手直しは `KSR_BORDER=左,右,下,上`（0〜1）でその部分だけ撮り直して重ねると 1分で済む。
 布（`drape`）は桟や細い棒に食い込むので、板に見立てた見えない箱（`hide_render`）の上に落とす。部屋より先に計算すると速い。
+雨粒や雪の粒を何百と撒くときは `ball` ではなく `bead` を使う（待合室の組み立てが約1分から 4秒になり、下見は1枚 16秒で済む）。

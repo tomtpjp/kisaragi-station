@@ -5,7 +5,7 @@
  */
 @font-face {
   font-family: "KSR Mincho";
-  src: url("assets/fonts/ksr-mincho.woff2?v=20261227") format("woff2");
+  src: url("assets/fonts/ksr-mincho.woff2?v=20261228") format("woff2");
   font-weight: 400 700;
   font-display: swap;
 }
@@ -143,12 +143,12 @@ h1 {
   animation: riseIn 0.9s ease backwards;
 }
 
-/* 2026-12-27 並び: お知らせ／取集のご案内 → 郵便の棚(全幅) → 残りの頁(全幅・5枚) → 時刻表／運行記録 */
-.shelf, .pages { grid-column: span 12; }
-.notice { grid-column: span 7; }
-.postbox { grid-column: span 5; animation-delay: 0.08s; }
+/* 2026-12-28 並び: お知らせ(全幅・三列)＋今夜の天気 → 傘掛け(全幅) → 録音／運行記録 → 時刻表／長椅子の上 */
+.notice, .rack { grid-column: span 12; }
+.tape { grid-column: span 5; animation-delay: 0.08s; }
+.oplog { grid-column: span 7; animation-delay: 0.12s; }
 .timetable { grid-column: span 5; animation-delay: 0.2s; }
-.oplog { grid-column: span 7; animation-delay: 0.24s; }
+.ledger { grid-column: span 7; animation-delay: 0.24s; }
 
 [hidden] { display: none !important; }
 
@@ -259,7 +259,10 @@ h2 { letter-spacing: 0.08em; }
 
 
 /* お知らせ */
-.notice article:not([hidden]) ~ article { margin-top: 16px; padding-top: 16px; border-top: 1px dotted var(--line); }
+.news { display: grid; grid-template-columns: repeat(3, 1fr); }
+.news article { padding: 0 22px; border-left: 1px dotted var(--line); }
+.news article:first-child { padding-left: 0; border-left: 0; }
+.news article:last-child { padding-right: 0; }
 .notice h3 { text-wrap: balance; margin: 0 0 4px; font-size: 1.12rem; line-height: 1.6; color: #f6e6cc; font-weight: 600; }
 .notice article p { margin: 0; }
 h2 .date { margin-left: 12px; font-size: 0.9rem; font-weight: 400; color: #f0c890; }
@@ -278,46 +281,59 @@ h2 .date { margin-left: 12px; font-size: 0.9rem; font-weight: 400; color: #f0c89
 .timetable td:first-child, .timetable td:nth-child(2) { white-space: nowrap; }
 .timetable small { display: block; font-size: 0.84rem; color: var(--accent-soft); }
 
-/* 取集のご案内: ポストの赤と、琺瑯の札 */
-.postbox { display: flex; flex-direction: column; }
-.plate { padding: 12px 14px 14px; text-align: center; color: #23201c; background: linear-gradient(170deg, #ece4d0, #cfc3a6); border: 9px solid #8e2119; border-radius: 6px; }
-.plate p { margin: 0; line-height: 1.5; }
-.plate-head { font-size: 1.05rem; letter-spacing: 0.3em; text-indent: 0.3em; }
-.plate-head span { margin-right: 0.3em; color: #a5251a; }
-.plate .plate-time { font-size: 3.6rem; line-height: 1.15; letter-spacing: 0.05em; font-variant-numeric: tabular-nums; }
-.plate-sub { font-size: 0.92rem; }
-.facts { margin: 12px 0 0; }
-.facts > div { display: grid; grid-template-columns: 7em 1fr; padding: 9px 0; border-bottom: 1px dotted var(--line); }
-.facts dt { color: #f0c890; }
-.facts dd { margin: 0; font-variant-numeric: tabular-nums; }
+/* 今夜の天気: 待合室だけ雨 */
+.weather { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 26px; margin-top: 20px; padding-top: 14px; border-top: 1px solid var(--line); }
+.weather h3 { margin: 0; font-size: 1rem; }
+.weather dl { display: flex; flex-wrap: wrap; gap: 6px 26px; margin: 0; }
+.weather dl div { display: flex; gap: 10px; }
+.weather dt { color: var(--accent-soft); }
+.weather dd { margin: 0; color: #f6e6cc; }
+.weather .rain dd { color: #9fc0ff; border-bottom: 1px solid currentColor; }
+.weather .auto-updated { margin: 0 0 0 auto; }
 
-/* 郵便の棚: 写真の仕切りをそのまま押す */
-.shelf-head { display: grid; grid-template-columns: auto 1fr; gap: 4px 28px; align-items: baseline; }
-.shelf-head p { margin: 0; }
-.shelf-photo { position: relative; margin-top: 8px; border: 1px solid rgba(206, 220, 244, 0.32); }
-.shelf-photo img { display: block; width: 100%; height: auto; }
-.slots { position: absolute; left: 12.2%; right: 6.5%; top: 11%; bottom: 14.8%; display: grid; grid-template: 1fr 1fr / repeat(3, 1fr); }
-.slots button { padding: 0; font: inherit; background: none; border: 2px solid transparent; cursor: pointer; transition: border-color 0.2s; }
-.slots button span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
-.slots button:hover { border-color: rgba(240, 200, 144, 0.55); }
-.slots [aria-pressed="true"] { border-color: #f0b566; background: rgba(240, 181, 102, 0.04); }
-.slots button:focus-visible { outline: 3px solid #f6e6cc; outline-offset: -5px; }
-.shelf-note { display: grid; grid-template-columns: 9em 1fr; gap: 4px 20px; align-items: baseline; min-height: 3.6em; margin: 16px 0 0; }
-.shelf-note b { font-size: 1.2rem; font-weight: 600; color: #f0c890; }
-.shelf-note span { font-size: 1.06rem; color: #f6e6cc; text-wrap: pretty; }
+/* 傘掛け: 写真の傘の真下に、同じ番号の荷札 */
+.rack-head { display: grid; grid-template-columns: auto 1fr; gap: 4px 28px; align-items: baseline; }
+.rack-head p { margin: 0; }
+.rack-photo { display: block; width: 100%; height: auto; margin-top: 8px; border: 1px solid rgba(206, 220, 244, 0.32); }
+.tags { display: grid; grid-template-columns: repeat(6, 1fr); margin: 0; padding: 0 1.6%; list-style: none; }
+.tags li { display: grid; margin: -26px 5px 0; }
+.tags .cut { display: none; }
+.nifuda { padding: 26px 13px 14px; color: #2b2118; background: radial-gradient(circle at 50% 14px, #10131f 0 4px, #a5472c 4.5px 8px, transparent 8.5px), linear-gradient(172deg, #e4d6b4, #c9b68b); clip-path: polygon(16px 0, calc(100% - 16px) 0, 100% 16px, 100% 100%, 0 100%, 0 16px); }
+.nifuda b { display: block; font-size: 1.7rem; line-height: 1.3; text-align: center; font-weight: 600; }
+.nifuda h3 { margin: 2px 0 6px; padding-bottom: 6px; font-size: 1rem; line-height: 1.5; font-weight: 600; text-wrap: balance; border-bottom: 1px solid rgba(90, 58, 34, 0.4); }
+.nifuda p { margin: 0; font-size: 0.94rem; line-height: 1.7; text-wrap: pretty; }
+.extra { display: grid; grid-template-columns: 190px 1fr; margin-top: 22px; border: 1px solid rgba(214, 74, 52, 0.6); }
+.extra .cut { min-height: 132px; background: url("assets/hero.webp?v=20261228") 20% 84% / 640px auto; }
+.extra > div { align-self: center; padding: 14px 24px; }
+.extra h3 { margin: 0 0 2px; font-size: 1.2rem; font-weight: 600; color: #ff9d86; }
+.extra p { margin: 0; text-wrap: pretty; }
 
-/* 残りの頁: 綴りから写した五枚。先の日ほど、インクがにじむ */
-.sheets { display: grid; grid-template-columns: repeat(5, 1fr); gap: 10px; margin: 0; padding: 0; list-style: none; }
-.sheets li { padding: 10px 14px 16px; color: #1f3f86; background: repeating-linear-gradient(transparent 0 31px, rgba(120, 60, 40, 0.16) 31px 32px), linear-gradient(170deg, #e6dbbf, #cbbb94); }
-.sheets li:nth-child(even) { transform: translateY(8px); }
-.sheets h3 { display: flex; align-items: baseline; gap: 8px; margin: 0 0 6px; font-size: 0.95rem; font-weight: 400; color: #5a3a22; }
-.sheets h3 b { font-size: 2.3rem; line-height: 1.3; font-weight: 600; color: #2c2219; font-variant-numeric: tabular-nums; }
-.sheets p { margin: 0 0 8px; line-height: 1.75; text-wrap: pretty; }
-.sheets i { background: radial-gradient(ellipse at 40% 50%, rgba(31, 63, 134, 0.75), rgba(31, 63, 134, 0.3) 60%, transparent 75%); }
-.sheets .today { box-shadow: inset 0 5px 0 #d79a4e; }
-.sheets .last { background: linear-gradient(170deg, #cdbf9d, #a8966c); }
-.sheets .last h3 b { color: #8e2119; }
-.pages .panel-note { margin-top: 24px; }
+/* 待合室の録音 */
+.tape button { display: flex; align-items: center; gap: 14px; width: 100%; padding: 13px 18px; font: inherit; font-size: 1.08rem; color: #ffe9c6; text-align: left; background: rgba(215, 154, 78, 0.14); border: 1px solid #d79a4e; border-radius: 4px; cursor: pointer; }
+.tape button:hover { background: rgba(215, 154, 78, 0.24); }
+.tape button:focus-visible { outline: 3px solid #f6e6cc; outline-offset: 3px; }
+.tape .mark { width: 16px; height: 18px; background: #f0b566; clip-path: polygon(0 0, 100% 50%, 0 100%); }
+.tape [aria-pressed="true"] .mark { clip-path: inset(1px 0); }
+.bar { height: 3px; margin: 12px 0 8px; background: rgba(206, 220, 244, 0.2); }
+.bar i { display: block; height: 100%; background: #9fc0ff; transform: scaleX(0); transform-origin: 0 0; }
+.cues { margin: 0; padding: 0; list-style: none; }
+.cues li { display: grid; grid-template-columns: 4em 1fr; margin-inline: -12px; padding: 9px 12px; border-bottom: 1px dotted var(--line); }
+.cues time { color: #9fc0ff; font-variant-numeric: tabular-nums; }
+.cues p { margin: 0; text-wrap: pretty; }
+.cues .now { background: rgba(120, 160, 240, 0.18); }
+
+/* 時刻表の空いた一行 */
+.blank td { padding-block: 16px; color: var(--accent-soft); font-size: 0.92rem; border: 1px dashed rgba(206, 220, 244, 0.4); text-align: center; }
+.timetable .blank td:first-child { white-space: normal; }
+
+/* 長椅子の上のお預かり */
+.ledger dl { margin: 0; }
+.ledger dl div { display: grid; grid-template-columns: 11em 1fr; gap: 2px 12px; padding: 11px 0; border-bottom: 1px dotted var(--line); }
+.ledger dt { display: flex; align-items: center; gap: 12px; align-self: start; color: #f6e6cc; }
+.ledger dt b { flex: none; width: 1.9em; line-height: 1.9; text-align: center; font-weight: 600; color: #2b2118; background: #d9c9a2; border-radius: 6px 6px 1px 1px; }
+.ledger dd { margin: 0; text-wrap: pretty; }
+.ledger .seat dt b { background: none; box-shadow: inset 0 0 0 1px rgba(217, 201, 162, 0.5); }
+.ledger .seat dd { color: #9fc0ff; }
 
 .log p, .notice article p, .rules li { text-wrap: pretty; }
 .rules { margin: 14px 0 0; padding: 0; list-style: none; font-size: 0.95rem; }
@@ -329,7 +345,7 @@ h2 .date { margin-left: 12px; font-size: 0.9rem; font-weight: 400; color: #f0c89
   /* スマホ: 画面に固定した全面の層・動き続けるもの・大きな影のぼかしを置かない（prompts/daily-update.md「軽さの基準」）。
      星は焼き込んだ画像を地に敷き、ページと一緒に流す */
   .film-grain, .star-layer { display: none; }
-  body { background: url("assets/stars.webp?v=20261227") 0 0 / 340px 460px, linear-gradient(170deg, var(--bg-1), var(--bg-2)); }
+  body { background: url("assets/stars.webp?v=20261228") 0 0 / 340px 460px, linear-gradient(170deg, var(--bg-1), var(--bg-2)); }
   .hero { background: radial-gradient(ellipse 62% 90% at 30% 40%, rgba(232, 168, 84, 0.09), transparent); }
   h1 { animation-iteration-count: 2; }
   .panel, .hero-frame { box-shadow: none; }
@@ -339,12 +355,26 @@ h2 .date { margin-left: 12px; font-size: 0.9rem; font-weight: 400; color: #f0c89
   .hero-caption { display: grid; gap: 2px; }
   .container { grid-template-columns: minmax(0, 1fr); width: min(560px, 94%); gap: 16px; margin-top: 20px; }
   .container > .panel { grid-column: 1; grid-row: auto; padding: 32px 18px 22px; }
-  .shelf-head { grid-template-columns: minmax(0, 1fr); }
-  .shelf-photo { margin-inline: -18px; border-width: 1px 0; }
-  .shelf-note { grid-template-columns: minmax(0, 1fr); min-height: 11em; align-content: start; }
-  .sheets { grid-template-columns: minmax(0, 1fr); gap: 8px; }
-  .sheets li { display: grid; grid-template-columns: 4.6em 1fr; padding: 10px 14px 8px; }
-  .sheets li:nth-child(even) { transform: none; }
-  .sheets h3 { grid-row: span 2; flex-direction: column; gap: 0; }
-  .sheets p { margin-bottom: 4px; }
+  .news { grid-template-columns: minmax(0, 1fr); }
+  .news article, .news article:first-child, .news article:last-child { padding: 0; border-left: 0; }
+  .news article + article, .news article:last-child { margin-top: 14px; padding-top: 14px; border-top: 1px dotted var(--line); }
+  .weather dl { display: grid; gap: 2px; width: 100%; }
+  .weather dt { width: 6em; }
+  .weather .auto-updated { margin: 6px 0 0; }
+  .rack-head { grid-template-columns: minmax(0, 1fr); }
+  /* 傘掛けの写真は、一本ずつ切り分けて荷札の横に置く */
+  .rack-photo { display: none; }
+  .tags { grid-template-columns: minmax(0, 1fr); gap: 10px; margin-top: 14px; padding: 0; }
+  .tags li { grid-template-columns: 74px 1fr; margin: 0; background: #0b0d16; }
+  .tags .cut { display: block; min-height: 176px; background: url("assets/umbrella-rack.webp?v=20261228") calc(37px - var(--c) * 370px) 0 / 370px 176px no-repeat #1d1510; }
+  .tags li:nth-child(1) { --c: 0.098; } .tags li:nth-child(2) { --c: 0.258; } .tags li:nth-child(3) { --c: 0.418; }
+  .tags li:nth-child(4) { --c: 0.575; } .tags li:nth-child(5) { --c: 0.735; } .tags li:nth-child(6) { --c: 0.893; }
+  .nifuda { display: grid; grid-template-columns: 2em 1fr; align-content: center; gap: 0 8px; padding: 12px 14px 12px 30px; background: radial-gradient(circle at 15px 50%, #10131f 0 4px, #a5472c 4.5px 8px, transparent 8.5px), linear-gradient(172deg, #e4d6b4, #c9b68b); clip-path: polygon(14px 0, 100% 0, 100% 100%, 14px 100%, 0 calc(100% - 14px), 0 14px); }
+  .nifuda b { text-align: left; font-size: 1.5rem; }
+  .nifuda h3 { align-self: center; margin: 0; padding: 0; border: 0; }
+  .nifuda p { grid-column: span 2; }
+  .extra { grid-template-columns: 110px 1fr; margin-top: 12px; }
+  .extra .cut { background-size: auto 380px; background-position: 24% 82%; }
+  .extra > div { padding: 12px 14px; }
+  .ledger dl div { grid-template-columns: minmax(0, 1fr); }
 }

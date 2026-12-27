@@ -1020,3 +1020,173 @@ def dry_grass(x, y, z, m, n=9, h=.45, spread=.10):
         bx, by = x + random.gauss(0, spread * .4), y + random.gauss(0, spread * .4)
         dx, dy = math.cos(a) * spread * k * 2, math.sin(a) * spread * k * 2
         tube([(bx, by, z - .05), (bx + dx * .25, by + dy * .25, z + L * .5), (bx + dx * .7, by + dy * .7, z + L * .88), (bx + dx * 1.3, by + dy * 1.3, z + L * .97)], .0022, m, 2)
+
+
+# ---------- 待合室と忘れ物の傘（2026-12-28 で追加） ----------
+_beads = {}
+
+
+def bead(loc, r, m, scale=(1, 1, 1), seg=10):
+    """ball と同じ形を、見本の写しで置く。雨粒や雪の粒を何百と撒くときはこちら（組み立てが速い）。"""
+    k = (m.name, seg)
+    if k not in _beads:
+        _beads[k] = ball((0, 0, -700), 1, m, seg=seg)
+    o = _beads[k].copy()
+    o.location, o.scale = loc, [r * s for s in scale]
+    bpy.context.collection.objects.link(o)
+    return o
+
+
+def cloth_umbrella(name, color, wet=0.0, glow=.35):
+    """傘の布。灯りが少し透ける。wet>0 で雨に濡れた艶。"""
+    m = mat(name, color, .62 - .3 * wet, vary=.22, vary_scale=7, bump=.12, bump_scale=420, sheen=.05, coat=.8 * wet)
+    n, l = m.node_tree.nodes, m.node_tree.links
+    tr, mx = n.new("ShaderNodeBsdfTranslucent"), n.new("ShaderNodeMixShader")
+    tr.inputs[0].default_value = (*[min(1, c * 1.5) for c in color], 1)
+    mx.inputs[0].default_value = glow
+    l.new(n["Principled BSDF"].outputs[0], mx.inputs[1])
+    l.new(tr.outputs[0], mx.inputs[2])
+    l.new(mx.outputs[0], n["Material Output"].inputs[0])
+    return m
+
+
+def _crook(top, m, r=.0105, side=1):
+    """傘の柄（J字）。top は軸の端の高さ、曲がりは side の向き。"""
+    pts = [(0, 0, top + .10), (0, 0, top)] + [(side * .036 * (1 - math.cos(a)), 0, top - .036 * math.sin(a)) for a in [math.pi * k / 14 for k in range(1, 15)]]
+    pts.append((side * .072, 0, top + .025))
+    return tube(pts, r, m)
+
+
+def umbrella_open(x, y, turn, m_cloth, m_iron, m_handle, m_drop=None, R=.53, L=.56, drops=260):
+    """開いて床に置いた傘。骨の先と柄の先で床に着く。石突は turn の向き（度、0=+x）の斜め上を指す。"""
+    root = bpy.data.objects.new("umb", None)
+    bpy.context.collection.objects.link(root)
+    N, dome, top = 8, .235, .235                                  # 軸の座標: 骨の先の輪が z=0、頂が z=top
+
+    def surf(th, t):
+        u = (th / (2 * math.pi) * N) % 1                         # 0,1=骨の上 / .5=骨の間
+        sag = 4 * u * (1 - u)
+        flat = math.cos(math.pi / N) / math.cos((u - .5) * 2 * math.pi / N)
+        t *= 1 - .075 * sag                                      # 縁は骨の間でへこむ
+        r = R * math.sin(t * 1.16) / math.sin(1.16) * (1 + (flat - 1) * .95 - .018 * sag * t)
+        return Vector((r * math.cos(th), r * math.sin(th), top - dome * (1 - math.cos(t * 1.16)) / (1 - math.cos(1.16)) - .010 * sag * math.sin(t * math.pi)))
+    A, B = N * 14, 26
+    vs = [surf(2 * math.pi * i / A, .02 + .98 * j / B) for j in range(B + 1) for i in range(A)]
+    fs = [(j * A + i, j * A + (i + 1) % A, (j + 1) * A + (i + 1) % A, (j + 1) * A + i) for j in range(B) for i in range(A)]
+    parts = [mesh(vs, fs, m_cloth, True, .0012)]
+    for k in range(N):
+        th = 2 * math.pi * k / N
+        rib = [surf(th, t / 12) - Vector((0, 0, .005)) for t in range(1, 13)]
+        parts.append(tube(rib, .0021, m_iron, 2))
+        parts.append(tube([surf(th, .5) - Vector((0, 0, .005)), (0, 0, top - .30)], .0019, m_iron, 2))
+        parts.append(ball(surf(th, 1.0), .0052, m_iron, seg=10))
+    parts += [tube([(0, 0, top + .055), (0, 0, -L + .08)], .0052, m_iron), lathe([(0, .06), (.006, .058), (.009, 0), (.022, -.004), (.024, -.010)], (0, 0, top), m_iron, 24),
+              lathe([(0, .02), (.012, .018), (.012, -.03), (0, -.032)], (0, 0, top - .30), m_iron, 20), _crook(-L, m_handle, side=-1)]
+    if m_drop:
+        for _ in range(drops):
+            th, t = random.uniform(0, 2 * math.pi), math.sqrt(random.uniform(.02, .97))
+            p, e = surf(th, t), .01
+            nn = (surf(th + e, t) - p).cross(surf(th, t + e) - p).normalized()
+            nn = -nn if nn.z < 0 else nn
+            o = bead(p + nn * .0008, random.triangular(.0018, .0058, .0024), m_drop, (1, 1, .55), 10)
+            o.rotation_euler = nn.to_track_quat("Z", "Y").to_euler()
+            parts.append(o)
+    for o in parts:
+        o.parent = root
+    a = math.atan2(R * .985, L + .036)                           # 床に寝かせる角度
+    root.rotation_euler = (0, math.pi / 2 - a, math.radians(turn))
+    root.location = (x, y, R * math.cos(math.pi / 2 - a) * 1.0 + .004)
+    root.rotation_mode = "XYZ"
+    return root
+
+
+def umbrella_hung(x, y, z, m_cloth, m_iron, m_handle, L=.86, turn=0, twist=1.1, fat=1.0, tag=None, m_tag=None, m_ink=None, m_string=None, swing=0):
+    """巻いて柄で掛けた傘。z は掛け具の高さ（柄の曲がりの内側）。tag に文字を渡すと荷札が付く。"""
+    root = bpy.data.objects.new("umbh", None)
+    bpy.context.collection.objects.link(root)
+    c0, c1 = -.155, -L + .06                                     # 布の上端（骨の先）と下端
+    A, B = 96, 60
+    vs = []
+    for j in range(B + 1):
+        t = j / B
+        r0 = (.033 * (1 - t) ** .8 + .0085) * fat * (1 - .16 * math.exp(-((t - .30) / .035) ** 2))
+        for i in range(A):
+            th = 2 * math.pi * i / A
+            ph = 8 * th / 1 + twist * 6 * t
+            saw = ((ph / (2 * math.pi)) % 1)                     # 巻きつけた布のひだ（片側が急な波）
+            r = r0 * (.80 + .27 * saw ** 1.6 + .03 * math.sin(3 * th + 5 * t))
+            dz = .010 * math.cos(ph) * (1 - t) ** 6
+            vs.append((r * math.cos(th), r * math.sin(th), c0 + (c1 - c0) * t + dz))
+    fs = [(j * A + i, j * A + (i + 1) % A, (j + 1) * A + (i + 1) % A, (j + 1) * A + i) for j in range(B) for i in range(A)]
+    body = mesh(vs, fs, m_cloth, True)
+    zb = c0 + (c1 - c0) * .30
+    parts = [body, tube([(0, 0, -.05), (0, 0, -L)], .0052, m_iron), lathe([(0, -.05), (.0045, -.048), (.006, 0), (.011, .012), (.011, .03)], (0, 0, c1), m_iron, 20),
+             lathe([(.0295 * fat, .011), (.0305 * fat, .009), (.0305 * fat, -.009), (.0295 * fat, -.011)], (0, 0, zb), m_cloth, 40),
+             ball((.0 , -.031 * fat, zb), .0062, m_iron, (1, .5, 1), 14)]
+    for k in range(8):
+        a = 2 * math.pi * k / 8 + .3
+        parts.append(tube([(.024 * fat * math.cos(a), .024 * fat * math.sin(a), c0 - .02), (.021 * fat * math.cos(a), .021 * fat * math.sin(a), c0 + .012)], .0018, m_iron, 2))
+    pts = [(0, 0, -.16), (0, 0, 0)] + [(.034 * (1 - math.cos(q)), 0, .034 * math.sin(q)) for q in [math.pi * k / 14 for k in range(1, 15)]] + [(.068, 0, -.03)]
+    parts.append(tube(pts, .0095, m_handle))
+    if tag:
+        parts.append(tube([(.0, -.011, -.03), (.006, -.022, -.075), (.0, -.042 * fat - .008, -.115)], .0011, m_string, 2))
+        parts.append(tube([(-.011, 0, -.028), (0, -.012, -.031), (.011, 0, -.028)], .0013, m_string, 2))
+        w, h = .031, .098
+        t0 = -.108
+        o = mesh([(-w, -.041 * fat - .008, t0 - h), (w, -.041 * fat - .008, t0 - h), (w, -.041 * fat - .008, t0 - .014), (w * .55, -.041 * fat - .008, t0), (-w * .55, -.041 * fat - .008, t0), (-w, -.041 * fat - .008, t0 - .014)], [(0, 1, 2, 3, 4, 5)], m_tag, solid=.0008)
+        parts += [o, text(tag, (0, -.0425 * fat - .008, t0 - .058), .052, m_ink, depth=.0002), lathe([(.0035, .0), (.0065, 0)], (0, -.0425 * fat - .008, t0 - .012), m_iron, 16, rot=(90, 0, 0))]
+    for o in parts:
+        o.parent = root
+    root.location, root.rotation_euler = (x - .034, y, z), (0, math.radians(swing), math.radians(turn))
+    return root
+
+
+def puddle(x, y, rx, ry, z, m, seed=1, n=140):
+    """床の水たまり（いびつな輪郭の薄い膜）。"""
+    from mathutils import noise
+    vs = [(x, y, z)]
+    for i in range(n):
+        a = 2 * math.pi * i / n
+        k = 1 + .42 * noise.noise((math.cos(a) * 1.6 + seed, math.sin(a) * 1.6, seed * .7)) + .14 * noise.noise((math.cos(a) * 5, math.sin(a) * 5 + seed, 2))
+        vs.append((x + rx * k * math.cos(a), y + ry * k * math.sin(a), z))
+    return mesh(vs, [(0, i + 1, (i + 1) % n + 1) for i in range(n)], m)
+
+
+def water(name="water", tint=(.020, .017, .014), mirror=.42):
+    """映り込む浅い水。mirror=まっすぐ見たときの映りの強さ。"""
+    m = bpy.data.materials.new(name)
+    m.use_nodes = True
+    n, l = m.node_tree.nodes, m.node_tree.links
+    d, g, mx, lw = n.new("ShaderNodeBsdfDiffuse"), n.new("ShaderNodeBsdfGlossy"), n.new("ShaderNodeMixShader"), n.new("ShaderNodeLayerWeight")
+    d.inputs[0].default_value = (*tint, 1)
+    g.inputs["Roughness"].default_value = .012
+    mr = n.new("ShaderNodeMapRange")
+    mr.inputs[3].default_value, mr.inputs[4].default_value = mirror, 1
+    l.new(lw.outputs["Fresnel"], mr.inputs[0])
+    l.new(mr.outputs[0], mx.inputs[0])
+    l.new(d.outputs[0], mx.inputs[1])
+    l.new(g.outputs[0], mx.inputs[2])
+    l.new(mx.outputs[0], n["Material Output"].inputs[0])
+    return m
+
+
+def slat_bench(x0, x1, y, m, m_iron, depth=.42, seat=.43, turn=0):
+    """待合室の木の長椅子（背は +y 側）。中心を軸に turn 度回せる。"""
+    root = bpy.data.objects.new("bench", None)
+    bpy.context.collection.objects.link(root)
+    w, o = (x1 - x0) / 2, []
+    for i in range(5):
+        v = -depth / 2 + i * depth / 5
+        o.append(box(-w, w, v + .004, v + depth / 5 - .004, seat - .028, seat, m, .007))
+    for i in range(4):
+        z = seat + .10 + i * .098
+        o.append(box(-w, w, depth / 2 + .012 + i * .016, depth / 2 + .036 + i * .016, z, z + .086, m, .007, rot=(-9, 0, 0)))
+    k = max(2, round(2 * w / .9) + 1)
+    for i in range(k):
+        u = -w + .10 + (2 * w - .20) * i / (k - 1)
+        o.append(tube([(u, -depth / 2 + .03, 0), (u, -depth / 2 + .05, seat - .04), (u, depth / 2, seat - .04), (u, depth / 2 + .035, seat + .05), (u, depth / 2 + .10, seat + .50)], .014, m_iron))
+        o.append(tube([(u, depth / 2 + .05, 0), (u, depth / 2 - .02, seat - .04)], .014, m_iron))
+    for q in o:
+        q.parent = root
+    root.location, root.rotation_euler = ((x0 + x1) / 2, y, 0), (0, 0, math.radians(turn))
+    return root
