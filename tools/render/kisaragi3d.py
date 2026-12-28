@@ -1190,3 +1190,140 @@ def slat_bench(x0, x1, y, m, m_iron, depth=.42, seat=.43, turn=0):
         q.parent = root
     root.location, root.rotation_euler = ((x0 + x1) / 2, y, 0), (0, 0, math.radians(turn))
     return root
+
+
+# ---------- 紙（貼り紙・剥がした跡） ----------
+def paper_art(w, h, draw=None, tone=(222, 207, 170), age=.3, seed=0, hole=None, edge=0.0, ragged=9):
+    """貼り紙の絵を PIL で作る（しみ・日焼け・破れ）。draw(d, im) に筆を渡すので文字や罫線を書く。
+    hole=(cx, cy, rx, ry) は破れた穴（0〜1）、edge はちぎれた外周の幅（0〜1）。戻り値は RGBA の画像。"""
+    import numpy as np
+    from PIL import Image, ImageDraw, ImageFilter
+    rng = np.random.default_rng(seed)
+
+    def noise(cells, blur=0):
+        n = Image.fromarray((rng.random((max(2, cells * h // w), cells)) * 255).astype("uint8")).resize((w, h), Image.BICUBIC)
+        return np.asarray(n, "float32") / 255 - .5
+
+    im = Image.new("RGB", (w, h), tone)
+    if draw:
+        draw(ImageDraw.Draw(im), im)
+    a = np.asarray(im, "float32") / 255
+    stain = noise(5) * .6 + noise(17) * .3 + noise(70) * .15
+    yy, xx = np.mgrid[0:h, 0:w].astype("float32")
+    rim = np.minimum(np.minimum(xx, w - xx), np.minimum(yy, h - yy)) / (.10 * w)
+    burn = np.clip(1 - rim, 0, 1) ** 2 * .35 * age + np.clip(stain + .05, 0, 1) * age
+    a = a * (1 - burn[..., None] * np.array([.55, .85, 1.25], "float32")) + noise(420)[..., None] * .035
+    al = np.ones((h, w), "float32")
+    fray = noise(ragged) * .9 + noise(ragged * 4) * .35 + noise(ragged * 16) * .10
+    if hole:
+        cx, cy, rx, ry = hole
+        r = np.sqrt(((xx / w - cx) / rx) ** 2 + ((yy / h - cy) / ry) ** 2)
+        r = r + fray * .36
+        al = np.clip((r - 1) * 60, 0, 1)
+        white = np.clip(1 - (r - 1) / .07, 0, 1) * al             # 裂け目に出る紙の白い芯
+        a = a * (1 - white[..., None] * .6) + white[..., None] * .6 * np.array([.90, .85, .74], "float32")
+    if edge:
+        d = np.minimum(np.minimum(xx / w, 1 - xx / w), np.minimum(yy, h - yy) / w)
+        al = al * np.clip((d - edge * (.55 + fray * 1.5)) * 260, 0, 1)
+    out = np.dstack([np.clip(a, 0, 1), al])
+    return Image.fromarray((out * 255 + .5).astype("uint8"), "RGBA")
+
+
+def sheet(x0, x1, z0, z1, y, art, name, wrinkle=.004, curl=0.0, tilt=0.0, step=.006, seed=0, roll=None):
+    """paper_art の絵を壁（手前=-y 向き）に貼る。wrinkle=しわの深さ、curl=破れた縁のめくれ(m)。
+    roll=(半径, 巻き数) を渡すと、床に落ちて丸まった紙になる（位置と向きは戻り値を動かす）。"""
+    import tempfile
+
+    import numpy as np
+    from PIL import Image, ImageFilter
+    from mathutils import noise as mn
+    f = os.path.join(tempfile.gettempdir(), "ksr_%s.png" % name)
+    art.save(f)
+    W, H = x1 - x0, z1 - z0
+    nx, nz = max(2, int(W / step)), max(2, int(H / step))
+    al = art.getchannel("A").resize((nx + 1, nz + 1), Image.BILINEAR)
+    near = np.asarray(al.filter(ImageFilter.GaussianBlur(.028 / step)), "float32") / 255
+    vs, uv = [], []
+    for j in range(nz + 1):
+        for i in range(nx + 1):
+            u, v = i / nx, j / nz
+            p = Vector((u * W * 3.1 + seed * 7.3, v * H * 5.2, seed))
+            k = mn.noise(p) * .6 + abs(mn.noise(p * 2.3)) * .55 + mn.noise(p * 6) * .12
+            lift = max(0, 1 - near[nz - j, i]) ** 1.5 * curl * (.45 + 1.4 * abs(mn.noise(p * 1.7)))
+            d = wrinkle * k + lift
+            if roll:
+                r = roll[0] * (1 + .35 * u)
+                a = u * roll[1] * 2 * math.pi
+                vs.append(((r + d) * math.cos(a), v * H, r + (r + d) * math.sin(a)))
+            else:
+                vs.append((x0 + u * W, y - max(d, 0), z0 + v * H))
+            uv.append((u, v))
+    n = nx + 1
+    fs = [(j * n + i, j * n + i + 1, (j + 1) * n + i + 1, (j + 1) * n + i) for j in range(nz) for i in range(nx)]
+    m = bpy.data.materials.new(name)
+    m.use_nodes = True
+    N, L = m.node_tree.nodes, m.node_tree.links
+    p = N["Principled BSDF"]
+    p.inputs["Roughness"].default_value = .85
+    t = N.new("ShaderNodeTexImage")
+    t.image = bpy.data.images.load(f, check_existing=False)
+    t.extension = "EXTEND"
+    L.new(t.outputs["Color"], p.inputs["Base Color"])
+    L.new(t.outputs["Alpha"], p.inputs["Alpha"])
+    b = N.new("ShaderNodeBump")
+    b.inputs["Strength"].default_value, b.inputs["Distance"].default_value = .35, .002
+    g = N.new("ShaderNodeTexNoise")
+    g.inputs["Scale"].default_value, g.inputs["Detail"].default_value = 160, 6
+    L.new(g.outputs[0], b.inputs["Height"])
+    L.new(b.outputs[0], p.inputs["Normal"])
+    o = mesh(vs, fs, m, smooth=True)
+    lay = o.data.uv_layers.new(name="UVMap")
+    lay.data.foreach_set("uv", [c for poly in o.data.polygons for vi in poly.vertices for c in uv[vi]])
+    if tilt:
+        o.rotation_euler[1] = math.radians(tilt)
+    return o
+
+
+def wall_lamp(x, y, z, m_shade, m_iron, reach=.62, watts=60, tip=24):
+    """壁から腕を伸ばして、掲示を照らす琺瑯の笠の灯（壁は y、手前へ reach 張り出す）。"""
+    tube([(x, y, z)] + [(x, y - reach * (1 - math.cos(a)) / 2, z + .20 * math.sin(a)) for a in [math.pi * k / 14 for k in range(1, 14)]] + [(x, y - reach, z - .02)], .011, m_iron)
+    lathe([(0, 0), (.05, 0), (.05, .012), (0, .016)], (x, y, z), m_iron, rot=(90, 0, 0))
+    lathe([(.02, .10), (.035, .085), (.09, .05), (.17, 0), (.173, 0), (.095, .056), (.035, .095), (.02, .105)], (x, y - reach, z - .12), m_shade, rot=(-tip, 0, 0))
+    ball((x, y - reach + .006, z - .105), .030, emit("wallbulb", (1, .66, .36), 24), seg=16)
+    point((x, y - reach + .015, z - .15), watts, (1, .64, .36), .045)
+
+
+def stepladder(x, y, m, m_iron, h=.86, w=.42, turn=0):
+    """木の踏み台（三段）。昇る側が -y。"""
+    root = bpy.data.objects.new("ladder", None)
+    bpy.context.collection.objects.link(root)
+    ob = []
+    for s in (-1, 1):
+        ob.append(mesh([(s * w / 2 + a, b, c) for a in (-.014, .014) for b, c in ((-.34, 0), (-.27, 0), (-.03, h), (-.10, h))],
+                       [(0, 1, 2, 3), (7, 6, 5, 4), (0, 4, 5, 1), (1, 5, 6, 2), (2, 6, 7, 3), (3, 7, 4, 0)], m))
+        ob.append(tube([(s * (w / 2 - .03), .30, .012), (s * (w / 2 - .03), -.01, h - .03)], .013, m))
+        ob.append(tube([(s * (w / 2 - .02), -.20, .36), (s * (w / 2 - .02), .17, .36)], .004, m_iron))
+    ob.append(box(-w / 2 + .03, w / 2 - .03, .14, .165, .32, .37, m, .004))
+    for k in (.30, .58):
+        yy = -.305 + .24 * k / h
+        ob.append(box(-w / 2, w / 2, yy - .06, yy + .11, k - .012, k + .012, m, .004))
+    ob.append(box(-w / 2 - .03, w / 2 + .03, -.17, .06, h, h + .026, m, .006))
+    for o in ob:
+        o.parent = root
+    root.location, root.rotation_euler = (x, y, 0), (0, 0, math.radians(turn))
+    return root
+
+
+def paste_pail(x, y, z, m_tin, m_paste, m_wood, m_bristle, m_iron):
+    """糊のバケツと刷毛。"""
+    lathe([(0, 0), (.080, 0), (.102, .15), (.107, .154), (.103, .158), (.097, .15), (.077, .012), (0, .012)], (x, y, z), m_tin)
+    lathe([(0, .108), (.090, .108), (.0935, .112)], (x, y, z), m_paste)
+    tube([(x + .104 * math.cos(a), y - .02 - .055 * math.sin(a), z + .15 + .05 * math.sin(a)) for a in [math.pi * k / 16 for k in range(17)]], .0025, m_iron)
+    b = box(-.055, .055, -.009, .009, 0, .055, m_bristle, .004)
+    c = box(-.06, .06, -.012, .012, .05, .10, m_wood, .006)
+    d = tube([(0, 0, .09), (0, 0, .25)], .011, m_wood)
+    r = bpy.data.objects.new("brush", None)
+    bpy.context.collection.objects.link(r)
+    for o in (b, c, d):
+        o.parent = r
+    r.location, r.rotation_euler = (x + .02, y, z + .095), (math.radians(8), math.radians(22), math.radians(20))
