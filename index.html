@@ -4,17 +4,16 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>きさらぎ駅 公式案内</title>
-  <meta name="description" content="きさらぎ駅の架空公式ホームページ。貼り替えたら一行増えていた時刻表と、その下から出てきた古い時刻表を掲示しています。">
+  <meta name="description" content="きさらぎ駅の架空公式ホームページ。大掃除で札を外した奥の部屋と、その窓から見える 3番ホームを掲示しています。">
   <meta property="og:title" content="きさらぎ駅 公式案内">
-  <meta property="og:description" content="時刻表を貼り替えました。四行で書きましたが、五行ございます。">
+  <meta property="og:description" content="奥の部屋の札を外しました。裏には「お客さま」とございます。">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://tomtpjp.github.io/kisaragi-station/">
-  <meta property="og:image" content="https://tomtpjp.github.io/kisaragi-station/assets/hero.webp?v=20261229">
+  <meta property="og:image" content="https://tomtpjp.github.io/kisaragi-station/assets/hero.webp?v=20261230">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="theme-color" content="#04060c">
-  <link rel="preload" href="assets/fonts/ksr-mincho.woff2?v=20261229" as="font" type="font/woff2" crossorigin>
-  <link rel="preload" href="assets/fonts/ksr-fude.woff2?v=20261229" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="styles.css?v=20261229">
+  <link rel="preload" href="assets/fonts/ksr-mincho.woff2?v=20261230" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="styles.css?v=20261230">
 </head>
 <body>
   <div class="film-grain" aria-hidden="true"></div>
@@ -23,153 +22,194 @@
   <header class="hero">
     <p class="station-code">KT-00 / Unknown Line</p>
     <h1>きさらぎ駅</h1>
-    <p class="subtitle">時刻表を貼り替えました。四行で書きましたが、五行ございます。</p>
+    <p class="subtitle">奥の部屋の札を外しました。裏には「お客さま」とございます。</p>
     <div class="hero-frame">
-      <img src="assets/hero.webp?v=20261229" width="1600" height="1040" fetchpriority="high" alt="夜の駅の壁に掛かった大きな掲示板を、笠の付いた灯が照らしている。手書きの新しい時刻表には列車が四本並び、五行目は「この行は お読みにならないでください」と赤く書いた紙の帯で隠してある。左に制帽の係員が後ろ姿で立ち、右には糊のバケツを載せた踏み台。床には剥がした古い時刻表が丸まっている。柱時計は2時41分。その下の戸のガラスの向こう、雪のホームに、中折れ帽の人が一人立っている">
+      <img src="assets/hero.webp?v=20261230" width="1600" height="1040" fetchpriority="high" alt="夜の廊下から、引き戸を開けた四畳半を見たところ。戸には、外した札の跡が四角く残っている。笠の付いた灯の下に、敷いた布団、赤い風呂敷包みと湯呑を載せた丸い座卓、座布団。奥の壁には濃紺の制服が掛かり、棚に制帽がある。曇った窓の外に、明かりの付いた車両のようなものがぼんやり見える。右の壁には「お客さま」と筆で書いた木の札が立てかけてある。左奥の姿見には、廊下に立つ制帽の人が映っている">
       <div class="hero-caption">
-        <span>構内記録写真 / 掲示板の前（貼り替えの直後。戸の外は無人）</span>
-        <span>記録時刻 2026/12/29 02:41</span>
+        <span>構内記録写真 / 奥の部屋（札を外した直後。室内、廊下とも無人）</span>
+        <span>記録時刻 2026/12/30 01:20</span>
       </div>
     </div>
   </header>
 
   <main class="container">
-    <section class="panel board" aria-labelledby="times-title">
-      <!-- fude: この中の文字だけ筆の書体（ksr-fude.woff2）を使う -->
-      <div class="paper">
-        <h2 id="times-title">時刻表</h2>
-        <table>
-          <thead class="vh"><tr><th>列車</th><th>発車</th><th>行先</th></tr></thead>
-          <tbody>
-            <tr><td>普通 721M</td><td>22:41</td><td>比奈</td></tr>
-            <tr><td>普通 743M</td><td>23:17</td><td>比奈</td></tr>
-            <tr><td>最終 777M</td><td>23:58</td><td>比奈</td></tr>
-            <tr><td>回送 000M</td><td>00:00</td><td>終点</td></tr>
-          </tbody>
-        </table>
-        <div class="fifth">
-          <p id="fifth" hidden><span>臨時 108M</span><span>2:40</span><span>お読みになった方の<br>最寄り駅</span></p>
-          <button type="button" id="slip" aria-expanded="false" aria-controls="fifth" data-after="お読みになりましたね">この行は お読みにならないでください</button>
-        </div>
-        <p class="rev">十二月二十九日 改</p>
+    <section class="panel window" aria-labelledby="win-title">
+      <div class="sash" id="sash">
+        <img src="assets/back-window.webp?v=20261230" width="1600" height="1000" loading="lazy" decoding="async" alt="部屋の内側から見た木枠の窓。雪の積もった夜の 3番ホームに、緑とクリーム色の古い車両が一両だけ停まっている。扉が一つ開き、車内は明るく、座席には誰もいない。扉から窓の方へ足跡が続き、窓のそばで途切れている。戻っていく足跡はない">
+        <canvas id="fog" width="1000" height="625" hidden aria-hidden="true"></canvas>
       </div>
-      <!-- /fude -->
-      <div class="below">
-        <p>綴りの 29日の頁には、先にこう書いてありました。</p>
-        <blockquote>時刻表を貼り替える。<br>一行増えている。<br>誰にも<span id="blot" class="blot" role="img" aria-label="にじんで読めません">読ませて</span><span id="tail">いけない。</span></blockquote>
-        <p class="count">五行目をお読みになった方 <b id="readers">0名</b></p>
+      <div class="sill">
+        <h2 id="win-title">お部屋の窓</h2>
+        <p id="win-note">たいへん曇っております。外側から、指で何か書いてございます。横になぞって、お拭きください。</p>
+        <button type="button" id="rag" hidden>雑巾をかける</button>
+        <div class="page30">
+          <p>綴りの 30日の頁</p>
+          <blockquote>大掃除。<br>奥の部屋の札を外す。<br>部屋は<span id="blot" class="blot" role="img" aria-label="にじんで読めません">お支度済み</span>。</blockquote>
+        </div>
         <p class="vh" id="said" aria-live="polite"></p>
+        <!-- fude --><span id="words" hidden>まだです|みえましたね</span><!-- /fude -->
       </div>
     </section>
 
     <section class="panel notice" aria-labelledby="news-title">
-      <h2 id="news-title">お知らせ<time class="date" datetime="2026-12-29">2026/12/29</time></h2>
+      <h2 id="news-title">お知らせ<time class="date" datetime="2026-12-30">2026/12/30</time></h2>
       <article>
-        <h3>時刻表を貼り替えました</h3>
-        <p>四行で清書し、四行で貼りました。三分後には五行ございました。増えた行は紙で隠しております。めくらずに、そのままお読み飛ばしください。</p>
+        <h3>奥の部屋の札を外しました</h3>
+        <p>表は「奥の係員」、裏は「お客さま」でした。日に焼けていたのは裏の方です。長いあいだ、逆に掛けていたものと思われます。</p>
       </article>
       <article>
-        <h3>五行目をお読みになった方へ</h3>
-        <p>窓口へのお申し出は不要です。大晦日に、こちらからお迎えにあがります。</p>
+        <h3>昨日、五行目をお読みになった方へ</h3>
+        <p>お部屋は、お一人分だけご用意が整いました。お読みになった覚えのない方も、お部屋をご覧になれば思い出されます。</p>
       </article>
       <article>
-        <h3>昨夜の待合室</h3>
-        <p>雨は降りませんでした。赤い傘は、ご自分で閉じておいでです。</p>
+        <h3>奥の係員について</h3>
+        <p>「もう部屋は要りませんので」とのことです。今夜どちらでお休みになるかは、伺っておりません。</p>
       </article>
-      <p class="auto-updated">最終自動更新: <time id="last-updated" datetime="2026-12-29T05:07:00+09:00">2026/12/29 05:07</time></p>
+      <article>
+        <h3>「お客さま」宛ての年賀状について</h3>
+        <p>元日にお届けします。封が浮いておりますが、中はまだお書きの途中とのことです。</p>
+      </article>
+      <p class="auto-updated">最終自動更新: <time id="last-updated" datetime="2026-12-30T04:52:00+09:00">2026/12/30 04:52</time></p>
     </section>
 
-    <section class="panel under" aria-labelledby="under-title">
+    <section class="panel room" aria-labelledby="room-title">
+      <h2 id="room-title">お部屋のご案内</h2>
+      <div class="room-in">
+        <figure>
+          <svg viewBox="0 0 300 372" role="img" aria-label="四畳半の間取り図。下に戸、左に布団と姿見、右に座卓、奥の壁に制服と窓。3番ホームの端を示す点線が、部屋の真ん中を横切っている">
+            <rect x="0" y="0" width="300" height="186" class="pf"/>
+            <g class="mat"><path d="M40 60H260V300H40Z"/><path d="M40 220H187V300M187 220V140M113 220V140M113 140H260M187 300V140M113 140V60"/></g>
+            <path class="wallp" d="M96 306H34V54H100M200 54H266V306H204"/>
+            <path class="win" d="M100 51H200M100 57H200M150 49V59"/>
+            <path class="door" d="M96 306H204M30 313H100"/>
+            <rect class="it" x="48" y="112" width="78" height="138" rx="5"/><path class="it" d="M48 150H126M62 122h50v18h-50z"/>
+            <path class="it" d="M52 84L84 78"/><circle class="it" cx="212" cy="176" r="29"/><rect class="it" x="196" y="222" width="38" height="36" rx="4"/>
+            <path class="it" d="M222 66h32M230 66l-4 12h24l-4-12"/>
+            <path class="edge" d="M0 186H300"/>
+            <text x="8" y="26" class="lb">3番ホーム</text><text x="292" y="364" class="lb" text-anchor="end">廊下</text>
+            <g class="no"><g transform="translate(150 322)"><circle r="12"/><text y="5">一</text></g><g transform="translate(87 200)"><circle r="12"/><text y="5">二</text></g><g transform="translate(70 100)"><circle r="12"/><text y="5">三</text></g><g transform="translate(212 176)"><circle r="12"/><text y="5">四</text></g><g transform="translate(238 96)"><circle r="12"/><text y="5">五</text></g><g transform="translate(150 78)"><circle r="12"/><text y="5">六</text></g></g>
+          </svg>
+          <figcaption>構内図に重ねますと、お部屋の半分は 3番ホームに出ております。</figcaption>
+        </figure>
+        <ol class="items">
+          <li><b>一</b><p><strong>戸</strong>鍵はございません。掛け金の跡が、廊下の側に残っております。</p></li>
+          <li><b>二</b><p><strong>お布団</strong>一組。敷いたのは先ほどですが、もう温まっております。</p></li>
+          <li><b>三</b><p><strong>姿見</strong>廊下までよく映ります。上の写真でも、お確かめいただけます。</p></li>
+          <li><b>四</b><p><strong>お弁当</strong>待合室の風呂敷包みです。発車してから、お召し上がりください。</p></li>
+          <li><b>五</b><p><strong>制服と制帽</strong>一着。寸法は、お伺いせずに済みました。</p></li>
+          <li><b>六</b><p><strong>窓</strong>3番ホームに面しております。昨日までは、壁でした。</p></li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="panel clean" aria-labelledby="clean-title">
       <div class="under-head">
-        <h2 id="under-title">下から出てきた時刻表</h2>
-        <p>貼り替えの前に撮った、同じ壁の写真です。重ねて貼られていた順に、外側から番号を振りました。</p>
+        <h2 id="clean-title">大掃除 点検表</h2>
+        <p>拭いて落ちたものには「済」、落ちなかったものには「残」の印を押しました。</p>
       </div>
-      <div class="wall">
-        <img src="assets/timetable-layers.webp?v=20261229" width="1600" height="760" loading="lazy" decoding="async" alt="壁に重ねて貼られた古い時刻表。中央が輪のように破れ、外側から白い紙、灰色の紙、青い字の黄ばんだ紙、茶色く焼けた紙の順に下の層がのぞく。いちばん奥は壁の地肌で、筆で直に「臨時 108M 二時四十分」と書いてある">
-        <i style="--x:4.5%;--y:92%" aria-hidden="true">一</i><i style="--x:20%;--y:83%" aria-hidden="true">二</i><i style="--x:81%;--y:35%" aria-hidden="true">三</i><i style="--x:44%;--y:74%" aria-hidden="true">四</i><i style="--x:35.5%;--y:53%" aria-hidden="true">五</i>
-      </div>
-      <ol class="layers">
-        <li><b>一</b><div><h3>昨日までの時刻表</h3><p>列車は四本。いちばん下の一行分だけ、裏に糊が付いておりませんでした。</p></div></li>
-        <li><b>二</b><div><h3>999M のある時刻表</h3><p>24日に運転を終えた列車です。貼った係員は、25日の 777M で発ちました。</p></div></li>
-        <li><b>三</b><div><h3>青い字の、上りの時刻表</h3><p>きさらぎゆきの 777M は 2時41分着。後任の係員が、歩いて着任した時刻です。</p></div></li>
-        <li><b>四</b><div><h3>駅名が漢字の時刻表</h3><p>最後の列車は、第十三列車。その先の行は、焼けて読めません。</p></div></li>
-        <li class="last"><b>五</b><div><h3>紙ではなく、壁の字</h3><p>この一行が最初にあり、上から四枚を貼って隠してきたようです。行先は、書いてございません。</p></div></li>
+      <ul class="spots">
+        <li><i>済</i><h3>掲示板</h3><p>五行目の帯が、床に落ちておりました。もう隠さなくてよいようです。</p></li>
+        <li class="left"><i>残</i><h3>待合室の床</h3><p>濡れた靴の跡が、長椅子の前から戸口の前へ移っておりました。</p></li>
+        <li><i>済</i><h3>傘掛け</h3><p>赤い傘は、七本目の場所にご自分で掛かっております。</p></li>
+        <li><i>済</i><h3>左手の通路</h3><p>台帳にない七つ目の灯は、奥の部屋から漏れていた明かりでした。</p></li>
+        <li class="left"><i>残</i><h3>B出口</h3><p>外の雪に、入ってくる足跡だけが増えております。掃いても、朝までに一組。</p></li>
+        <li><i>済</i><h3>郵便の棚</h3><p>元日の配達分、49通。「お客さま」宛ての一通だけ、封が浮いております。</p></li>
+        <li><i>済</i><h3>剥がした時刻表</h3><p>四枚を紐で綴じました。数え直すと、五枚ございます。</p></li>
+        <li class="left"><i>残</i><h3>名札入れ</h3><p>二人で一枚を使っております。奥に、三人目の分の差し込みがありました。</p></li>
+      </ul>
+    </section>
+
+    <section class="panel eve" aria-labelledby="eve-title">
+      <h2 id="eve-title">大晦日のご案内</h2>
+      <p class="lead">お部屋の座布団の下に、書いて置いてありました。</p>
+      <ol class="course">
+        <li><time>23:45</time><p>お名前をお呼びします。お返事は、一度で結構です。</p></li>
+        <li><time>23:58</time><p>777M が発車します。こちらには、お乗りになれません。</p></li>
+        <li><time>24:00</time><p>除夜の鐘。107回まで、当駅で撞きます。</p></li>
+        <li><time>26:30</time><p>お部屋へ、お迎えにあがります。</p></li>
+        <li class="go"><time>26:40</time><p>臨時 108M 発車。3番ホームです。</p></li>
       </ol>
+      <p class="panel-note">26時40分は、暦の上では元日の 2時40分です。当駅では、お乗りになるまで大晦日が終わりません。</p>
+      <p class="archive-meta">掲示番号 KSR-13（「窓の外の方に、手を振り返さないでください」とございます）</p>
     </section>
 
     <section class="panel oplog" aria-labelledby="log-title">
-      <h2 id="log-title">12月28日 夜間の運行記録</h2>
-      <p class="lead">後任の係員が記入しました。五行目については、本人も読んでいないと申しております。</p>
+      <h2 id="log-title">12月29日 夜間の運行記録</h2>
+      <p class="lead">後任の係員が記入しました。</p>
       <ol class="log">
-        <li><time>22:00</time><p>待合室を閉める。長椅子の空きに「お先に失礼します」と声を掛ける。「はい」と返事。</p></li>
+        <li><time>22:00</time><p>待合室を閉める。長椅子に声を掛ける。今夜は返事がない。</p></li>
         <li><time>23:58</time><p>777M 定刻に発車。乗車 0名。</p></li>
-        <li><time>00:00</time><p>000M 通過。運転台に、制帽だけが載っている。</p></li>
-        <li><time>01:30</time><p>新しい時刻表を清書する。四行。</p></li>
-        <li><time>02:20</time><p>古い時刻表を剥がす。下から三枚と、壁の字が出る。写真を撮る。</p></li>
-        <li><time>02:38</time><p>新しい時刻表を貼る。四行。</p></li>
-        <li class="key"><time>02:41</time><p>五行ある。自分の字で、墨はもう乾いている。読まずに紙の帯で隠し、写真を撮る。</p></li>
-        <li><time>02:55</time><p>奥の係員に報告する。「行先が書いてありましたか」と聞かれる。読んでいないと答えると、「では、まだ空いておりますね」。</p></li>
-        <li class="key"><time>04:37</time><p>帯の下の縁が、内側から少し持ち上がっている。押さえておく。</p></li>
+        <li><time>00:00</time><p>000M 通過。運転台に、昨夜の制帽がない。</p></li>
+        <li><time>01:10</time><p>奥の部屋の戸を叩く。「どうぞ」と、後ろから返事。</p></li>
+        <li class="key"><time>01:20</time><p>札を外し、戸を開ける。支度が済んでいる。誰もいない。三脚を立てて写真を撮る。</p></li>
+        <li><time>02:20</time><p>窓が曇っている。外から字が書いてある。裏返しなので、内側から読むためのものではないらしい。</p></li>
+        <li class="key"><time>02:41</time><p>窓を拭く。3番ホームに、一両停まっている。写真を撮る。</p></li>
+        <li><time>02:44</time><p>ホームに出て確かめる。車両はない。足跡だけがある。</p></li>
+        <li><time>02:55</time><p>奥の係員に報告する。「お気に召しましたか」と聞かれる。部屋のことか、列車のことか、聞きそびれる。</p></li>
+        <li class="key"><time>04:37</time><p>部屋を閉めに行く。布団に、人の寝た跡がある。湯呑から湯気が立っている。</p></li>
       </ol>
-    </section>
-
-    <section class="panel prep" aria-labelledby="prep-title">
-      <h2 id="prep-title">大晦日の終夜運転 手配表</h2>
-      <p class="lead">係員が手配を始める前に、一つを除いて済んでおりました。</p>
-      <dl>
-        <div><dt>時刻</dt><dd>貼り替えた時刻表の五行目に、記載がございます。</dd><dd class="ok">済</dd></div>
-        <div><dt>車両</dt><dd>一両。3番ホームで、もう待っております。まだ見えておりません。</dd><dd class="ok">済</dd></div>
-        <div><dt>運転士</dt><dd>決まっております。ご本人には、当日お伝えします。</dd><dd class="ok">済</dd></div>
-        <div><dt>お弁当</dt><dd>一人分。待合室の風呂敷包みを充てます。温かいままです。</dd><dd class="ok">済</dd></div>
-        <div><dt>除夜の鐘</dt><dd>107回分。残りの一回は、手配が要らないそうです。</dd><dd class="ok">済</dd></div>
-        <div class="open"><dt>お客さま</dt><dd>一名。</dd><dd class="ok" id="guest">未</dd></div>
-      </dl>
-    </section>
-
-    <section class="panel script" aria-labelledby="script-title">
-      <h2 id="script-title">大晦日の構内放送（原稿）</h2>
-      <p class="lead">奥の机に、清書して置いてありました。</p>
-      <div class="lines">
-        <p>まもなく 3番ホームに、臨時列車が参ります。</p>
-        <p>白線の内側で、お名前を呼ばれるまでお待ちください。</p>
-        <p>この列車は、<span class="gap" role="img" aria-label="空欄"></span>までまいります。途中、比奈には停まりません。</p>
-        <p>お乗りにならない方は、今のうちにお休みください。</p>
-      </div>
-      <p class="panel-note">空欄は、読み上げる係員にだけ読めるとのことです。</p>
-    </section>
-
-    <section class="panel tomorrow" aria-labelledby="tomorrow-title">
-      <h2 id="tomorrow-title">明日の大掃除とお願い</h2>
-      <ul class="rules">
-        <li>30日は朝から構内の大掃除をいたします。奥の部屋の札も外します。</li>
-        <li>剥がした時刻表は、紐で綴じて保管します。床に置いたままですと、朝には壁に戻っております。</li>
-        <li>戸のガラス越しに時刻表をご覧になる方は、どうぞ中へお入りください。寒くはないとのお返事でした。</li>
-      </ul>
-      <p class="archive-meta">掲示番号 KSR-13（「貼り紙の下に、貼り紙をしないでください」とございます）</p>
     </section>
   </main>
 
   <footer>
-    <p>きさらぎ駅 駅務室（当直 1名　時刻表 五行）</p>
-    <p>お乗り遅れのないよう、こちらでもお待ちしております。</p>
+    <p>きさらぎ駅 駅務室（当直 1名　お部屋 一室）</p>
+    <p>お布団は、そのままにしておきます。</p>
   </footer>
 
   <script>
-    // 五行目を隠した紙: めくると読めるようになり、戻しても「読んだこと」は戻らない
+    // 曇った窓: なぞると拭ける。息を吹きかけると、また曇る（書いてある字は変わる）
     (() => {
-      const $ = id => document.getElementById(id), slip = $("slip"), row = $("fifth");
-      slip.addEventListener("click", () => {
-        const open = slip.getAttribute("aria-expanded") !== "true";
-        slip.setAttribute("aria-expanded", open);
-        row.hidden = false;
-        row.setAttribute("aria-hidden", !open);
-        $("readers").textContent = "1名";
-        $("guest").textContent = "済";
-        $("blot").className = "blot dry";
-        $("blot").removeAttribute("role"); $("blot").removeAttribute("aria-label");
-        $("tail").textContent = "はいけない。";
-        $("said").textContent = open ? "五行目: " + row.innerText + "。綴りのにじみが乾きました。誰にも読ませてはいけない。" : "";
-        if (!open) slip.textContent = slip.dataset.after;
+      const $ = id => document.getElementById(id), sash = $("sash"), cv = $("fog"), rag = $("rag"), g = cv.getContext("2d");
+      const words = $("words").textContent.split("|"), fogImg = new Image(), W = cv.width, H = cv.height;
+      const COLS = 16, ROWS = 9;
+      let turn = 0, clean = false, ready = false, wiped = new Set(), last = null;
+      if (!g) return;
+      rag.hidden = false; sash.classList.add("foggy");
+      const draw = () => {
+        g.globalCompositeOperation = "source-over"; g.globalAlpha = 1;
+        g.clearRect(0, 0, W, H); g.drawImage(fogImg, 0, 0, W, H);
+        g.save(); g.translate(W * 0.287, H * 0.3); g.rotate(-0.04); g.scale(-1, 1);
+        g.globalCompositeOperation = "destination-out"; g.globalAlpha = 0.8;
+        g.font = (turn ? 60 : 88) + 'px "KSR Fude", serif'; g.textAlign = "center"; g.lineWidth = 4; g.lineJoin = "round";
+        g.strokeText(words[turn], 0, 0); g.fillText(words[turn], 0, 0);
+        for (const [x, y, l] of [[-120, 6, 40], [-34, 8, 74], [76, 6, 52]]) { g.beginPath(); g.lineWidth = 3; g.moveTo(x, y); g.lineTo(x + 2, y + l); g.stroke(); }
+        g.restore();
+        wiped = new Set(); clean = false;
+        cv.hidden = false; cv.classList.remove("gone"); ready = true;
+      };
+      const done = () => {
+        if (clean) return;
+        clean = true; cv.classList.add("gone");
+        rag.textContent = "息を吹きかける";
+        $("win-note").textContent = "3番ホームに、一両。手配表で「まだ見えておりません」としていた車両です。拭いたお客さまには、もうお見えのようです。";
+        const b = $("blot"); b.className = "blot dry"; b.removeAttribute("role"); b.removeAttribute("aria-label");
+        $("said").textContent = "窓がきれいになりました。3番ホームに車両が一両停まっています。綴りのにじみが乾きました。部屋はお支度済み。";
+      };
+      const load = () => {
+        fogImg.onload = () => Promise.race([document.fonts.load('88px "KSR Fude"', words.join("")), new Promise(r => setTimeout(r, 2500))]).then(draw, draw);
+        fogImg.onerror = () => sash.classList.remove("foggy");
+        fogImg.src = "assets/back-window-fog.webp?v=20261230";
+      };
+      new IntersectionObserver((es, io) => { if (es.some(e => e.isIntersecting)) { io.disconnect(); load(); } }, { rootMargin: "900px" }).observe(sash);
+      const at = e => { const r = cv.getBoundingClientRect(); return [(e.clientX - r.left) / r.width * W, (e.clientY - r.top) / r.height * H]; };
+      const wipe = e => {
+        const [x, y] = at(e), [px, py] = last || [x - 1, y], R = cv.clientWidth < 500 ? 125 : 95;
+        g.globalCompositeOperation = "destination-out"; g.globalAlpha = 0.4; g.lineCap = "round";
+        for (const w of [R, R * 0.88, R * 0.76]) { g.lineWidth = w; g.beginPath(); g.moveTo(px, py); g.lineTo(x, y); g.stroke(); }
+        const n = Math.ceil(Math.hypot(x - px, y - py) / 30);
+        for (let i = 0; i <= n; i++) for (const d of [-0.35, 0, 0.35])
+          wiped.add(Math.floor((px + (x - px) * i / n) / W * COLS) + "," + Math.floor(((py + (y - py) * i / n) + d * R) / H * ROWS));
+        last = [x, y];
+        if (wiped.size > COLS * ROWS * 0.4) { last = null; done(); }
+      };
+      cv.addEventListener("pointerdown", e => { if (!ready || clean) return; cv.setPointerCapture(e.pointerId); last = null; wipe(e); });
+      cv.addEventListener("pointermove", e => { if (last && !clean) wipe(e); });
+      for (const t of ["pointerup", "pointercancel"]) cv.addEventListener(t, () => { last = null; });
+      rag.addEventListener("click", () => {
+        if (!clean) return done();
+        turn = 1; draw(); rag.textContent = "雑巾をかける";
+        $("win-note").textContent = "また曇りました。書いてある字が、先ほどと違うようです。";
+        $("said").textContent = "窓がまた曇りました。外から、みえましたね、と書いてあります。";
       });
     })();
   </script>

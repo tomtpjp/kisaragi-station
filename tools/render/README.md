@@ -23,6 +23,9 @@ KSR_DRAFT=1 /tmp/bv/bin/python scene.py /tmp/draft.png    # 下見（約30秒）
 - `mail_shelf.py` … 駅務室の郵便の棚（小物の寄りの手本。1600×900）
 - `waiting_room.py` … 待合室（床の水たまりに映り込む屋内の手本。`umbrella_open` / `umbrella_hung`＝傘、`puddle` と `water`＝水たまり、`slat_bench`＝長椅子。`waiting_room.py out.png hero|rack`）
 - `notice_wall.py` … 掲示板の前（貼り紙の手本。`paper_art`＝文字入りの紙の絵を PIL で作る。しみ・破れ・穴つき、`sheet`＝それをしわとめくれのある紙として貼る。`roll=` で床に丸まる。`wall_lamp` / `stepladder` / `paste_pail`。`notice_wall.py out.png hero|layers`）
+- `back_room.py` … 奥の部屋（畳・布団・姿見・掛けた制服の手本。`back_room.py out.png hero|window`。鏡に人を映すときは、鏡の向きを1度ずつ変えて下見で合わせる）
+- `fog.py` … 窓の写真から、曇ったガラスの絵を作る（ページの canvas で拭き取る用）
+- `join_fog.py` … `back_room.py` の部分撮り直しを重ね、曇り窓の奥に車両の明かりをにじませる
 - `train_interior.py out.png 7a` … 車内 7A 席の寄り
 
 新しい場面は手本をコピーして作る。新しい部品（駅務室、改札、ベンチなど）は `kisaragi3d.py` に関数として足し、翌日以降も使えるようにする。
