@@ -4,16 +4,16 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>きさらぎ駅 公式案内</title>
-  <meta name="description" content="きさらぎ駅の架空公式ホームページ。大掃除で札を外した奥の部屋と、その窓から見える 3番ホームを掲示しています。">
+  <meta name="description" content="きさらぎ駅の架空公式ホームページ。大晦日の発車標と、3番ホームの端で見つかった除夜の鐘を掲示しています。">
   <meta property="og:title" content="きさらぎ駅 公式案内">
-  <meta property="og:description" content="奥の部屋の札を外しました。裏には「お客さま」とございます。">
+  <meta property="og:description" content="除夜の鐘は、107回まで当駅で撞きます。">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://tomtpjp.github.io/kisaragi-station/">
-  <meta property="og:image" content="https://tomtpjp.github.io/kisaragi-station/assets/hero.webp?v=20261230">
+  <meta property="og:image" content="https://tomtpjp.github.io/kisaragi-station/assets/hero.webp?v=20261231">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="theme-color" content="#04060c">
-  <link rel="preload" href="assets/fonts/ksr-mincho.woff2?v=20261230" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="styles.css?v=20261230">
+  <link rel="preload" href="assets/fonts/ksr-mincho.woff2?v=20261231" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="styles.css?v=20261231">
 </head>
 <body>
   <div class="film-grain" aria-hidden="true"></div>
@@ -22,195 +22,193 @@
   <header class="hero">
     <p class="station-code">KT-00 / Unknown Line</p>
     <h1>きさらぎ駅</h1>
-    <p class="subtitle">奥の部屋の札を外しました。裏には「お客さま」とございます。</p>
+    <p class="subtitle">除夜の鐘は、107回まで当駅で撞きます。</p>
     <div class="hero-frame">
-      <img src="assets/hero.webp?v=20261230" width="1600" height="1040" fetchpriority="high" alt="夜の廊下から、引き戸を開けた四畳半を見たところ。戸には、外した札の跡が四角く残っている。笠の付いた灯の下に、敷いた布団、赤い風呂敷包みと湯呑を載せた丸い座卓、座布団。奥の壁には濃紺の制服が掛かり、棚に制帽がある。曇った窓の外に、明かりの付いた車両のようなものがぼんやり見える。右の壁には「お客さま」と筆で書いた木の札が立てかけてある。左奥の姿見には、廊下に立つ制帽の人が映っている">
+      <img src="assets/hero.webp?v=20261231" width="1600" height="1040" fetchpriority="high" alt="雪の積もった夜のホームの端に建つ、木の柱と屋根の鐘楼。石の台の上に、古い青銅の鐘と、縄で吊った撞木。左の柱のそばに「きさらぎ駅」と書いた提灯が灯り、右の柱の貼り紙には「除夜の鐘 百七回まで」とある。鐘の奥に駅名標とホームの灯が並び、線路のずっと先に、列車の明かりのようなものが見える">
       <div class="hero-caption">
-        <span>構内記録写真 / 奥の部屋（札を外した直後。室内、廊下とも無人）</span>
-        <span>記録時刻 2026/12/30 01:20</span>
+        <span>構内記録写真 / 3番ホームの端（雪囲いを解いた直後。線路上に列車なし）</span>
+        <span>記録時刻 2026/12/31 02:41</span>
       </div>
     </div>
   </header>
 
   <main class="container">
-    <section class="panel window" aria-labelledby="win-title">
-      <div class="sash" id="sash">
-        <img src="assets/back-window.webp?v=20261230" width="1600" height="1000" loading="lazy" decoding="async" alt="部屋の内側から見た木枠の窓。雪の積もった夜の 3番ホームに、緑とクリーム色の古い車両が一両だけ停まっている。扉が一つ開き、車内は明るく、座席には誰もいない。扉から窓の方へ足跡が続き、窓のそばで途切れている。戻っていく足跡はない">
-        <canvas id="fog" width="1000" height="625" hidden aria-hidden="true"></canvas>
+    <section class="panel board" id="board" aria-labelledby="board-title">
+      <div>
+        <h2 id="board-title">大晦日の発車標</h2>
+        <p class="train"><span>臨時</span><b>108M</b><b>26:40</b><span>3番ホーム</span><span class="to">お読みになった方の最寄り駅ゆき</span></p>
       </div>
-      <div class="sill">
-        <h2 id="win-title">お部屋の窓</h2>
-        <p id="win-note">たいへん曇っております。外側から、指で何か書いてございます。横になぞって、お拭きください。</p>
-        <button type="button" id="rag" hidden>雑巾をかける</button>
-        <div class="page30">
-          <p>綴りの 30日の頁</p>
-          <blockquote>大掃除。<br>奥の部屋の札を外す。<br>部屋は<span id="blot" class="blot" role="img" aria-label="にじんで読めません">お支度済み</span>。</blockquote>
+      <p class="next" id="next">元日の 2時40分に発車します<strong>26:40</strong>お乗りになるまで、大晦日は終わりません</p>
+      <ol class="steps" id="steps">
+        <li data-t="23:45"><time>23:45</time><span>お名前をお呼びします</span></li>
+        <li data-t="23:58"><time>23:58</time><span>777M 発車<br>こちらではございません</span></li>
+        <li data-t="24:00"><time>24:00</time><span>除夜の鐘、一回目<br>以後 90秒に一回</span></li>
+        <li data-t="26:30"><time>26:30</time><span>お部屋へお迎え</span></li>
+        <li data-t="26:40"><time>26:40</time><span>最後の一回を合図に<br>108M 発車</span></li>
+      </ol>
+    </section>
+
+    <section class="panel strike" aria-labelledby="strike-title">
+      <h2 id="strike-title">最後の一回</h2>
+      <button type="button" class="pull" id="pull" aria-label="鐘を撞く（音が出ます）">
+        <img src="assets/bell-before.webp?v=20261231" width="1400" height="910" loading="lazy" decoding="async" alt="鐘の寄り。青銅の胴に「第十三列車 如月驛之鐘」の文字。上の方に並ぶいぼの形の飾りのうち、一つだけが欠けて、丸い座だけが残っている。右に、引いたままの撞木">
+        <i></i><i></i><i></i>
+      </button>
+      <div class="under">
+        <div>
+          <p id="tell">綱は、お乗りになる方のためにお空けしてあります。写真に触れると撞けます。音が出ますので、周りの方にご注意ください。</p>
+          <button type="button" class="go" id="go">鐘を撞く</button>
         </div>
-        <p class="vh" id="said" aria-live="polite"></p>
-        <!-- fude --><span id="words" hidden>まだです|みえましたね</span><!-- /fude -->
+        <div class="page31">
+          <p>綴りの 31日の頁</p>
+          <blockquote>除夜の鐘。<br>当駅では、107回まで。<br>最後の一回は、<br><span id="blot" class="blot" role="img" aria-label="にじんで読めません">これをお読み</span>の方が。</blockquote>
+        </div>
       </div>
+      <p class="vh" id="said" aria-live="polite"></p>
     </section>
 
     <section class="panel notice" aria-labelledby="news-title">
-      <h2 id="news-title">お知らせ<time class="date" datetime="2026-12-30">2026/12/30</time></h2>
-      <article>
-        <h3>奥の部屋の札を外しました</h3>
-        <p>表は「奥の係員」、裏は「お客さま」でした。日に焼けていたのは裏の方です。長いあいだ、逆に掛けていたものと思われます。</p>
-      </article>
-      <article>
-        <h3>昨日、五行目をお読みになった方へ</h3>
-        <p>お部屋は、お一人分だけご用意が整いました。お読みになった覚えのない方も、お部屋をご覧になれば思い出されます。</p>
-      </article>
-      <article>
-        <h3>奥の係員について</h3>
-        <p>「もう部屋は要りませんので」とのことです。今夜どちらでお休みになるかは、伺っておりません。</p>
-      </article>
-      <article>
-        <h3>「お客さま」宛ての年賀状について</h3>
-        <p>元日にお届けします。封が浮いておりますが、中はまだお書きの途中とのことです。</p>
-      </article>
-      <p class="auto-updated">最終自動更新: <time id="last-updated" datetime="2026-12-30T04:52:00+09:00">2026/12/30 04:52</time></p>
-    </section>
-
-    <section class="panel room" aria-labelledby="room-title">
-      <h2 id="room-title">お部屋のご案内</h2>
-      <div class="room-in">
-        <figure>
-          <svg viewBox="0 0 300 372" role="img" aria-label="四畳半の間取り図。下に戸、左に布団と姿見、右に座卓、奥の壁に制服と窓。3番ホームの端を示す点線が、部屋の真ん中を横切っている">
-            <rect x="0" y="0" width="300" height="186" class="pf"/>
-            <g class="mat"><path d="M40 60H260V300H40Z"/><path d="M40 220H187V300M187 220V140M113 220V140M113 140H260M187 300V140M113 140V60"/></g>
-            <path class="wallp" d="M96 306H34V54H100M200 54H266V306H204"/>
-            <path class="win" d="M100 51H200M100 57H200M150 49V59"/>
-            <path class="door" d="M96 306H204M30 313H100"/>
-            <rect class="it" x="48" y="112" width="78" height="138" rx="5"/><path class="it" d="M48 150H126M62 122h50v18h-50z"/>
-            <path class="it" d="M52 84L84 78"/><circle class="it" cx="212" cy="176" r="29"/><rect class="it" x="196" y="222" width="38" height="36" rx="4"/>
-            <path class="it" d="M222 66h32M230 66l-4 12h24l-4-12"/>
-            <path class="edge" d="M0 186H300"/>
-            <text x="8" y="26" class="lb">3番ホーム</text><text x="292" y="364" class="lb" text-anchor="end">廊下</text>
-            <g class="no"><g transform="translate(150 322)"><circle r="12"/><text y="5">一</text></g><g transform="translate(87 200)"><circle r="12"/><text y="5">二</text></g><g transform="translate(70 100)"><circle r="12"/><text y="5">三</text></g><g transform="translate(212 176)"><circle r="12"/><text y="5">四</text></g><g transform="translate(238 96)"><circle r="12"/><text y="5">五</text></g><g transform="translate(150 78)"><circle r="12"/><text y="5">六</text></g></g>
-          </svg>
-          <figcaption>構内図に重ねますと、お部屋の半分は 3番ホームに出ております。</figcaption>
-        </figure>
-        <ol class="items">
-          <li><b>一</b><p><strong>戸</strong>鍵はございません。掛け金の跡が、廊下の側に残っております。</p></li>
-          <li><b>二</b><p><strong>お布団</strong>一組。敷いたのは先ほどですが、もう温まっております。</p></li>
-          <li><b>三</b><p><strong>姿見</strong>廊下までよく映ります。上の写真でも、お確かめいただけます。</p></li>
-          <li><b>四</b><p><strong>お弁当</strong>待合室の風呂敷包みです。発車してから、お召し上がりください。</p></li>
-          <li><b>五</b><p><strong>制服と制帽</strong>一着。寸法は、お伺いせずに済みました。</p></li>
-          <li><b>六</b><p><strong>窓</strong>3番ホームに面しております。昨日までは、壁でした。</p></li>
-        </ol>
+      <h2 id="news-title">お知らせ<time class="date" datetime="2026-12-31">2026/12/31</time></h2>
+      <div class="two">
+        <article>
+          <h3>除夜の鐘の回数について</h3>
+          <p>煩悩の数ではございません。これまでに当駅からお乗りになった、お客さまの人数です。</p>
+        </article>
+        <article>
+          <h3>108回目について</h3>
+          <p>係員は撞きません。撞く方がいらっしゃらない場合は、いらっしゃるまでお待ちします。</p>
+        </article>
+        <article>
+          <h3>制服が一着、見当たりません</h3>
+          <p>奥の部屋に掛けてあったものです。お召しになった覚えのない方も、一度お袖をご確認ください。</p>
+        </article>
+        <article>
+          <h3>「お客さま」宛ての年賀状について</h3>
+          <p>昨夜、封が閉じました。お書き終わりのようです。明朝、こちらへお届けします。</p>
+        </article>
       </div>
-    </section>
-
-    <section class="panel clean" aria-labelledby="clean-title">
-      <div class="under-head">
-        <h2 id="clean-title">大掃除 点検表</h2>
-        <p>拭いて落ちたものには「済」、落ちなかったものには「残」の印を押しました。</p>
-      </div>
-      <ul class="spots">
-        <li><i>済</i><h3>掲示板</h3><p>五行目の帯が、床に落ちておりました。もう隠さなくてよいようです。</p></li>
-        <li class="left"><i>残</i><h3>待合室の床</h3><p>濡れた靴の跡が、長椅子の前から戸口の前へ移っておりました。</p></li>
-        <li><i>済</i><h3>傘掛け</h3><p>赤い傘は、七本目の場所にご自分で掛かっております。</p></li>
-        <li><i>済</i><h3>左手の通路</h3><p>台帳にない七つ目の灯は、奥の部屋から漏れていた明かりでした。</p></li>
-        <li class="left"><i>残</i><h3>B出口</h3><p>外の雪に、入ってくる足跡だけが増えております。掃いても、朝までに一組。</p></li>
-        <li><i>済</i><h3>郵便の棚</h3><p>元日の配達分、49通。「お客さま」宛ての一通だけ、封が浮いております。</p></li>
-        <li><i>済</i><h3>剥がした時刻表</h3><p>四枚を紐で綴じました。数え直すと、五枚ございます。</p></li>
-        <li class="left"><i>残</i><h3>名札入れ</h3><p>二人で一枚を使っております。奥に、三人目の分の差し込みがありました。</p></li>
-      </ul>
-    </section>
-
-    <section class="panel eve" aria-labelledby="eve-title">
-      <h2 id="eve-title">大晦日のご案内</h2>
-      <p class="lead">お部屋の座布団の下に、書いて置いてありました。</p>
-      <ol class="course">
-        <li><time>23:45</time><p>お名前をお呼びします。お返事は、一度で結構です。</p></li>
-        <li><time>23:58</time><p>777M が発車します。こちらには、お乗りになれません。</p></li>
-        <li><time>24:00</time><p>除夜の鐘。107回まで、当駅で撞きます。</p></li>
-        <li><time>26:30</time><p>お部屋へ、お迎えにあがります。</p></li>
-        <li class="go"><time>26:40</time><p>臨時 108M 発車。3番ホームです。</p></li>
-      </ol>
-      <p class="panel-note">26時40分は、暦の上では元日の 2時40分です。当駅では、お乗りになるまで大晦日が終わりません。</p>
-      <p class="archive-meta">掲示番号 KSR-13（「窓の外の方に、手を振り返さないでください」とございます）</p>
+      <p class="auto-updated">最終自動更新: <time id="last-updated" datetime="2026-12-31T04:57:00+09:00">2026/12/31 04:57</time></p>
     </section>
 
     <section class="panel oplog" aria-labelledby="log-title">
-      <h2 id="log-title">12月29日 夜間の運行記録</h2>
+      <h2 id="log-title">12月30日 夜間の運行記録</h2>
       <p class="lead">後任の係員が記入しました。</p>
       <ol class="log">
-        <li><time>22:00</time><p>待合室を閉める。長椅子に声を掛ける。今夜は返事がない。</p></li>
-        <li><time>23:58</time><p>777M 定刻に発車。乗車 0名。</p></li>
-        <li><time>00:00</time><p>000M 通過。運転台に、昨夜の制帽がない。</p></li>
-        <li><time>01:10</time><p>奥の部屋の戸を叩く。「どうぞ」と、後ろから返事。</p></li>
-        <li class="key"><time>01:20</time><p>札を外し、戸を開ける。支度が済んでいる。誰もいない。三脚を立てて写真を撮る。</p></li>
-        <li><time>02:20</time><p>窓が曇っている。外から字が書いてある。裏返しなので、内側から読むためのものではないらしい。</p></li>
-        <li class="key"><time>02:41</time><p>窓を拭く。3番ホームに、一両停まっている。写真を撮る。</p></li>
-        <li><time>02:44</time><p>ホームに出て確かめる。車両はない。足跡だけがある。</p></li>
-        <li><time>02:55</time><p>奥の係員に報告する。「お気に召しましたか」と聞かれる。部屋のことか、列車のことか、聞きそびれる。</p></li>
-        <li class="key"><time>04:37</time><p>部屋を閉めに行く。布団に、人の寝た跡がある。湯呑から湯気が立っている。</p></li>
+        <li><time>22:00</time><p>待合室を閉める。長椅子の方から「よいお年を」。同じ言葉を返す。</p></li>
+        <li><time>23:58</time><p>777M 定刻に発車。乗車 0名。年内の定期列車は、明日の一本を残すのみ。</p></li>
+        <li><time>00:00</time><p>000M 通過。運転台は無人。前照灯が一度だけ、お辞儀のように下がる。</p></li>
+        <li class="key"><time>01:05</time><p>3番ホームの端の雪囲いが、解かれている。中に鐘がある。台帳にはない。</p></li>
+        <li><time>01:20</time><p>奥の係員に尋ねる。「第十三列車の鐘です。お一人お乗りになるたびに、一つ撞いておりました」</p></li>
+        <li><time>01:45</time><p>鐘のいぼを数える。107。一つ分だけ、丸い座が空いている。</p></li>
+        <li><time>02:10</time><p>一つだけ、錆の浅いものがある。奥の係員に見せる。「それは、私です」</p></li>
+        <li class="key"><time>02:41</time><p>写真を撮る。線路の先に明かりがある。双眼鏡で見る。何もない。「列車なし」と記入する。</p></li>
+        <li><time>03:10</time><p>試しに一つ撞く。音がしない。</p></li>
+        <li><time>03:12</time><p>比奈駅から電話。「ただいまの一つ、数に入れますか」。入れないでほしいと答える。</p></li>
+        <li class="key"><time>04:37</time><p>奥の部屋を見に行く。布団が上げてある。制服がない。衣紋掛けが、まだ揺れている。</p></li>
       </ol>
+      <p class="archive-meta">掲示番号 KSR-13（「鐘の音は、お数えにならないでください」とございます）</p>
+    </section>
+
+    <section class="panel count" id="count" aria-labelledby="count-title">
+      <h2 id="count-title">鐘のいぼの内訳</h2>
+      <p>お一人お乗りになるたびに、一つ付けたものだそうです。鐘の表を切り開いて、図にしました。</p>
+      <svg viewBox="0 0 280 258" role="img" aria-label="鐘の表を切り開いた図。いぼの形の飾りが 107個と、上の段の右側の区画に、点線の丸で示した空きが一つ"><path class="rule" d="M29 6V122M3 6V122"/><path class="rule" d="M169 6V122M143 6V122"/><path class="rule" d="M29 136V252M3 136V252"/><path class="rule" d="M169 136V252M143 136V252"/><path class="rule" d="M1 6H279"/><path class="rule" d="M1 122H279"/><path class="rule" d="M1 136H279"/><path class="rule" d="M1 252H279"/><circle class="a" cx="16" cy="34" r="6.5"/><circle class="a" cx="16" cy="74" r="6.5"/><circle class="b" cx="42" cy="108" r="6.5"/><circle class="b" cx="42" cy="86" r="6.5"/><circle class="a" cx="42" cy="64" r="6.5"/><circle class="a" cx="42" cy="42" r="6.5"/><circle class="a" cx="42" cy="20" r="6.5"/><circle class="b" cx="64" cy="108" r="6.5"/><circle class="b" cx="64" cy="86" r="6.5"/><circle class="a" cx="64" cy="64" r="6.5"/><circle class="b" cx="64" cy="42" r="6.5"/><circle class="a" cx="64" cy="20" r="6.5"/><circle class="c" cx="86" cy="108" r="6.5"/><circle class="b" cx="86" cy="86" r="6.5"/><circle class="a" cx="86" cy="64" r="6.5"/><circle class="b" cx="86" cy="42" r="6.5"/><circle class="a" cx="86" cy="20" r="6.5"/><circle class="a" cx="108" cy="108" r="6.5"/><circle class="b" cx="108" cy="86" r="6.5"/><circle class="b" cx="108" cy="64" r="6.5"/><circle class="b" cx="108" cy="42" r="6.5"/><circle class="c" cx="108" cy="20" r="6.5"/><circle class="b" cx="130" cy="108" r="6.5"/><circle class="a" cx="130" cy="86" r="6.5"/><circle class="a" cx="130" cy="64" r="6.5"/><circle class="c" cx="130" cy="42" r="6.5"/><circle class="b" cx="130" cy="20" r="6.5"/><circle class="b" cx="156" cy="34" r="6.5"/><circle class="b" cx="156" cy="74" r="6.5"/><circle class="b" cx="182" cy="108" r="6.5"/><circle class="c" cx="182" cy="86" r="6.5"/><circle class="b" cx="182" cy="64" r="6.5"/><circle class="a" cx="182" cy="42" r="6.5"/><circle class="a" cx="182" cy="20" r="6.5"/><circle class="a" cx="204" cy="108" r="6.5"/><circle class="a" cx="204" cy="86" r="6.5"/><circle class="a" cx="204" cy="64" r="6.5"/><circle class="a" cx="204" cy="42" r="6.5"/><circle class="a" cx="204" cy="20" r="6.5"/><circle class="c" cx="226" cy="108" r="6.5"/><circle class="a" cx="226" cy="86" r="6.5"/><circle class="b" cx="226" cy="64" r="6.5"/><circle class="a" cx="226" cy="42" r="6.5"/><circle class="c" cx="226" cy="20" r="6.5"/><circle class="c" cx="248" cy="108" r="6.5"/><circle class="e" cx="248" cy="86" r="7.5"/><circle class="d" cx="248" cy="64" r="6.5"/><circle class="c" cx="248" cy="42" r="6.5"/><circle class="c" cx="248" cy="20" r="6.5"/><circle class="b" cx="270" cy="108" r="6.5"/><circle class="b" cx="270" cy="86" r="6.5"/><circle class="b" cx="270" cy="64" r="6.5"/><circle class="b" cx="270" cy="42" r="6.5"/><circle class="b" cx="270" cy="20" r="6.5"/><circle class="a" cx="16" cy="164" r="6.5"/><circle class="a" cx="16" cy="204" r="6.5"/><circle class="c" cx="42" cy="238" r="6.5"/><circle class="a" cx="42" cy="216" r="6.5"/><circle class="a" cx="42" cy="194" r="6.5"/><circle class="b" cx="42" cy="172" r="6.5"/><circle class="a" cx="42" cy="150" r="6.5"/><circle class="a" cx="64" cy="238" r="6.5"/><circle class="a" cx="64" cy="216" r="6.5"/><circle class="b" cx="64" cy="194" r="6.5"/><circle class="b" cx="64" cy="172" r="6.5"/><circle class="c" cx="64" cy="150" r="6.5"/><circle class="b" cx="86" cy="238" r="6.5"/><circle class="a" cx="86" cy="216" r="6.5"/><circle class="a" cx="86" cy="194" r="6.5"/><circle class="b" cx="86" cy="172" r="6.5"/><circle class="b" cx="86" cy="150" r="6.5"/><circle class="b" cx="108" cy="238" r="6.5"/><circle class="c" cx="108" cy="216" r="6.5"/><circle class="a" cx="108" cy="194" r="6.5"/><circle class="a" cx="108" cy="172" r="6.5"/><circle class="a" cx="108" cy="150" r="6.5"/><circle class="a" cx="130" cy="238" r="6.5"/><circle class="b" cx="130" cy="216" r="6.5"/><circle class="b" cx="130" cy="194" r="6.5"/><circle class="a" cx="130" cy="172" r="6.5"/><circle class="b" cx="130" cy="150" r="6.5"/><circle class="c" cx="156" cy="164" r="6.5"/><circle class="c" cx="156" cy="204" r="6.5"/><circle class="a" cx="182" cy="238" r="6.5"/><circle class="b" cx="182" cy="216" r="6.5"/><circle class="a" cx="182" cy="194" r="6.5"/><circle class="b" cx="182" cy="172" r="6.5"/><circle class="b" cx="182" cy="150" r="6.5"/><circle class="c" cx="204" cy="238" r="6.5"/><circle class="c" cx="204" cy="216" r="6.5"/><circle class="a" cx="204" cy="194" r="6.5"/><circle class="a" cx="204" cy="172" r="6.5"/><circle class="a" cx="204" cy="150" r="6.5"/><circle class="c" cx="226" cy="238" r="6.5"/><circle class="c" cx="226" cy="216" r="6.5"/><circle class="a" cx="226" cy="194" r="6.5"/><circle class="a" cx="226" cy="172" r="6.5"/><circle class="a" cx="226" cy="150" r="6.5"/><circle class="c" cx="248" cy="238" r="6.5"/><circle class="a" cx="248" cy="216" r="6.5"/><circle class="b" cx="248" cy="194" r="6.5"/><circle class="a" cx="248" cy="172" r="6.5"/><circle class="c" cx="248" cy="150" r="6.5"/><circle class="b" cx="270" cy="238" r="6.5"/><circle class="b" cx="270" cy="216" r="6.5"/><circle class="a" cx="270" cy="194" r="6.5"/><circle class="c" cx="270" cy="172" r="6.5"/><circle class="a" cx="270" cy="150" r="6.5"/></svg>
+      <ul class="who">
+        <li><svg viewBox="0 0 12 12" aria-hidden="true"><circle class="a" cx="6" cy="6" r="5.5"/></svg><span>比奈でお降りの方</span><b>47名</b></li>
+        <li><svg viewBox="0 0 12 12" aria-hidden="true"><circle class="b" cx="6" cy="6" r="5.5"/></svg><span>降りた駅を思い出せない方</span><b>38名</b></li>
+        <li><svg viewBox="0 0 12 12" aria-hidden="true"><circle class="c" cx="6" cy="6" r="5.5"/></svg><span>まだ、お乗りの方</span><b>21名</b></li>
+        <li><svg viewBox="0 0 12 12" aria-hidden="true"><circle class="d" cx="6" cy="6" r="5.5"/></svg><span>奥の係員</span><b>1名</b></li>
+        <li class="last"><svg viewBox="0 0 12 12" aria-hidden="true"><circle class="e" cx="6" cy="6" r="5.5"/></svg><span id="seat">空き。場所は、上の写真でお確かめいただけます</span><b id="seat-n">お一人分</b></li>
+      </ul>
+    </section>
+
+    <section class="panel ride" aria-labelledby="ride-title">
+      <h2 id="ride-title">お乗りになる方へ</h2>
+      <div class="ticket">
+        <p>臨時 108M　12月31日 26時40分発</p>
+        <p class="st">きさらぎから<br>最寄り駅ゆき</p>
+        <p class="no"><span>途中下車 前途無効</span><span>No. 0108</span></p>
+      </div>
+      <dl class="hints">
+        <div><dt>乗車券</dt><dd>お求めは不要です。ポケットの中を、お確かめください。</dd></div>
+        <div><dt>お弁当</dt><dd>座席にご用意しました。二つございますが、一つは運転士の分です。</dd></div>
+        <div><dt>お見送りの方</dt><dd>ホームの雪には、お一人分の足跡しか残りません。並んでお歩きください。</dd></div>
+      </dl>
     </section>
   </main>
 
   <footer>
-    <p>きさらぎ駅 駅務室（当直 1名　お部屋 一室）</p>
-    <p>お布団は、そのままにしておきます。</p>
+    <p>きさらぎ駅 駅務室（当直 1名　乗務 1名）</p>
+    <p>本年も、お帰りにならずにいただき、ありがとうございました。</p>
   </footer>
 
   <script>
-    // 曇った窓: なぞると拭ける。息を吹きかけると、また曇る（書いてある字は変わる）
+    // 発車標: 日本時間で、次の予定までの残り時間と、鐘の回数（24:00 から 90秒ごと、107回まで）を出す
     (() => {
-      const $ = id => document.getElementById(id), sash = $("sash"), cv = $("fog"), rag = $("rag"), g = cv.getContext("2d");
-      const words = $("words").textContent.split("|"), fogImg = new Image(), W = cv.width, H = cv.height;
-      const COLS = 16, ROWS = 9;
-      let turn = 0, clean = false, ready = false, wiped = new Set(), last = null;
-      if (!g) return;
-      rag.hidden = false; sash.classList.add("foggy");
-      const draw = () => {
-        g.globalCompositeOperation = "source-over"; g.globalAlpha = 1;
-        g.clearRect(0, 0, W, H); g.drawImage(fogImg, 0, 0, W, H);
-        g.save(); g.translate(W * 0.287, H * 0.3); g.rotate(-0.04); g.scale(-1, 1);
-        g.globalCompositeOperation = "destination-out"; g.globalAlpha = 0.8;
-        g.font = (turn ? 60 : 88) + 'px "KSR Fude", serif'; g.textAlign = "center"; g.lineWidth = 4; g.lineJoin = "round";
-        g.strokeText(words[turn], 0, 0); g.fillText(words[turn], 0, 0);
-        for (const [x, y, l] of [[-120, 6, 40], [-34, 8, 74], [76, 6, 52]]) { g.beginPath(); g.lineWidth = 3; g.moveTo(x, y); g.lineTo(x + 2, y + l); g.stroke(); }
-        g.restore();
-        wiped = new Set(); clean = false;
-        cv.hidden = false; cv.classList.remove("gone"); ready = true;
+      const board = document.getElementById("board"), next = document.getElementById("next"), items = [...document.querySelectorAll("#steps li")];
+      const zero = Date.parse("2026-12-31T00:00:00+09:00"), two = n => String(n).padStart(2, "0");
+      const at = items.map(li => { const [h, m] = li.dataset.t.split(":"); return zero + (h * 60 + +m) * 6e4; });
+      const NAMES = ["お名前をお呼びするまで", "777M の発車まで", "除夜の鐘の一回目まで", "お部屋へのお迎えまで", "108M の発車まで"];
+      const lines = [document.createTextNode(""), document.createElement("strong"), document.createTextNode("")];
+      next.replaceChildren(...lines);
+      const put = (n, t) => { if (n.textContent !== t) n.textContent = t; };
+      const tick = () => {
+        const now = Date.now(), k = at.findIndex(t => t > now);
+        items.forEach((li, i) => { li.className = k < 0 || i < k ? "past" : i === k ? "now" : ""; });
+        if (k < 0) {
+          put(lines[0], "108M は定刻に発車しました"); put(lines[1], "ご乗車 1名"); put(lines[2], "お乗りになった方は、次の駅名をお確かめください");
+          return clearInterval(timer);
+        }
+        const s = Math.ceil((at[k] - now) / 1000), bell = Math.min(107, Math.floor((now - at[2]) / 9e4) + 1);
+        put(lines[0], NAMES[k]);
+        put(lines[1], Math.floor(s / 3600) + ":" + two(Math.floor(s / 60) % 60) + ":" + two(s % 60));
+        put(lines[2], bell > 0 ? "鐘は、ただいま " + bell + "回目です" : "お乗りになるまで、大晦日は終わりません");
       };
-      const done = () => {
-        if (clean) return;
-        clean = true; cv.classList.add("gone");
-        rag.textContent = "息を吹きかける";
-        $("win-note").textContent = "3番ホームに、一両。手配表で「まだ見えておりません」としていた車両です。拭いたお客さまには、もうお見えのようです。";
+      let timer;
+      tick();
+      new IntersectionObserver(es => {
+        clearInterval(timer);
+        if (es[es.length - 1].isIntersecting) { timer = setInterval(tick, 1000); tick(); }
+      }).observe(board);
+    })();
+
+    // 最後の一回: 撞くと鐘が鳴り（その場で合成）、欠けていた 108個目が付く
+    (() => {
+      const $ = id => document.getElementById(id), pull = $("pull"), after = new Image(1400, 910);
+      let ctx, hits = 0;
+      const load = () => { if (after.src) return;
+        after.className = "after"; after.alt = "撞いたあとの鐘。撞木が鐘のすぐそばまで来ていて、欠けていた所に、真新しい金色のいぼが付いている";
+        after.src = "assets/bell-after.webp?v=20261231"; pull.querySelector("img").after(after); };
+      new IntersectionObserver((es, io) => { if (es.some(e => e.isIntersecting)) { io.disconnect(); load(); } }, { rootMargin: "300px" }).observe(pull);
+      const ring = () => {
+        const A = window.AudioContext || window.webkitAudioContext;
+        if (!A) return;
+        ctx = ctx || new A(); ctx.resume();
+        const t = ctx.currentTime + 0.03, out = ctx.createGain(), lim = ctx.createDynamicsCompressor();
+        out.gain.value = 0.34; out.connect(lim); lim.connect(ctx.destination);
+        // [周波数, 大きさ, 余韻の秒数]。近い二つの音の差が、うなりになる
+        for (const [f, a, d] of [[118, 0.9, 15], [118.7, 0.7, 15], [236.5, 0.55, 10], [237.6, 0.4, 10], [322, 0.5, 6.5], [431, 0.28, 4.2], [553, 0.2, 2.8], [702, 0.13, 1.8], [905, 0.09, 1.1], [1240, 0.06, 0.6]]) {
+          const o = ctx.createOscillator(), g = ctx.createGain();
+          o.frequency.value = f; g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(a, t + 0.008); g.gain.exponentialRampToValueAtTime(0.0004, t + d);
+          o.connect(g); g.connect(out); o.start(t); o.stop(t + d);
+        }
+        const n = ctx.sampleRate * 0.12, buf = ctx.createBuffer(1, n, ctx.sampleRate), b = buf.getChannelData(0), src = ctx.createBufferSource(), lp = ctx.createBiquadFilter();
+        for (let i = 0; i < n; i++) b[i] = (Math.random() * 2 - 1) * (1 - i / n) ** 4;   // 木の当たる音
+        src.buffer = buf; lp.type = "lowpass"; lp.frequency.value = 620; src.connect(lp); lp.connect(out); src.start(t);
+      };
+      const hit = () => {
+        load(); ring(); hits++;
+        pull.classList.remove("wave"); pull.offsetWidth; pull.classList.add("wave", "rung");
+        if (hits > 1) { $("tell").textContent = $("said").textContent = "響きだけです。お一人さま一回ですので、数には入りません。"; return; }
         const b = $("blot"); b.className = "blot dry"; b.removeAttribute("role"); b.removeAttribute("aria-label");
-        $("said").textContent = "窓がきれいになりました。3番ホームに車両が一両停まっています。綴りのにじみが乾きました。部屋はお支度済み。";
+        $("count").classList.add("full");
+        $("seat").textContent = "ただいま撞かれた方"; $("seat-n").textContent = "1名";
+        $("go").textContent = "もう一度撞く";
+        $("tell").textContent = "108回目を、先に承りました。残りの 107回は、今夜 24時から当駅で追いかけます。撞木は、鐘に付いたまま戻りません。いぼを、もう一度お数えください。";
+        $("said").textContent = "鐘が鳴りました。欠けていた場所に、新しいいぼが一つ付いています。綴りのにじみが乾きました。最後の一回は、これをお読みの方が。";
       };
-      const load = () => {
-        fogImg.onload = () => Promise.race([document.fonts.load('88px "KSR Fude"', words.join("")), new Promise(r => setTimeout(r, 2500))]).then(draw, draw);
-        fogImg.onerror = () => sash.classList.remove("foggy");
-        fogImg.src = "assets/back-window-fog.webp?v=20261230";
-      };
-      new IntersectionObserver((es, io) => { if (es.some(e => e.isIntersecting)) { io.disconnect(); load(); } }, { rootMargin: "900px" }).observe(sash);
-      const at = e => { const r = cv.getBoundingClientRect(); return [(e.clientX - r.left) / r.width * W, (e.clientY - r.top) / r.height * H]; };
-      const wipe = e => {
-        const [x, y] = at(e), [px, py] = last || [x - 1, y], R = cv.clientWidth < 500 ? 125 : 95;
-        g.globalCompositeOperation = "destination-out"; g.globalAlpha = 0.4; g.lineCap = "round";
-        for (const w of [R, R * 0.88, R * 0.76]) { g.lineWidth = w; g.beginPath(); g.moveTo(px, py); g.lineTo(x, y); g.stroke(); }
-        const n = Math.ceil(Math.hypot(x - px, y - py) / 30);
-        for (let i = 0; i <= n; i++) for (const d of [-0.35, 0, 0.35])
-          wiped.add(Math.floor((px + (x - px) * i / n) / W * COLS) + "," + Math.floor(((py + (y - py) * i / n) + d * R) / H * ROWS));
-        last = [x, y];
-        if (wiped.size > COLS * ROWS * 0.4) { last = null; done(); }
-      };
-      cv.addEventListener("pointerdown", e => { if (!ready || clean) return; cv.setPointerCapture(e.pointerId); last = null; wipe(e); });
-      cv.addEventListener("pointermove", e => { if (last && !clean) wipe(e); });
-      for (const t of ["pointerup", "pointercancel"]) cv.addEventListener(t, () => { last = null; });
-      rag.addEventListener("click", () => {
-        if (!clean) return done();
-        turn = 1; draw(); rag.textContent = "雑巾をかける";
-        $("win-note").textContent = "また曇りました。書いてある字が、先ほどと違うようです。";
-        $("said").textContent = "窓がまた曇りました。外から、みえましたね、と書いてあります。";
-      });
+      pull.addEventListener("click", hit);
+      $("go").addEventListener("click", hit);
     })();
   </script>
 </body>

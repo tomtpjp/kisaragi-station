@@ -1327,3 +1327,196 @@ def paste_pail(x, y, z, m_tin, m_paste, m_wood, m_bristle, m_iron):
     for o in (b, c, d):
         o.parent = r
     r.location, r.rotation_euler = (x + .02, y, z + .095), (math.radians(8), math.radians(22), math.radians(20))
+
+
+# ---------- 梵鐘（2026-12-31） ----------
+BELL = [(.385, 0), (.392, .03), (.384, .085), (.366, .10), (.352, .34), (.334, .62), (.312, .86), (.292, .97), (.255, 1.045), (.18, 1.085), (.06, 1.10), (0, 1.10)]
+
+
+def bell_r(z):
+    """鐘の外側の半径（高さ z）。"""
+    for (r0, z0), (r1, z1) in zip(BELL, BELL[1:]):
+        if z0 <= z <= z1:
+            return r0 + (r1 - r0) * (z - z0) / max(z1 - z0, 1e-6)
+    return BELL[0][0]
+
+
+def temple_bell(x, y, z, m, m_new=None, m_rub=None, missing=None, fresh=False, inscription=(), font=None):
+    """梵鐘。z は口の高さ、+x 側に撞座。乳（いぼ）は四区画×25＋縦の帯に 8 ＝ 108。
+    missing=(区画 0〜3, 段, 列) の一つだけ無い。fresh=True でそこに新しい乳（m_new）が付く。
+    inscription=[(区画, [縦書きの行, ...]), ...] を池の間に浮き彫りにする。区画 k の中心は 45+90k 度。"""
+    root = bpy.data.objects.new("bell", None)
+    bpy.context.collection.objects.link(root)
+    P = lambda a, h, d=0: ((bell_r(h) + d) * math.cos(a), (bell_r(h) + d) * math.sin(a), h)
+    fine = []
+    for (r0, z0), (r1, z1) in zip(BELL, BELL[1:]):
+        fine += [(r0 + (r1 - r0) * k / 6, z0 + (z1 - z0) * k / 6) for k in range(6)]
+    inner = [(0, 1.02), (.20, 1.0), (.265, .90), (.300, .55), (.318, .20), (.325, 0)]
+    ob = [lathe(inner + fine + [BELL[-1]], (0, 0, 0), m, 160)]
+    for h, w in ((.115, .007), (.135, .004), (.265, .006), (.285, .004), (.385, .006), (.402, .004), (.655, .006), (.672, .004), (.935, .007), (.952, .004)):
+        ob.append(tube([P(2 * math.pi * k / 120, h) for k in range(121)], w, m, 3))
+    for q in range(4):
+        c = q * math.pi / 2
+        for off in (-.165, -.140, .140, .165):                      # 縦の帯
+            ob.append(tube([P(c + off * .352 / bell_r(h), h) for h in [.135 + .8 * k / 24 for k in range(25)]], .0045 if abs(off) > .15 else .003, m, 3))
+        for h in (.735, .855):
+            ob += _knob(P(c, h, 0), c, m)
+        for row in range(5):
+            for col in range(5):
+                a, h = c + math.pi / 4 + (col - 2) * .205, .705 + row * .050
+                if missing == (q, row, col):
+                    if fresh:
+                        ob += _knob(P(a, h), a, m_new or m, 1.06)
+                    else:                                            # 付くはずの場所。丸い座だけがある
+                        ob.append(tube([_tan(P(a, h, .001), a, .017 * math.cos(t), .017 * math.sin(t)) for t in [2 * math.pi * k / 24 for k in range(25)]], .0016, m, 2))
+                    continue
+                ob += _knob(P(a, h), a, m)
+    for c in (0, math.pi):                                           # 撞座（蓮の花）
+        p = P(c, .335, .002)
+        for rr, w in ((.070, .006), (.030, .005)):
+            ob.append(tube([_tan(p, c, rr * math.cos(t), rr * math.sin(t)) for t in [2 * math.pi * k / 40 for k in range(41)]], w, m, 3))
+        for k in range(8):
+            t = 2 * math.pi * k / 8
+            b = ball(_tan(p, c, .050 * math.cos(t), .050 * math.sin(t)), .017, m_rub or m, (.45, 1, 1), 16)
+            b.rotation_euler = (0, 0, c)
+            ob.append(b)
+        ob.append(ball(p, .026, m_rub or m, (.5, 1, 1), 20))
+    for q, lines in inscription:                                     # 銘文
+        c = q * math.pi / 2 + math.pi / 4
+        for i, line in enumerate(lines):
+            s = .205 / max(len(line), 5)
+            a = c + ((len(lines) - 1) / 2 - i) * .062 / .34
+            for k, ch in enumerate(line):
+                h = .628 - s * (k + .5)
+                t = text(ch, P(a, h, .0005), s * .92, m_rub or m, (90, 0, math.degrees(a) + 90), .0022)
+                if font:
+                    t.data.font = bpy.data.fonts.load(font, check_existing=True)
+                t.data.bevel_depth = .0004
+                ob.append(t)
+    # 竜頭
+    for s in (-1, 1):
+        ob.append(tube([(s * .115, 0, 1.075), (s * .125, 0, 1.13), (s * .10, 0, 1.19), (s * .05, 0, 1.225), (0, 0, 1.235)], .026, m))
+        ob += [ball((s * .118, 0, 1.12), .042, m, (1, .9, 1.25), 20), ball((s * .142, 0, 1.095), .024, m, (1.3, .8, .7), 16)]
+        ob += [tube([(s * .09, t * .012, 1.18), (s * .125, t * .03, 1.215), (s * .118, t * .034, 1.25)], .007, m, 3) for t in (-1, 1)]
+    ob += [ball((0, 0, 1.262), .034, m, (1, 1, 1.15), 20)]
+    for o in ob:
+        o.parent = root
+    root.location = (x, y, z)
+    return root
+
+
+def _tan(p, a, u, v):
+    """面の上の点 p から、横へ u・上へ v ずらした点。"""
+    return (p[0] - math.sin(a) * u, p[1] + math.cos(a) * u, p[2] + v)
+
+
+def _knob(p, a, m, k=1.0):
+    d = lambda e: (p[0] + math.cos(a) * e, p[1] + math.sin(a) * e, p[2])
+    o = [bead(d(.002), .0155 * k, m, (.45, 1, 1), 16), bead(d(.012), .0095 * k, m, (1.2, 1, 1), 16), bead(d(.023), .0135 * k, m, (.85, 1, 1), 16)]
+    for b in o:
+        b.rotation_euler = (0, 0, a)
+    return o
+
+
+def hemp(points, r, m, twist=95):
+    """三つ撚りの麻縄。"""
+    from mathutils import Vector as V
+    ps = [V(p) for p in points]
+    L = [0]
+    for a, b in zip(ps, ps[1:]):
+        L.append(L[-1] + (b - a).length)
+    n = max(8, int(L[-1] / .006))
+    for s in range(3):
+        out = []
+        for i in range(n + 1):
+            t = L[-1] * i / n
+            k = min(max(j for j in range(len(L)) if L[j] <= t + 1e-9), len(ps) - 2)
+            q = ps[k].lerp(ps[k + 1], (t - L[k]) / (L[k + 1] - L[k]))
+            d = (ps[k + 1] - ps[k]).normalized()
+            u = d.cross(V((.3, 1, .2))).normalized()
+            w = d.cross(u)
+            a = t * twist * .012 / r + s * 2.0944
+            out.append(q + (u * math.cos(a) + w * math.sin(a)) * r * .55)
+        tube(out, r * .58, m, 2)
+
+
+def striker(x, y, z, top, m, m_rope, m_iron, L=1.45, r=.075, back=.0):
+    """撞木。x は先端、+x へ延びる。top は吊り元の高さ、back は引いた距離（縄が傾く）。"""
+    x += back
+    lathe([(0, 0), (r * .86, 0), (r, .018), (r * 1.03, L * .5), (r, L - .02), (r * .9, L), (0, L)], (x, y, z), m, 40, (0, 90, 0))
+    for e in (.045, L - .05):
+        tube([(x + e, y + (r + .004) * math.cos(a), z + (r + .004) * math.sin(a)) for a in [2 * math.pi * k / 30 for k in range(31)]], .009, m_iron, 3)
+    for e in (.30, L - .30):
+        for s in (-1, 1):
+            hemp([(x + e, y + s * r * .9, z + .02), (x + e - back, y + s * .13, top)], .011, m_rope)
+        for j in range(4):
+            tube([(x + e - .024 + j * .016, y + (r + .008) * math.cos(a), z + (r + .008) * math.sin(a)) for a in [2 * math.pi * k / 24 for k in range(25)]], .009, m_rope, 3)
+    e = L - .52                                                      # 引き縄
+    pts = [(x + e, y, z - r), (x + e + .012, y - .01, z - .40), (x + e + .006, y - .012, z - .80)]
+    hemp(pts, .014, m_rope)
+    ball((pts[-1][0], pts[-1][1], pts[-1][2] - .01), .030, m_rope, (1, 1, 1.2), 16)
+    for k in range(26):
+        a = random.uniform(0, 6.28)
+        tube([(pts[-1][0], pts[-1][1], pts[-1][2] - .02), (pts[-1][0] + .022 * math.cos(a), pts[-1][1] + .022 * math.sin(a), pts[-1][2] - random.uniform(.09, .13))], .0022, m_rope, 1)
+
+
+def paper_lantern(x, y, z, top, body, font, m_black, R=.135, H=.36, turn=0, strength=2.6, watts=26):
+    """吊り提灯（z は中心の高さ）。body は縦書きの字。紙は内側から光る。"""
+    import tempfile
+
+    from PIL import Image, ImageDraw, ImageFont
+    W0, H0 = 1600, 720
+    im = Image.new("RGB", (W0, H0), (255, 224, 172))
+    d = ImageDraw.Draw(im)
+    s = min(210, 620 // len(body))
+    f = ImageFont.truetype(font, s)
+    for cx in (W0 * .25, W0 * .75):
+        for i, ch in enumerate(body):
+            d.text((cx, H0 / 2 + (i - (len(body) - 1) / 2) * s), ch, font=f, fill=(24, 12, 8), anchor="mm")
+    for k in range(24):
+        yy = int(H0 * (k + .5) / 24)
+        d.line([(0, yy), (W0, yy)], fill=(196, 140, 84), width=4)
+    p = os.path.join(tempfile.gettempdir(), "ksr_lantern.png")
+    im.save(p)
+    N, M, vs, uv, fs = 72, 72, [], [], []
+    for j in range(M + 1):
+        v = j / M
+        rr = R * (1 - .42 * abs(2 * v - 1) ** 2.6) * (1 + .012 * math.cos(v * 24 * 2 * math.pi))
+        for i in range(N + 1):
+            a = 2 * math.pi * i / N
+            vs.append((rr * math.cos(a), rr * math.sin(a), (v - .5) * H))
+            uv.append((i / N, v))
+    fs = [(j * (N + 1) + i, j * (N + 1) + i + 1, (j + 1) * (N + 1) + i + 1, (j + 1) * (N + 1) + i) for j in range(M) for i in range(N)]
+    m = bpy.data.materials.new("lantern")
+    m.use_nodes = True
+    n, l = m.node_tree.nodes, m.node_tree.links
+    b = n["Principled BSDF"]
+    t = n.new("ShaderNodeTexImage")
+    t.image = bpy.data.images.load(p, check_existing=False)
+    l.new(t.outputs["Color"], b.inputs["Base Color"])
+    b.inputs["Roughness"].default_value = .8
+    mx = n.new("ShaderNodeMix")
+    mx.data_type, mx.blend_type = "RGBA", "MULTIPLY"
+    mx.inputs[0].default_value = 1
+    ramp, sep, co = n.new("ShaderNodeValToRGB"), n.new("ShaderNodeSeparateXYZ"), n.new("ShaderNodeTexCoord")
+    e = ramp.color_ramp.elements                                     # 蝋燭の高さがいちばん明るい
+    e[0].position, e[0].color = 0, (.62, .22, .05, 1)
+    e[1].position, e[1].color = 1, (.42, .13, .03, 1)
+    k = e.new(.40)
+    k.color = (1, .60, .26, 1)
+    l.new(co.outputs["UV"], sep.inputs[0])
+    l.new(sep.outputs[1], ramp.inputs[0])
+    l.new(t.outputs["Color"], mx.inputs[6])
+    l.new(ramp.outputs[0], mx.inputs[7])
+    l.new(mx.outputs[2], b.inputs["Emission Color"])
+    b.inputs["Emission Strength"].default_value = strength
+    o = mesh(vs, fs, m, smooth=True)
+    lay = o.data.uv_layers.new(name="UVMap")
+    lay.data.foreach_set("uv", [c for poly in o.data.polygons for vi in poly.vertices for c in uv[vi]])
+    o.location, o.rotation_euler = (x, y, z), (0, 0, math.radians(turn))
+    o.visible_shadow = False
+    for s in (-1, 1):
+        lathe([(0, -.014), (R * .60, -.014), (R * .62, 0), (R * .60, .014), (0, .014)], (x, y, z + s * H * .5), m_black, 40)
+    tube([(x, y, z + H * .5), (x, y, top)], .005, m_black, 3)
+    point((x, y, z - .02), watts, (1, .58, .27), .10)
+    return o
