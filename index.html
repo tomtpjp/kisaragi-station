@@ -4,16 +4,16 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>きさらぎ駅 公式案内</title>
-  <meta name="description" content="きさらぎ駅の架空公式ホームページ。大晦日の発車標と、3番ホームの端で見つかった除夜の鐘を掲示しています。">
+  <meta name="description" content="きさらぎ駅の架空公式ホームページ。元日の年賀状の配達と、夜明け前の3番ホームの記録写真を掲示しています。">
   <meta property="og:title" content="きさらぎ駅 公式案内">
-  <meta property="og:description" content="除夜の鐘は、107回まで当駅で撞きます。">
+  <meta property="og:description" content="お客さま宛ての年賀状を、お預かりしております。">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://tomtpjp.github.io/kisaragi-station/">
-  <meta property="og:image" content="https://tomtpjp.github.io/kisaragi-station/assets/hero.webp?v=20261231">
+  <meta property="og:image" content="https://tomtpjp.github.io/kisaragi-station/assets/hero.webp?v=20270101">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="theme-color" content="#04060c">
-  <link rel="preload" href="assets/fonts/ksr-mincho.woff2?v=20261231" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="styles.css?v=20261231">
+  <link rel="preload" href="assets/fonts/ksr-mincho.woff2?v=20270101" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="styles.css?v=20270101">
 </head>
 <body>
   <div class="film-grain" aria-hidden="true"></div>
@@ -22,193 +22,187 @@
   <header class="hero">
     <p class="station-code">KT-00 / Unknown Line</p>
     <h1>きさらぎ駅</h1>
-    <p class="subtitle">除夜の鐘は、107回まで当駅で撞きます。</p>
+    <p class="subtitle">お客さま宛ての年賀状を、お預かりしております。</p>
     <div class="hero-frame">
-      <img src="assets/hero.webp?v=20261231" width="1600" height="1040" fetchpriority="high" alt="雪の積もった夜のホームの端に建つ、木の柱と屋根の鐘楼。石の台の上に、古い青銅の鐘と、縄で吊った撞木。左の柱のそばに「きさらぎ駅」と書いた提灯が灯り、右の柱の貼り紙には「除夜の鐘 百七回まで」とある。鐘の奥に駅名標とホームの灯が並び、線路のずっと先に、列車の明かりのようなものが見える">
+      <img src="assets/hero.webp?v=20270101" width="1600" height="1040" fetchpriority="high" alt="夜明け前の雪のホーム。注連縄と柚子を飾った駅名標「きさらぎ」の両脇に門松が立ち、隣の駅の名は右に「ひな」、左に「もより」とある。線路の先の地平だけが橙色に明るい。雪の上には、線路の側から手前へ続く一組の足跡があり、写真機の前で両足をそろえて止まっている">
       <div class="hero-caption">
-        <span>構内記録写真 / 3番ホームの端（雪囲いを解いた直後。線路上に列車なし）</span>
-        <span>記録時刻 2026/12/31 02:41</span>
+        <span>構内記録写真 / 元日の 3番ホーム（到着列車なし。撮影者のほかに人影なし）</span>
+        <span>記録時刻 2027/01/01 04:37</span>
       </div>
     </div>
   </header>
 
   <main class="container">
-    <section class="panel board" id="board" aria-labelledby="board-title">
-      <div>
-        <h2 id="board-title">大晦日の発車標</h2>
-        <p class="train"><span>臨時</span><b>108M</b><b>26:40</b><span>3番ホーム</span><span class="to">お読みになった方の最寄り駅ゆき</span></p>
+    <section class="panel mail" id="mail" aria-labelledby="mail-title">
+      <div class="post">
+        <div class="card" id="card">
+          <!-- fude -->
+          <div class="face front" id="front">
+            <p class="stamp">年賀</p>
+            <p class="to">お客さま</p>
+            <p class="addr">きさらぎ駅　奥の部屋</p>
+            <p class="lot">0108</p>
+          </div>
+          <div class="face back" id="back" aria-hidden="true">
+            <p class="gin">謹賀新年</p>
+            <p class="body">一〇八は、定刻に着きました。<br>最寄り駅は、何も<br>変わっておりません。<br>家の者も、まだ<br>気づいておりません。<br>どうぞそちらで、<br>ごゆっくり。</p>
+            <p class="sign">元旦　わたし</p>
+            <p class="scorch" id="scorch" aria-hidden="true"><span><i>お</i><i>り</i><i>た</i><i>の</i><i>は</i></span><span><i>わ</i><i>た</i><i>し</i><i>で</i><i>は</i><i>な</i><i>い</i></span><span><i>ま</i><i>だ</i><i>の</i><i>っ</i><i>て</i><i>い</i><i>る</i></span></p>
+          </div>
+          <!-- /fude -->
+        </div>
       </div>
-      <p class="next" id="next">元日の 2時40分に発車します<strong>26:40</strong>お乗りになるまで、大晦日は終わりません</p>
-      <ol class="steps" id="steps">
-        <li data-t="23:45"><time>23:45</time><span>お名前をお呼びします</span></li>
-        <li data-t="23:58"><time>23:58</time><span>777M 発車<br>こちらではございません</span></li>
-        <li data-t="24:00"><time>24:00</time><span>除夜の鐘、一回目<br>以後 90秒に一回</span></li>
-        <li data-t="26:30"><time>26:30</time><span>お部屋へお迎え</span></li>
-        <li data-t="26:40"><time>26:40</time><span>最後の一回を合図に<br>108M 発車</span></li>
-      </ol>
-    </section>
-
-    <section class="panel strike" aria-labelledby="strike-title">
-      <h2 id="strike-title">最後の一回</h2>
-      <button type="button" class="pull" id="pull" aria-label="鐘を撞く（音が出ます）">
-        <img src="assets/bell-before.webp?v=20261231" width="1400" height="910" loading="lazy" decoding="async" alt="鐘の寄り。青銅の胴に「第十三列車 如月驛之鐘」の文字。上の方に並ぶいぼの形の飾りのうち、一つだけが欠けて、丸い座だけが残っている。右に、引いたままの撞木">
-        <i></i><i></i><i></i>
-      </button>
-      <div class="under">
-        <div>
-          <p id="tell">綱は、お乗りになる方のためにお空けしてあります。写真に触れると撞けます。音が出ますので、周りの方にご注意ください。</p>
-          <button type="button" class="go" id="go">鐘を撞く</button>
-        </div>
-        <div class="page31">
-          <p>綴りの 31日の頁</p>
-          <blockquote>除夜の鐘。<br>当駅では、107回まで。<br>最後の一回は、<br><span id="blot" class="blot" role="img" aria-label="にじんで読めません">これをお読み</span>の方が。</blockquote>
-        </div>
+      <div class="told">
+        <h2 id="mail-title">年賀状の配達</h2>
+        <p id="tell">「お客さま」宛ての一枚です。差出人は、裏に書いてあります。お受け取りになった方が、お客さまです。</p>
+        <button type="button" class="go" id="go">裏返して読む</button>
+        <figure>
+          <img src="assets/hibachi.webp?v=20270101" width="1200" height="857" loading="lazy" decoding="async" alt="畳の上の火鉢と鏡餅。藍色の火鉢の中で炭が赤く熾り、三方に載せた鏡餅には橙の代わりに柚子が載っている。手前に「お客さま」宛ての年賀状と、飲みかけの湯呑">
+          <figcaption>奥の部屋 05:02（お客さまは 2:40 にご出発済み。火は、係員が入れたものではありません）</figcaption>
+        </figure>
       </div>
       <p class="vh" id="said" aria-live="polite"></p>
     </section>
 
+    <section class="panel kuji" aria-labelledby="kuji-title">
+      <h2 id="kuji-title">駅務室のおみくじ</h2>
+      <p id="kuji-say">お一人さま一回まで。初穂料は、昨年いただいております。</p>
+      <div class="slip" id="slip" hidden>
+        <p class="ban">第百八番</p>
+        <p class="kichi">末吉</p>
+        <dl>
+          <div><dt>願望</dt><dd>もう、かなっております</dd></div>
+          <div><dt>待人</dt><dd>来ております。お静かに</dd></div>
+          <div><dt>失物</dt><dd>左の手袋は出ました。残りは、まだお気づきでないようです</dd></div>
+          <div><dt>旅行</dt><dd>お帰りの列車を、先にお確かめください</dd></div>
+          <div><dt>転居</dt><dd>済みました</dd></div>
+        </dl>
+      </div>
+      <button type="button" class="go" id="draw">くじを引く</button>
+    </section>
+
     <section class="panel notice" aria-labelledby="news-title">
-      <h2 id="news-title">お知らせ<time class="date" datetime="2026-12-31">2026/12/31</time></h2>
+      <h2 id="news-title">お知らせ<time class="date" datetime="2027-01-01">2027/01/01</time></h2>
       <div class="two">
         <article>
-          <h3>除夜の鐘の回数について</h3>
-          <p>煩悩の数ではございません。これまでに当駅からお乗りになった、お客さまの人数です。</p>
+          <h3>初日の出について</h3>
+          <p>本日の日の出は 6時50分ごろです。4時37分に明るくなったものは、日の出ではございません。拝まないでください。</p>
         </article>
         <article>
-          <h3>108回目について</h3>
-          <p>係員は撞きません。撞く方がいらっしゃらない場合は、いらっしゃるまでお待ちします。</p>
+          <h3>お隣の駅が、一つ増えました</h3>
+          <p>駅名標に「もより」が加わりました。当駅からの所要時間は、お着きになった方だけがご存じです。</p>
         </article>
         <article>
-          <h3>制服が一着、見当たりません</h3>
-          <p>奥の部屋に掛けてあったものです。お召しになった覚えのない方も、一度お袖をご確認ください。</p>
+          <h3>3番ホームの足跡について</h3>
+          <p>昨夜、到着した列車はございません。足跡は一組、線路の側から始まり、写真機の前で終わっています。</p>
         </article>
         <article>
-          <h3>「お客さま」宛ての年賀状について</h3>
-          <p>昨夜、封が閉じました。お書き終わりのようです。明朝、こちらへお届けします。</p>
+          <h3>お雑煮のご用意</h3>
+          <p>奥の部屋に、一人分お運びしました。お椀は、先ほど空で戻りました。お代わりは、戸を二度たたいてください。</p>
         </article>
       </div>
-      <p class="auto-updated">最終自動更新: <time id="last-updated" datetime="2026-12-31T04:57:00+09:00">2026/12/31 04:57</time></p>
+      <p class="auto-updated">最終自動更新: <time id="last-updated" datetime="2027-01-01T04:51:00+09:00">2027/01/01 04:51</time></p>
     </section>
 
     <section class="panel oplog" aria-labelledby="log-title">
-      <h2 id="log-title">12月30日 夜間の運行記録</h2>
-      <p class="lead">後任の係員が記入しました。</p>
+      <h2 id="log-title">12月31日 夜間の運行記録</h2>
+      <p class="lead">後任の係員が記入しました。本年より「後任」の二字を外します。</p>
       <ol class="log">
-        <li><time>22:00</time><p>待合室を閉める。長椅子の方から「よいお年を」。同じ言葉を返す。</p></li>
-        <li><time>23:58</time><p>777M 定刻に発車。乗車 0名。年内の定期列車は、明日の一本を残すのみ。</p></li>
-        <li><time>00:00</time><p>000M 通過。運転台は無人。前照灯が一度だけ、お辞儀のように下がる。</p></li>
-        <li class="key"><time>01:05</time><p>3番ホームの端の雪囲いが、解かれている。中に鐘がある。台帳にはない。</p></li>
-        <li><time>01:20</time><p>奥の係員に尋ねる。「第十三列車の鐘です。お一人お乗りになるたびに、一つ撞いておりました」</p></li>
-        <li><time>01:45</time><p>鐘のいぼを数える。107。一つ分だけ、丸い座が空いている。</p></li>
-        <li><time>02:10</time><p>一つだけ、錆の浅いものがある。奥の係員に見せる。「それは、私です」</p></li>
-        <li class="key"><time>02:41</time><p>写真を撮る。線路の先に明かりがある。双眼鏡で見る。何もない。「列車なし」と記入する。</p></li>
-        <li><time>03:10</time><p>試しに一つ撞く。音がしない。</p></li>
-        <li><time>03:12</time><p>比奈駅から電話。「ただいまの一つ、数に入れますか」。入れないでほしいと答える。</p></li>
-        <li class="key"><time>04:37</time><p>奥の部屋を見に行く。布団が上げてある。制服がない。衣紋掛けが、まだ揺れている。</p></li>
+        <li><time>23:45</time><p>お名前をお呼びする。お返事は、奥の部屋ではなく、構内放送の中から。</p></li>
+        <li><time>23:58</time><p>777M 定刻に発車。乗車 0名。年内の定期列車は、これで終わり。</p></li>
+        <li><time>00:00</time><p>鐘、一回目。以後 90秒ごと。係員は、数えるだけでよいとのこと。</p></li>
+        <li><time>02:30</time><p>お部屋へお迎えに上がる。戸が開いている。お客さまは、もうホームにおいでだった。</p></li>
+        <li class="key"><time>02:40</time><p>最後の一回が鳴る。撞木には、誰も触れていない。108M 定刻に発車。乗車 1名。</p></li>
+        <li><time>02:41</time><p>運転台の奥の係員が、こちらへ敬礼。手を振り返す。当駅の係員は、私一人になる。</p></li>
+        <li><time>03:15</time><p>最寄り駅から電話。「お一人、確かに」。駅の名を尋ねる。「お客さまが、ご存じです」</p></li>
+        <li><time>03:20</time><p>駅名標の左下に、字が増えている。墨ではない。初めから彫ってある。</p></li>
+        <li class="key"><time>04:37</time><p>線路の先が明るい。日の出には二時間早い。写真を撮る。足もとまで来ている足跡には、あとから気づく。</p></li>
+        <li class="key"><time>05:00</time><p>年賀状を配達。奥の部屋の戸に差し入れる。中から「どうも」。</p></li>
       </ol>
-      <p class="archive-meta">掲示番号 KSR-13（「鐘の音は、お数えにならないでください」とございます）</p>
+      <p class="archive-meta">掲示番号 KSR-13（「本年も、お読みにならないでください」とございます）</p>
     </section>
 
-    <section class="panel count" id="count" aria-labelledby="count-title">
-      <h2 id="count-title">鐘のいぼの内訳</h2>
-      <p>お一人お乗りになるたびに、一つ付けたものだそうです。鐘の表を切り開いて、図にしました。</p>
-      <svg viewBox="0 0 280 258" role="img" aria-label="鐘の表を切り開いた図。いぼの形の飾りが 107個と、上の段の右側の区画に、点線の丸で示した空きが一つ"><path class="rule" d="M29 6V122M3 6V122"/><path class="rule" d="M169 6V122M143 6V122"/><path class="rule" d="M29 136V252M3 136V252"/><path class="rule" d="M169 136V252M143 136V252"/><path class="rule" d="M1 6H279"/><path class="rule" d="M1 122H279"/><path class="rule" d="M1 136H279"/><path class="rule" d="M1 252H279"/><circle class="a" cx="16" cy="34" r="6.5"/><circle class="a" cx="16" cy="74" r="6.5"/><circle class="b" cx="42" cy="108" r="6.5"/><circle class="b" cx="42" cy="86" r="6.5"/><circle class="a" cx="42" cy="64" r="6.5"/><circle class="a" cx="42" cy="42" r="6.5"/><circle class="a" cx="42" cy="20" r="6.5"/><circle class="b" cx="64" cy="108" r="6.5"/><circle class="b" cx="64" cy="86" r="6.5"/><circle class="a" cx="64" cy="64" r="6.5"/><circle class="b" cx="64" cy="42" r="6.5"/><circle class="a" cx="64" cy="20" r="6.5"/><circle class="c" cx="86" cy="108" r="6.5"/><circle class="b" cx="86" cy="86" r="6.5"/><circle class="a" cx="86" cy="64" r="6.5"/><circle class="b" cx="86" cy="42" r="6.5"/><circle class="a" cx="86" cy="20" r="6.5"/><circle class="a" cx="108" cy="108" r="6.5"/><circle class="b" cx="108" cy="86" r="6.5"/><circle class="b" cx="108" cy="64" r="6.5"/><circle class="b" cx="108" cy="42" r="6.5"/><circle class="c" cx="108" cy="20" r="6.5"/><circle class="b" cx="130" cy="108" r="6.5"/><circle class="a" cx="130" cy="86" r="6.5"/><circle class="a" cx="130" cy="64" r="6.5"/><circle class="c" cx="130" cy="42" r="6.5"/><circle class="b" cx="130" cy="20" r="6.5"/><circle class="b" cx="156" cy="34" r="6.5"/><circle class="b" cx="156" cy="74" r="6.5"/><circle class="b" cx="182" cy="108" r="6.5"/><circle class="c" cx="182" cy="86" r="6.5"/><circle class="b" cx="182" cy="64" r="6.5"/><circle class="a" cx="182" cy="42" r="6.5"/><circle class="a" cx="182" cy="20" r="6.5"/><circle class="a" cx="204" cy="108" r="6.5"/><circle class="a" cx="204" cy="86" r="6.5"/><circle class="a" cx="204" cy="64" r="6.5"/><circle class="a" cx="204" cy="42" r="6.5"/><circle class="a" cx="204" cy="20" r="6.5"/><circle class="c" cx="226" cy="108" r="6.5"/><circle class="a" cx="226" cy="86" r="6.5"/><circle class="b" cx="226" cy="64" r="6.5"/><circle class="a" cx="226" cy="42" r="6.5"/><circle class="c" cx="226" cy="20" r="6.5"/><circle class="c" cx="248" cy="108" r="6.5"/><circle class="e" cx="248" cy="86" r="7.5"/><circle class="d" cx="248" cy="64" r="6.5"/><circle class="c" cx="248" cy="42" r="6.5"/><circle class="c" cx="248" cy="20" r="6.5"/><circle class="b" cx="270" cy="108" r="6.5"/><circle class="b" cx="270" cy="86" r="6.5"/><circle class="b" cx="270" cy="64" r="6.5"/><circle class="b" cx="270" cy="42" r="6.5"/><circle class="b" cx="270" cy="20" r="6.5"/><circle class="a" cx="16" cy="164" r="6.5"/><circle class="a" cx="16" cy="204" r="6.5"/><circle class="c" cx="42" cy="238" r="6.5"/><circle class="a" cx="42" cy="216" r="6.5"/><circle class="a" cx="42" cy="194" r="6.5"/><circle class="b" cx="42" cy="172" r="6.5"/><circle class="a" cx="42" cy="150" r="6.5"/><circle class="a" cx="64" cy="238" r="6.5"/><circle class="a" cx="64" cy="216" r="6.5"/><circle class="b" cx="64" cy="194" r="6.5"/><circle class="b" cx="64" cy="172" r="6.5"/><circle class="c" cx="64" cy="150" r="6.5"/><circle class="b" cx="86" cy="238" r="6.5"/><circle class="a" cx="86" cy="216" r="6.5"/><circle class="a" cx="86" cy="194" r="6.5"/><circle class="b" cx="86" cy="172" r="6.5"/><circle class="b" cx="86" cy="150" r="6.5"/><circle class="b" cx="108" cy="238" r="6.5"/><circle class="c" cx="108" cy="216" r="6.5"/><circle class="a" cx="108" cy="194" r="6.5"/><circle class="a" cx="108" cy="172" r="6.5"/><circle class="a" cx="108" cy="150" r="6.5"/><circle class="a" cx="130" cy="238" r="6.5"/><circle class="b" cx="130" cy="216" r="6.5"/><circle class="b" cx="130" cy="194" r="6.5"/><circle class="a" cx="130" cy="172" r="6.5"/><circle class="b" cx="130" cy="150" r="6.5"/><circle class="c" cx="156" cy="164" r="6.5"/><circle class="c" cx="156" cy="204" r="6.5"/><circle class="a" cx="182" cy="238" r="6.5"/><circle class="b" cx="182" cy="216" r="6.5"/><circle class="a" cx="182" cy="194" r="6.5"/><circle class="b" cx="182" cy="172" r="6.5"/><circle class="b" cx="182" cy="150" r="6.5"/><circle class="c" cx="204" cy="238" r="6.5"/><circle class="c" cx="204" cy="216" r="6.5"/><circle class="a" cx="204" cy="194" r="6.5"/><circle class="a" cx="204" cy="172" r="6.5"/><circle class="a" cx="204" cy="150" r="6.5"/><circle class="c" cx="226" cy="238" r="6.5"/><circle class="c" cx="226" cy="216" r="6.5"/><circle class="a" cx="226" cy="194" r="6.5"/><circle class="a" cx="226" cy="172" r="6.5"/><circle class="a" cx="226" cy="150" r="6.5"/><circle class="c" cx="248" cy="238" r="6.5"/><circle class="a" cx="248" cy="216" r="6.5"/><circle class="b" cx="248" cy="194" r="6.5"/><circle class="a" cx="248" cy="172" r="6.5"/><circle class="c" cx="248" cy="150" r="6.5"/><circle class="b" cx="270" cy="238" r="6.5"/><circle class="b" cx="270" cy="216" r="6.5"/><circle class="a" cx="270" cy="194" r="6.5"/><circle class="c" cx="270" cy="172" r="6.5"/><circle class="a" cx="270" cy="150" r="6.5"/></svg>
+    <section class="panel run" id="run" aria-labelledby="run-title">
+      <h2 id="run-title">正月の運転</h2>
+      <table>
+        <thead><tr><th scope="col">列車</th><th scope="col">時刻</th><th scope="col">行先</th></tr></thead>
+        <tbody>
+          <tr><td>777M</td><td>23:58</td><td>比奈（全席、空いております）</td></tr>
+          <tr><td>000M</td><td>00:00</td><td>通過</td></tr>
+          <tr class="delayed"><td>108M</td><td>02:40</td><td>もより発・当駅ゆき<br>折り返しの設定はありません</td></tr>
+        </tbody>
+      </table>
+      <h3>108名さまの、元日の居どころ</h3>
       <ul class="who">
-        <li><svg viewBox="0 0 12 12" aria-hidden="true"><circle class="a" cx="6" cy="6" r="5.5"/></svg><span>比奈でお降りの方</span><b>47名</b></li>
-        <li><svg viewBox="0 0 12 12" aria-hidden="true"><circle class="b" cx="6" cy="6" r="5.5"/></svg><span>降りた駅を思い出せない方</span><b>38名</b></li>
-        <li><svg viewBox="0 0 12 12" aria-hidden="true"><circle class="c" cx="6" cy="6" r="5.5"/></svg><span>まだ、お乗りの方</span><b>21名</b></li>
-        <li><svg viewBox="0 0 12 12" aria-hidden="true"><circle class="d" cx="6" cy="6" r="5.5"/></svg><span>奥の係員</span><b>1名</b></li>
-        <li class="last"><svg viewBox="0 0 12 12" aria-hidden="true"><circle class="e" cx="6" cy="6" r="5.5"/></svg><span id="seat">空き。場所は、上の写真でお確かめいただけます</span><b id="seat-n">お一人分</b></li>
+        <li><span>比奈でお降りの方</span><b>47名</b></li>
+        <li><span>降りた駅を思い出せない方</span><b>38名</b></li>
+        <li><span>奥の係員（乗務中）</span><b>1名</b></li>
+        <li class="chg"><span>最寄り駅でお降りの方</span><b id="n-off">1名</b></li>
+        <li class="chg"><span>まだ、お乗りの方</span><b id="n-on">21名</b></li>
       </ul>
+      <p class="panel-note">お便りをお読みになった時点で、数を改める場合がございます。</p>
     </section>
 
-    <section class="panel ride" aria-labelledby="ride-title">
-      <h2 id="ride-title">お乗りになる方へ</h2>
-      <div class="ticket">
-        <p>臨時 108M　12月31日 26時40分発</p>
-        <p class="st">きさらぎから<br>最寄り駅ゆき</p>
-        <p class="no"><span>途中下車 前途無効</span><span>No. 0108</span></p>
-      </div>
-      <dl class="hints">
-        <div><dt>乗車券</dt><dd>お求めは不要です。ポケットの中を、お確かめください。</dd></div>
-        <div><dt>お弁当</dt><dd>座席にご用意しました。二つございますが、一つは運転士の分です。</dd></div>
-        <div><dt>お見送りの方</dt><dd>ホームの雪には、お一人分の足跡しか残りません。並んでお歩きください。</dd></div>
-      </dl>
+    <section class="panel binder" aria-labelledby="binder-title">
+      <h2 id="binder-title">新しい綴り</h2>
+      <p>昨年の綴りは、棚へ移しました。本年の分を開くと、五枚だけ、もう書いてあります。係員の字ではありません。</p>
+      <ol class="leaves">
+        <li><time>1月2日</time><h3>初夢</h3><p>ご覧になった夢は、駅務室へお届けください。<span class="blot" role="img" aria-label="にじんで読めません"></span>の夢だけは、お預かりできません。</p></li>
+        <li><time>1月4日</time><h3>仕事始め</h3><p>欠員の補充。朝、制服の<span class="blot" role="img" aria-label="にじんで読めません"></span>方が、改札の内側に立っておいでです。</p></li>
+        <li><time>1月7日</time><h3>七草</h3><p>線路脇で六つまで摘むこと。七つ目は<span class="blot" role="img" aria-label="にじんで読めません"></span>。</p></li>
+        <li><time>1月11日</time><h3>鏡開き</h3><p>槌で割る。中から<span class="blot" role="img" aria-label="にじんで読めません"></span>が出ても、お声をかけないこと。</p></li>
+        <li><time>2月</time><h3>如月</h3><p>この月は、全部の頁が<span class="blot" role="img" aria-label="にじんで読めません"></span>。当駅の月ですので。</p></li>
+      </ol>
     </section>
   </main>
 
   <footer>
-    <p>きさらぎ駅 駅務室（当直 1名　乗務 1名）</p>
-    <p>本年も、お帰りにならずにいただき、ありがとうございました。</p>
+    <p>きさらぎ駅 駅務室（当直 1名　奥の部屋 ご在室）</p>
+    <p>本年も、お帰りをお待ちしております。どなたのお帰りかは、伏せております。</p>
   </footer>
 
   <script>
-    // 発車標: 日本時間で、次の予定までの残り時間と、鐘の回数（24:00 から 90秒ごと、107回まで）を出す
+    // 年賀状: 裏返す → 火鉢にかざすと、余白にあぶり出しの字が出る
     (() => {
-      const board = document.getElementById("board"), next = document.getElementById("next"), items = [...document.querySelectorAll("#steps li")];
-      const zero = Date.parse("2026-12-31T00:00:00+09:00"), two = n => String(n).padStart(2, "0");
-      const at = items.map(li => { const [h, m] = li.dataset.t.split(":"); return zero + (h * 60 + +m) * 6e4; });
-      const NAMES = ["お名前をお呼びするまで", "777M の発車まで", "除夜の鐘の一回目まで", "お部屋へのお迎えまで", "108M の発車まで"];
-      const lines = [document.createTextNode(""), document.createElement("strong"), document.createTextNode("")];
-      next.replaceChildren(...lines);
-      const put = (n, t) => { if (n.textContent !== t) n.textContent = t; };
-      const tick = () => {
-        const now = Date.now(), k = at.findIndex(t => t > now);
-        items.forEach((li, i) => { li.className = k < 0 || i < k ? "past" : i === k ? "now" : ""; });
-        if (k < 0) {
-          put(lines[0], "108M は定刻に発車しました"); put(lines[1], "ご乗車 1名"); put(lines[2], "お乗りになった方は、次の駅名をお確かめください");
-          return clearInterval(timer);
+      const $ = id => document.getElementById(id), card = $("card"), go = $("go"), chars = [...document.querySelectorAll("#scorch i")];
+      chars.forEach((c, i) => c.style.transitionDelay = (i * 0.17 + 0.3).toFixed(2) + "s");
+      let step = 0;
+      const say = t => { $("tell").textContent = t; };
+      const next = () => {
+        if (step === 0) {
+          step = 1; card.classList.add("turned"); $("back").removeAttribute("aria-hidden"); $("front").setAttribute("aria-hidden", "true");
+          say("無事にお着きのようです。ただ、葉書の下半分が空いています。紙から、柚子の匂いがします。");
+          go.textContent = "火鉢にかざす";
+          $("said").textContent = "葉書を裏返しました。余白が残っています。";
+        } else if (step === 1) {
+          step = 2; card.classList.add("warm"); go.disabled = true;
+          say("柚子の汁で書いた字は、火であぶると出てまいります。");
+          setTimeout(() => {
+            step = 3; go.disabled = false; go.textContent = "もう一度、表を見る";
+            say("最寄り駅でお降りの方を 1名、取り消しました。お宅にお着きになった方には、まだお知らせしておりません。");
+            $("said").textContent = "あぶり出しの字が出ました。おりたのは、わたしではない。まだ、のっている。";
+            $("scorch").removeAttribute("aria-hidden");
+            $("n-off").textContent = "0名"; $("n-on").textContent = "22名"; $("run").classList.add("fixed");
+          }, matchMedia("(prefers-reduced-motion: reduce)").matches ? 0 : 4300);
+        } else if (step === 3) {
+          const front = card.classList.toggle("turned");
+          $("front").setAttribute("aria-hidden", front); $("back").setAttribute("aria-hidden", !front);
+          go.textContent = front ? "もう一度、表を見る" : "裏返して読む";
         }
-        const s = Math.ceil((at[k] - now) / 1000), bell = Math.min(107, Math.floor((now - at[2]) / 9e4) + 1);
-        put(lines[0], NAMES[k]);
-        put(lines[1], Math.floor(s / 3600) + ":" + two(Math.floor(s / 60) % 60) + ":" + two(s % 60));
-        put(lines[2], bell > 0 ? "鐘は、ただいま " + bell + "回目です" : "お乗りになるまで、大晦日は終わりません");
       };
-      let timer;
-      tick();
-      new IntersectionObserver(es => {
-        clearInterval(timer);
-        if (es[es.length - 1].isIntersecting) { timer = setInterval(tick, 1000); tick(); }
-      }).observe(board);
+      go.addEventListener("click", next);
+      card.addEventListener("click", next);
     })();
 
-    // 最後の一回: 撞くと鐘が鳴り（その場で合成）、欠けていた 108個目が付く
+    // おみくじ: 何度引いても第百八番
     (() => {
-      const $ = id => document.getElementById(id), pull = $("pull"), after = new Image(1400, 910);
-      let ctx, hits = 0;
-      const load = () => { if (after.src) return;
-        after.className = "after"; after.alt = "撞いたあとの鐘。撞木が鐘のすぐそばまで来ていて、欠けていた所に、真新しい金色のいぼが付いている";
-        after.src = "assets/bell-after.webp?v=20261231"; pull.querySelector("img").after(after); };
-      new IntersectionObserver((es, io) => { if (es.some(e => e.isIntersecting)) { io.disconnect(); load(); } }, { rootMargin: "300px" }).observe(pull);
-      const ring = () => {
-        const A = window.AudioContext || window.webkitAudioContext;
-        if (!A) return;
-        ctx = ctx || new A(); ctx.resume();
-        const t = ctx.currentTime + 0.03, out = ctx.createGain(), lim = ctx.createDynamicsCompressor();
-        out.gain.value = 0.34; out.connect(lim); lim.connect(ctx.destination);
-        // [周波数, 大きさ, 余韻の秒数]。近い二つの音の差が、うなりになる
-        for (const [f, a, d] of [[118, 0.9, 15], [118.7, 0.7, 15], [236.5, 0.55, 10], [237.6, 0.4, 10], [322, 0.5, 6.5], [431, 0.28, 4.2], [553, 0.2, 2.8], [702, 0.13, 1.8], [905, 0.09, 1.1], [1240, 0.06, 0.6]]) {
-          const o = ctx.createOscillator(), g = ctx.createGain();
-          o.frequency.value = f; g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(a, t + 0.008); g.gain.exponentialRampToValueAtTime(0.0004, t + d);
-          o.connect(g); g.connect(out); o.start(t); o.stop(t + d);
-        }
-        const n = ctx.sampleRate * 0.12, buf = ctx.createBuffer(1, n, ctx.sampleRate), b = buf.getChannelData(0), src = ctx.createBufferSource(), lp = ctx.createBiquadFilter();
-        for (let i = 0; i < n; i++) b[i] = (Math.random() * 2 - 1) * (1 - i / n) ** 4;   // 木の当たる音
-        src.buffer = buf; lp.type = "lowpass"; lp.frequency.value = 620; src.connect(lp); lp.connect(out); src.start(t);
-      };
-      const hit = () => {
-        load(); ring(); hits++;
-        pull.classList.remove("wave"); pull.offsetWidth; pull.classList.add("wave", "rung");
-        if (hits > 1) { $("tell").textContent = $("said").textContent = "響きだけです。お一人さま一回ですので、数には入りません。"; return; }
-        const b = $("blot"); b.className = "blot dry"; b.removeAttribute("role"); b.removeAttribute("aria-label");
-        $("count").classList.add("full");
-        $("seat").textContent = "ただいま撞かれた方"; $("seat-n").textContent = "1名";
-        $("go").textContent = "もう一度撞く";
-        $("tell").textContent = "108回目を、先に承りました。残りの 107回は、今夜 24時から当駅で追いかけます。撞木は、鐘に付いたまま戻りません。いぼを、もう一度お数えください。";
-        $("said").textContent = "鐘が鳴りました。欠けていた場所に、新しいいぼが一つ付いています。綴りのにじみが乾きました。最後の一回は、これをお読みの方が。";
-      };
-      pull.addEventListener("click", hit);
-      $("go").addEventListener("click", hit);
+      const $ = id => document.getElementById(id), SAY = ["お引きになりました。お持ち帰りにならず、駅名標の注連縄にお結びください。", "第百八番。先ほどと同じ札です。", "第百八番。筒には、初めから一本しか入っておりません。", "第百八番。ほかの方の分は、もう引かれております。"];
+      let n = 0;
+      $("draw").addEventListener("click", () => {
+        $("kuji-say").textContent = SAY[Math.min(n++, 3)];
+        const s = $("slip"); s.hidden = false; s.classList.remove("out"); s.offsetWidth; s.classList.add("out");
+        $("draw").textContent = "もう一度引く";
+      });
     })();
   </script>
 </body>

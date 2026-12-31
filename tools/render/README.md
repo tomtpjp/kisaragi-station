@@ -27,6 +27,8 @@ KSR_DRAFT=1 /tmp/bv/bin/python scene.py /tmp/draft.png    # 下見（約30秒）
 - `fog.py` … 窓の写真から、曇ったガラスの絵を作る（ページの canvas で拭き取る用）
 - `join_fog.py` … `back_room.py` の部分撮り直しを重ね、曇り窓の奥に車両の明かりをにじませる
 - `bell.py` … 3番ホームの端の鐘楼（木の建物と青銅の手本。`temple_bell`＝梵鐘。乳 108個、`missing` で一つ欠け、`fresh` で新しい乳が付く。`striker`＝撞木、`hemp`＝撚った麻縄、`paper_lantern`＝字入りの提灯。`bell.py out.png hero|near [after]`。書体は `/tmp` に置いた Shippori Mincho と Yuji Syuku を使い、`KSR_FONT` にも前者を渡す）
+- `new_year.py` … 元日の夜明け前の3番ホーム（`dawn_sky`＝地平の一方だけが明るい空、`kadomatsu`・`bamboo`・`pine`＝門松、`shide`＝紙垂、`yuzu`＝葉つきの柚子）
+- `hibachi.py` … 奥の部屋の火鉢と鏡餅（小物の寄り。`coal`＝割れ目の赤い炭。明るすぎると桃色に飛ぶので熱は 1 前後にする）
 - `train_interior.py out.png 7a` … 車内 7A 席の寄り
 
 新しい場面は手本をコピーして作る。新しい部品（駅務室、改札、ベンチなど）は `kisaragi3d.py` に関数として足し、翌日以降も使えるようにする。

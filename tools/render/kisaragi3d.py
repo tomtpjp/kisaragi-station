@@ -1520,3 +1520,143 @@ def paper_lantern(x, y, z, top, body, font, m_black, R=.135, H=.36, turn=0, stre
     tube([(x, y, z + H * .5), (x, y, top)], .005, m_black, 3)
     point((x, y, z - .02), watts, (1, .58, .27), .10)
     return o
+
+
+# ---------- 元日（2027-01-01 で追加） ----------
+def dawn_sky(az=0, glow=(1.0, .36, .08), low=(.060, .085, .150), high=(.004, .010, .034), strength=1.0, wide=.55, up=.10):
+    """夜明け前の空。az 度（+y から右回り）の地平だけが明るい。wide=横の広がり、up=高さ。"""
+    night_sky(low, high, strength)
+    nt = bpy.context.scene.world.node_tree
+    n, l = nt.nodes, nt.links
+    bg = n["Background"]
+    base = bg.inputs[0].links[0].from_socket
+    sep = next(q for q in n if q.type == "SEPXYZ")
+
+    def m(op, a, b):
+        q = n.new("ShaderNodeMath")
+        q.operation = op
+        for s, v in zip(q.inputs, (a, b)):
+            if isinstance(v, (int, float)):
+                s.default_value = v
+            else:
+                l.new(v, s)
+        return q.outputs[0]
+
+    a = math.radians(az)
+    x = m("SUBTRACT", m("MULTIPLY", sep.outputs[0], math.cos(a)), m("MULTIPLY", sep.outputs[1], math.sin(a)))
+    front = m("GREATER_THAN", sep.outputs[1], 0)
+    h = m("POWER", 2.718, m("MULTIPLY", m("ABSOLUTE", sep.outputs[2], 0), -1 / up))
+    w = m("POWER", 2.718, m("MULTIPLY", m("POWER", m("DIVIDE", m("ABSOLUTE", x, 0), wide), 2), -1))
+    k = m("MULTIPLY", m("MULTIPLY", h, w), front)
+    r = n.new("ShaderNodeValToRGB")
+    e = r.color_ramp.elements
+    e[0].position, e[1].position = 0, 1
+    e[0].color, e[1].color = (0, 0, 0, 1), (*glow, 1)
+    for p, c in ((.22, (.035, .030, .050)), (.50, (.26, .095, .055)), (.76, (.70, .23, .055))):
+        q = e.new(p)
+        q.color = (*c, 1)
+    l.new(k, r.inputs[0])
+    add = n.new("ShaderNodeVectorMath")
+    l.new(base, add.inputs[0])
+    l.new(r.outputs[0], add.inputs[1])
+    l.new(add.outputs[0], bg.inputs[0])
+
+
+def bamboo(x, y, z, L, r, m, m_cut, turn=0):
+    """斜めに切った青竹。切り口は手前（-y）を向く。"""
+    N, vs, fs, rows = 40, [], [], []
+    node = .19
+    zs = sorted({0, L} | {q + d for q in [node * k for k in range(1, int(L / node) + 1)] for d in (-.012, -.004, 0, .004, .012) if q + d < L - r * 3.2})
+    for h in zs:
+        d = min(abs(h - node * k) for k in range(1, 20))
+        rr = r * (1.075 if d < .002 else 1.05 if d < .006 else 1)
+        rows.append((h, rr))
+    for i, (h, rr) in enumerate(rows):
+        for k in range(N):
+            a = 2 * math.pi * k / N
+            top = (r * 1.75 * (1 + math.sin(a)) - r * 3.4) if i == len(rows) - 1 else 0
+            vs.append((rr * math.cos(a), rr * math.sin(a), h + top))
+    for i in range(len(rows) - 1):
+        fs += [(i * N + k, i * N + (k + 1) % N, (i + 1) * N + (k + 1) % N, (i + 1) * N + k) for k in range(N)]
+    o = mesh(vs, fs, m, smooth=True)
+    top = vs[-N:]
+    c = [(a * q, b * q, L + (h - L + r * 1.65) * q - r * 1.65 + e) for q, e in ((1.004, .001), (.80, 0), (.78, -.03)) for a, b, h in top]
+    p = mesh(c, [(j * N + k, j * N + (k + 1) % N, (j + 1) * N + (k + 1) % N, (j + 1) * N + k) for j in range(2) for k in range(N)] + [tuple(range(2 * N, 3 * N))], m_cut)
+    for q in (o, p):
+        q.location, q.rotation_euler = (x, y, z), (0, 0, math.radians(turn))
+    return o
+
+
+def pine(x, y, z, m, m_twig, n=7, L=.30, up=.75, needle=.085, snow=None):
+    """松の枝を束ねて挿したもの。針の一本ずつまで作り、見本の写しで増やす。"""
+    tuft = []
+    for _ in range(3):
+        vs, fs = [], []
+        for k in range(150):
+            a, h = random.uniform(0, 6.28), random.uniform(0, .10)
+            t = random.uniform(.35, 1.15)
+            d = Vector((math.cos(a) * math.sin(t), math.sin(a) * math.sin(t), math.cos(t))) * needle * random.uniform(.8, 1.15)
+            s = d.cross(Vector((0, 0, 1))).normalized() * .0011
+            b = len(vs)
+            vs += [(s.x, s.y, h), (-s.x, -s.y, h), (d.x, d.y, h + d.z)]
+            fs.append((b, b + 1, b + 2))
+        o = mesh(vs, fs, m)
+        o.hide_render = True
+        tuft.append(o.data)
+    for i in range(n):
+        a = 2 * math.pi * i / n + random.uniform(-.3, .3)
+        out = random.uniform(.25, .8)
+        ln = L * random.uniform(.65, 1.1)
+        d = Vector((math.cos(a) * out, math.sin(a) * out, up)).normalized()
+        p0 = Vector((x, y, z))
+        tube([p0, p0 + d * ln * .5, p0 + d * ln + Vector((0, 0, .02))], .005, m_twig, 2)
+        for q in (.35, .55, .75, .97):
+            for _ in range(2):
+                o = bpy.data.objects.new("pine", random.choice(tuft))
+                bpy.context.collection.objects.link(o)
+                o.location = p0 + d * ln * q
+                e = (d + Vector([random.gauss(0, .45) for _ in range(3)])).normalized()
+                o.rotation_euler = e.to_track_quat("Z", "Y").to_euler()
+        if snow and random.random() < .7:
+            ball(p0 + d * ln * .85 + Vector((0, 0, .035)), random.uniform(.022, .036), snow, (1.5, 1.2, .55), 14)
+
+
+def kadomatsu(x, y, z, bam, cut, pine_m, twig, straw, rope, snow, k=1.0, flip=1):
+    """門松。竹三本・松・藁の胴に縄を三段。"""
+    R = .150 * k
+    for i in range(120):
+        a = 2 * math.pi * i / 120
+        q = R + random.uniform(-.004, .004)
+        tube([(x + q * 1.05 * math.cos(a), y + q * 1.05 * math.sin(a), z - .05), (x + q * .97 * math.cos(a), y + q * .97 * math.sin(a), z + .2 * k), (x + q * 1.06 * math.cos(a), y + q * 1.06 * math.sin(a), z + (.40 + random.uniform(-.02, .012)) * k)], .0058 * k, straw, 2)
+    lathe([(0, .34 * k), (R * .97, .34 * k)], (x, y, z), straw)
+    for h, c in ((.09, 3), (.20, 3), (.31, 3)):
+        for j in range(c):
+            hemp([(x + (R * 1.05 + .008) * math.cos(a), y + (R * 1.05 + .008) * math.sin(a), z + h * k + j * .016 * k) for a in [2 * math.pi * q / 48 for q in range(49)]], .008 * k, rope)
+    for dx, dy, L in ((-.056 * flip, .02, 1.02), (.050 * flip, .045, .86), (.004, -.052, .72)):
+        bamboo(x + dx * k, y + dy * k, z + .1, L * k, .046 * k, bam, cut, turn=random.uniform(-6, 6))
+    pine(x, y - .03, z + .33 * k, pine_m, twig, 11, .30 * k, .55, .085 * k, snow)
+
+
+def shide(x, y, z, m, k=1.0):
+    """注連縄に下げる紙垂。稲妻形に折った白い紙。"""
+    w, h = .042 * k, .058 * k
+    for i in range(4):
+        u = x + (i % 2) * w * .55 + i * .006
+        o = mesh([(u, y - .004 * i, z - i * h), (u + w, y - .004 * i - .003, z - i * h - .012 * k), (u + w, y - .004 * i - .006, z - (i + 1) * h - .012 * k), (u, y - .004 * i - .002, z - (i + 1) * h)], [(0, 1, 2, 3)], m, solid=.0008)
+
+
+def yuzu(x, y, z, r, leaf=True):
+    """柚子（橙の代わり）。葉つき。"""
+    ym = bpy.data.materials.get("yuzu") or mat("yuzu", (.95, .55, .03), .38, vary=.25, vary_scale=14, bump=.7, bump_scale=60 * .05 / r)
+    ball((x, y, z), r, ym, (1, 1, .87), 48)
+    st = bpy.data.materials.get("stem") or mat("stem", (.05, .11, .025), .45, vary=.4, vary_scale=20, coat=.3)
+    ball((x, y, z + r * .87), r * .14, st, (1, 1, 1.5), 12)
+    if leaf:
+        n, L, W = 14, r * 2.0, r * .52
+        vs = []
+        for i in range(n + 1):
+            t = i / n
+            w = W * math.sin(math.pi * t ** .8)
+            for s in (-1, 0, 1):
+                vs.append((x + L * t, y - r * .3 * t + s * w, z + r * .93 + r * .55 * math.sin(t * 2.4) - (0 if s else .06 * r) - .25 * r * t))
+        mesh(vs, [(3 * i + j, 3 * i + 3 + j, 3 * i + 4 + j, 3 * i + 1 + j) for i in range(n) for j in range(2)], st, True, .0006)
