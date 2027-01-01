@@ -5,7 +5,7 @@
  */
 @font-face {
   font-family: "KSR Mincho";
-  src: url("assets/fonts/ksr-mincho.woff2?v=20270101") format("woff2");
+  src: url("assets/fonts/ksr-mincho.woff2?v=20270102") format("woff2");
   font-weight: 400 700;
   font-display: swap;
 }
@@ -13,7 +13,7 @@
 /* 掲示の紙に書いた字だけに使う筆の書体（Yuji Syuku, OFL。tools/subset_font.py が作る） */
 @font-face {
   font-family: "KSR Fude";
-  src: url("assets/fonts/ksr-fude.woff2?v=20270101") format("woff2");
+  src: url("assets/fonts/ksr-fude.woff2?v=20270102") format("woff2");
   font-display: swap;
 }
 
@@ -150,12 +150,11 @@ h1 {
   animation: riseIn 0.9s ease backwards;
 }
 
-/* 2027-01-01 並び: 年賀状(全幅) → おみくじ(4)／お知らせ(8) → 運行記録(7)／正月の運転(5) → 新しい綴り(全幅) */
-.mail, .binder { grid-column: 1 / -1; }
-.kuji { grid-column: span 4; }
-.notice { grid-column: span 8; }
-.oplog { grid-column: span 7; }
-.run { grid-column: span 5; }
+/* 2027-01-02 並び: 夢の棚(全幅) → 枕の下の紙(5・縦長)／お知らせ(7)・貸し枕(7) → 運行記録(7)／本年の綴り(5) */
+.shelf { grid-column: 1 / -1; }
+.ship { grid-column: span 5; grid-row: span 2; }
+.notice, .rent, .oplog { grid-column: span 7; }
+.binder { grid-column: span 5; }
 
 [hidden] { display: none !important; }
 
@@ -284,12 +283,8 @@ h2 .date { margin-left: 12px; font-size: 0.9rem; font-weight: 400; color: #f0c89
 .log .key p { color: #ffe9c6; }
 
 /* にじんだ字 */
-.blot { display: inline-block; width: 3em; height: 1.1em; vertical-align: -0.15em; color: transparent; background: radial-gradient(ellipse 52% 46% at 46% 52%, #5d76b8 30%, rgba(93, 118, 184, 0.55) 62%, transparent 74%), radial-gradient(ellipse 30% 50% at 74% 46%, #5d76b8 40%, transparent 76%); }
-.blot.dry { color: #a9c1ff; background: none; transition: color 1.6s; }
-
-/* お知らせは右の広い段に、二列で */
-.notice .two { display: grid; grid-template-columns: 1fr 1fr; gap: 0 28px; }
-.notice .two article:nth-child(-n+2) { border-top: 0; padding-top: 0; }
+.blot { display: inline-block; white-space: nowrap; overflow: hidden; width: 3em; height: 1.1em; vertical-align: -0.15em; color: transparent; background: radial-gradient(ellipse 52% 46% at 46% 52%, #5d76b8 30%, rgba(93, 118, 184, 0.55) 62%, transparent 74%), radial-gradient(ellipse 30% 50% at 74% 46%, #5d76b8 40%, transparent 76%); }
+.blot.dry { width: auto; overflow: visible; display: inline; color: #a9c1ff; background: none; transition: color 1.6s; }
 
 /* 押せる所 */
 .go { margin-top: 14px; padding: 9px 26px; font: inherit; color: #ffe9c6; background: rgba(215, 154, 78, 0.16); border: 1px solid rgba(215, 154, 78, 0.75); border-radius: 0; cursor: pointer; }
@@ -297,67 +292,50 @@ h2 .date { margin-left: 12px; font-size: 0.9rem; font-weight: 400; color: #f0c89
 .go:disabled { opacity: 0.55; cursor: default; }
 .go:focus-visible { outline: 3px solid #f0c890; outline-offset: 3px; }
 
-/* 年賀状: 押すと裏返り、火鉢にかざすと余白に焦げた字が出る */
-.mail { display: grid; grid-template-columns: 430px minmax(0, 1fr); gap: 36px; align-items: center; }
-.post { display: grid; place-items: center; align-self: stretch; padding: 18px 0; background: radial-gradient(ellipse 60% 55% at 50% 55%, rgba(232, 128, 60, 0.20), transparent); perspective: 1400px; }
-.card { position: relative; width: 380px; max-width: 100%; aspect-ratio: 100 / 148; cursor: pointer; transform: rotate(-1.5deg); transform-style: preserve-3d; transition: transform 0.9s cubic-bezier(0.4, 0.1, 0.2, 1); -webkit-tap-highlight-color: transparent; }
-.card.turned { transform: rotate(1deg) rotateY(180deg); }
-.face { position: absolute; inset: 0; font-family: "KSR Fude", "KSR Mincho", serif; color: #221a16; background: radial-gradient(ellipse at 30% 20%, transparent 55%, rgba(150, 104, 52, 0.22)), #ece2c9; border-radius: 2px; -webkit-backface-visibility: hidden; backface-visibility: hidden; }
-.face p { position: absolute; margin: 0; writing-mode: vertical-rl; white-space: nowrap; line-height: 1; }
-.back { transform: rotateY(180deg); }
-.stamp { top: 5%; right: 7%; padding: 10px 7px; font-size: 1.5rem; color: #ad2c1c; border: 2px solid #ad2c1c; border-radius: 3px; }
-.to { top: 24%; left: 50%; margin-left: -0.5em !important; font-size: 4rem; letter-spacing: 0.12em; }
-.addr { top: 25%; right: 14%; font-size: 1.35rem; letter-spacing: 0.1em; }
-.face .lot { left: 8%; right: 8%; bottom: 4%; padding-top: 9px; writing-mode: horizontal-tb; text-align: center; font-size: 1.4rem; letter-spacing: 0.3em; color: #ad2c1c; border-top: 1.5px solid #ad2c1c; }
-.gin { top: 5%; right: 7%; font-size: 3rem; color: #ad2c1c; }
-.face .body { top: 6%; right: 24%; font-size: 1.1rem; line-height: 1.9; }
-.sign { top: 6%; left: 6%; font-size: 1.1rem; }
-.face .scorch { left: 50%; bottom: 5%; height: 7em; font-size: 2.1rem; line-height: 1.75; transform: translateX(-50%); }
-.scorch span { display: block; }
-.scorch i { font-style: normal; color: transparent; transition: color 1.5s; }
-.warm .scorch i { color: #6e3812; }
-.back::after { content: ""; position: absolute; inset: 52% 4% 3%; background: radial-gradient(ellipse 46% 48% at 50% 52%, rgba(146, 80, 22, 0.42), rgba(168, 104, 40, 0.18) 62%, transparent); opacity: 0; transition: opacity 3.6s; pointer-events: none; }
-.warm .back::after { opacity: 1; }
-.told > p { margin: 0; min-height: 5.4em; text-wrap: pretty; }
-.told .go { margin-top: 4px; }
-.told figure { margin: 22px 0 0; }
-.told img { display: block; width: 100%; height: auto; border: 1px solid rgba(206, 220, 244, 0.32); }
-.told figcaption { margin-top: 8px; font-size: 0.92rem; color: rgba(214, 226, 247, 0.92); }
+/* 主写真の上下を返す */
+.flip { perspective: 1800px; }
+.flip img { transition: transform 1.3s cubic-bezier(0.5, 0.05, 0.2, 1); }
+.flip.on img { transform: rotateX(180deg); }
+.hero-frame .go { margin: 10px 0 8px; position: relative; }
 
-/* おみくじ */
-.kuji { display: flex; flex-direction: column; align-items: flex-start; }
-.kuji > p { margin: 0; }
-.kuji .go { margin-top: auto; }
-.kuji > p + .slip + .go { margin-top: 16px; }
-.slip { width: 100%; margin-top: 16px; padding: 16px 18px; color: #2a1d18; background: #ece2c9; border-top: 7px solid #ad2c1c; }
-.slip.out { animation: slipOut 0.7s ease-out backwards; }
-@keyframes slipOut { from { opacity: 0; transform: translateY(-22px); } }
-.slip p { margin: 0; text-align: center; }
-.slip .ban { letter-spacing: 0.2em; }
-.slip .kichi { font-size: 2.3rem; line-height: 1.4; letter-spacing: 0.2em; text-indent: 0.2em; font-weight: 600; color: #ad2c1c; }
-.slip dl { margin: 8px 0 0; line-height: 1.6; }
-.slip dl div { display: grid; grid-template-columns: 3.2em 1fr; padding: 6px 0; border-top: 1px dotted rgba(42, 29, 24, 0.5); }
-.slip dt { font-weight: 600; }
-.slip dd { margin: 0; }
+/* 夢の棚: 写真の瓶と同じ番号の札 */
+.shelf .row { display: block; width: 100%; height: auto; border: 1px solid rgba(206, 220, 244, 0.32); }
+.dreams { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0 30px; margin: 14px 0 0; padding: 0; list-style: none; }
+.dreams li { display: grid; grid-template-columns: 46px 1fr; gap: 14px; align-items: start; padding: 16px 0; border-bottom: 1px dotted var(--line); }
+.dreams li:nth-child(n+7) { border-bottom: 0; }
+.dreams b { position: relative; display: grid; place-items: center; height: 62px; padding-top: 12px; font-size: 1.25rem; font-weight: 600; line-height: 1; color: #2a1d18; background: radial-gradient(circle at 50% 11px, #0a0d16 4px, transparent 4.6px), #dccfae; clip-path: polygon(28% 0, 72% 0, 100% 16%, 100% 100%, 0 100%, 0 16%); }
+.dreams h3 { margin: 0 0 2px; font-size: 1.12rem; line-height: 1.5; font-weight: 600; color: #f6e6cc; }
+.dreams p { margin: 0; line-height: 1.75; color: #c3d4f8; text-wrap: pretty; }
+#nine h3 { color: #a9c1ff; }
+#nine.came { margin: 0 -12px; padding-inline: 12px; background: rgba(215, 154, 78, 0.16); }
+#nine.came h3 { color: #ff9a80; }
+#nine.came p { color: #ffe9c6; }
 
-/* 正月の運転と、108名の居どころ */
-.run td, .run th { vertical-align: baseline; }
-.run td:nth-child(-n+2) { white-space: nowrap; font-variant-numeric: tabular-nums; }
-.run h3 { margin: 26px 0 4px; font-size: 1.12rem; font-weight: 600; color: #f6e6cc; }
-.who { margin: 0; padding: 0; list-style: none; }
-.who li { display: flex; justify-content: space-between; gap: 12px; padding: 8px 0; border-bottom: 1px dotted var(--line); }
-.who b { font-weight: 600; color: #ffe9c6; white-space: nowrap; font-variant-numeric: tabular-nums; }
-.fixed .chg { margin-inline: -12px; padding-inline: 12px; background: rgba(215, 154, 78, 0.16); }
-.fixed .chg b { color: #ff9a80; }
+/* 枕の下に敷く紙: 宝船の刷り物と回文の歌 */
+.ship { display: flex; flex-direction: column; }
+.washi { flex: 1; display: flex; flex-direction: column; justify-content: space-evenly; padding: 22px 20px 26px; color: #221a16; background: radial-gradient(ellipse at 30% 20%, transparent 55%, rgba(150, 104, 52, 0.24)), linear-gradient(90deg, transparent 49.8%, rgba(120, 84, 44, 0.20) 50%, transparent 50.6%), #ece2c9; font-family: "KSR Fude", "KSR Mincho", serif; }
+.washi svg { display: block; width: 100%; height: auto; }
+.poem { margin: 18px auto 0; height: 7.9em; writing-mode: vertical-rl; font-size: 2.1rem; line-height: 1.62; letter-spacing: 0.1em; }
+.poem span { display: block; }
+.poem i { font-style: normal; transition: color 0.9s; }
+.poem i.gone { color: rgba(34, 26, 22, 0.07); }
+.poem.left i:not(.gone) { color: #ad2c1c; }
+.ship #tell { margin: 16px 0 0; min-height: 7.2em; text-wrap: pretty; }
+.ship .go { align-self: flex-start; margin-top: 8px; }
 
-/* 新しい綴り: 穴を紐で綴じた五枚 */
+/* 貸し枕 */
+.rent td, .rent th { vertical-align: baseline; }
+.rent td:nth-child(odd) { white-space: nowrap; }
+
+/* 本年の綴り: 左を紐で綴じた頁を、縦に */
+.binder { display: flex; flex-direction: column; }
 .binder > p { margin: 0; }
-.leaves { display: grid; grid-template-columns: repeat(5, 1fr); gap: 14px; margin: 18px 0 0; padding: 0; list-style: none; }
-.leaves li { position: relative; padding: 34px 16px 18px; line-height: 1.75; background: linear-gradient(180deg, rgba(185, 198, 222, 0.15), rgba(185, 198, 222, 0.06)); border-top: 1px solid rgba(220, 230, 248, 0.5); }
-.leaves li::before { content: ""; position: absolute; top: 12px; left: 50%; width: 42px; height: 9px; margin-left: -21px; background: radial-gradient(circle at 5px 4.5px, #04060c 4px, transparent 4.6px), radial-gradient(circle at 37px 4.5px, #04060c 4px, transparent 4.6px), linear-gradient(#ad4a34, #ad4a34) 5px 3.5px / 32px 2px no-repeat; }
+.leaves { flex: 1; display: flex; flex-direction: column; justify-content: space-between; gap: 10px; margin: 16px 0 0; padding: 0; list-style: none; }
+.leaves li { flex: 1; padding: 14px 16px 14px 40px; line-height: 1.75; background: radial-gradient(circle at 17px 30%, #04060c 4px, transparent 4.6px), radial-gradient(circle at 17px 70%, #04060c 4px, transparent 4.6px), linear-gradient(#ad4a34, #ad4a34) 16px 50% / 2px 40% no-repeat, linear-gradient(90deg, rgba(185, 198, 222, 0.16), rgba(185, 198, 222, 0.06)); }
+.leaves .today { background-color: rgba(215, 154, 78, 0.16); }
 .leaves time { color: #f0c890; }
-.leaves h3 { margin: 0 0 4px; font-size: 1.3rem; line-height: 1.5; font-weight: 600; color: #ffe9c6; }
-.leaves p { margin: 0; text-wrap: pretty; }
+.leaves h3 { display: inline; margin-left: 0.7em; font-size: 1.2rem; font-weight: 600; color: #ffe9c6; }
+.leaves p { margin: 2px 0 0; text-wrap: pretty; }
 
 .log p, .notice article p { text-wrap: pretty; }
 
@@ -367,7 +345,7 @@ h2 .date { margin-left: 12px; font-size: 0.9rem; font-weight: 400; color: #f0c89
   /* スマホ: 画面に固定した全面の層・動き続けるもの・大きな影のぼかしを置かない（prompts/daily-update.md「軽さの基準」）。
      星は焼き込んだ画像を地に敷き、ページと一緒に流す */
   .film-grain, .star-layer { display: none; }
-  body { background: url("assets/stars.webp?v=20270101") 0 0 / 340px 460px, linear-gradient(170deg, var(--bg-1), var(--bg-2)); }
+  body { background: url("assets/stars.webp?v=20270102") 0 0 / 340px 460px, linear-gradient(170deg, var(--bg-1), var(--bg-2)); }
   .hero { background: radial-gradient(ellipse 62% 90% at 30% 40%, rgba(232, 168, 84, 0.09), transparent); }
   h1 { animation-iteration-count: 2; }
   .panel, .hero-frame { box-shadow: none; }
@@ -377,22 +355,15 @@ h2 .date { margin-left: 12px; font-size: 0.9rem; font-weight: 400; color: #f0c89
   .hero-caption { display: grid; gap: 2px; }
   .container { grid-template-columns: minmax(0, 1fr); width: min(560px, 94%); gap: 16px; margin-top: 20px; }
   .container > .panel { grid-column: 1; grid-row: auto; padding: 32px 18px 22px; }
-  .mail { grid-template-columns: minmax(0, 1fr); gap: 14px; }
-  .post { padding: 4px 0 10px; }
-  .card { width: 300px; }
-  .to { font-size: 3.3rem; }
-  .addr { font-size: 1.12rem; }
-  .gin { font-size: 2.4rem; }
-  .face .body, .sign { font-size: 0.9rem; }
-  .face .scorch { font-size: 1.7rem; }
-  .told figure { margin-inline: -12px; }
-  .told figcaption { padding-inline: 12px; }
-  .notice .two { grid-template-columns: minmax(0, 1fr); }
-  .notice .two article:nth-child(2) { border-top: 1px dotted var(--line); padding-top: 14px; }
+  .shelf .row { width: calc(100% + 24px); max-width: none; margin-inline: -12px; }
+  .dreams { grid-template-columns: minmax(0, 1fr); }
+  .dreams li { grid-template-columns: 92px 1fr; align-items: center; padding: 12px 0; }
+  .dreams li:nth-child(n+7) { border-bottom: 1px dotted var(--line); }
+  .dreams li:last-child { border-bottom: 0; }
+  /* 瓶の写真を一本ずつ切り出して、札の代わりに置く（札の字は写真の中にある） */
+  .dreams b { height: 140px; padding: 0; color: transparent; clip-path: none; background: url("assets/dream-shelf.webp?v=20270102") calc(-16.6px - var(--n) * 91.8px) -96px / 860px auto no-repeat; }
+  .washi { padding: 18px 14px 22px; }
+  .poem { font-size: 1.9rem; }
+  .ship #tell { min-height: 7.2em; }
   .go { padding: 12px 30px; }
-  .leaves { grid-template-columns: minmax(0, 1fr); gap: 10px; }
-  .leaves li { display: grid; grid-template-columns: 5em 1fr; padding: 16px; }
-  .leaves li::before { display: none; }
-  .leaves time { padding-top: 0.25em; }
-  .leaves p { grid-column: 1 / -1; }
 }

@@ -29,11 +29,14 @@ KSR_DRAFT=1 /tmp/bv/bin/python scene.py /tmp/draft.png    # 下見（約30秒）
 - `bell.py` … 3番ホームの端の鐘楼（木の建物と青銅の手本。`temple_bell`＝梵鐘。乳 108個、`missing` で一つ欠け、`fresh` で新しい乳が付く。`striker`＝撞木、`hemp`＝撚った麻縄、`paper_lantern`＝字入りの提灯。`bell.py out.png hero|near [after]`。書体は `/tmp` に置いた Shippori Mincho と Yuji Syuku を使い、`KSR_FONT` にも前者を渡す）
 - `new_year.py` … 元日の夜明け前の3番ホーム（`dawn_sky`＝地平の一方だけが明るい空、`kadomatsu`・`bamboo`・`pine`＝門松、`shide`＝紙垂、`yuzu`＝葉つきの柚子）
 - `hibachi.py` … 奥の部屋の火鉢と鏡餅（小物の寄り。`coal`＝割れ目の赤い炭。明るすぎると桃色に飛ぶので熱は 1 前後にする）
+- `flooded.py` … 水の張った3番ホーム（映り込みの手本。`lake`＝静かな水面と輪の波紋、`snow_lip`＝縁から垂れた雪、`light_only`＝灯りが照らす物を限る、`pillow`＝枕。列車は `visible_camera` を切って、水の中にだけ写す）
+- `dream_shelf.py` … 駅務室の夢の棚（硝子の瓶の手本。傘・鐘・ポストなどの部品を、親の `scale` で縮めて瓶に入れる。2000×720）
 - `train_interior.py out.png 7a` … 車内 7A 席の寄り
 
 新しい場面は手本をコピーして作る。新しい部品（駅務室、改札、ベンチなど）は `kisaragi3d.py` に関数として足し、翌日以降も使えるようにする。
 
 時間の目安（4コア）: 屋内の 1600×1040 は 1枚約10分。小さな手直しは `KSR_BORDER=左,右,下,上`（0〜1）でその部分だけ撮り直して重ねると 1分で済む。
 布（`drape`）は桟や細い棒に食い込むので、板に見立てた見えない箱（`hide_render`）の上に落とす。部屋より先に計算すると速い。
+`ball` は 2027-01-02 に作り直し、`bpy.ops` を使わなくした（鋲の多い列車の場面で、下見が 165秒から 10秒に）。本番を2枚同時に撮ると両方が倍以上遅くなるので、1枚ずつ撮る。
 雨粒や雪の粒を何百と撒くときは `ball` ではなく `bead` を使う（待合室の組み立てが約1分から 4秒になり、下見は1枚 16秒で済む）。
 写真に手書きの字を入れるときは、筆の書体（Yuji Syuku）を `paper_art` の draw で書く。3D の文字（`text`）より、墨として紙になじむ。

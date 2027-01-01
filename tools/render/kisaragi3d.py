@@ -10,7 +10,7 @@ import random
 import sys
 
 import bpy
-from mathutils import Vector
+from mathutils import Matrix, Vector
 
 FONT = os.environ.get("KSR_FONT", "/usr/share/fonts/opentype/ipafont-gothic/ipagp.ttf")
 
@@ -251,10 +251,26 @@ def pane(corners, m):
     return o
 
 
+_spheres = {}
+
+
 def ball(loc, r, m, scale=(1, 1, 1), seg=32):
-    bpy.ops.mesh.primitive_uv_sphere_add(radius=r, location=loc, segments=seg, ring_count=seg // 2)
-    o = bpy.context.object
-    o.scale = scale
+    """球。bpy.ops を使わず形の写しで置くので、鋲のように何百と並べても組み立てが速い。"""
+    import bmesh
+    me = _spheres.get(seg)
+    try:
+        me.name
+    except (AttributeError, ReferenceError):         # 初めて使うか、reset() で消えたあと
+        me = _spheres[seg] = bpy.data.meshes.new("sphere")
+        bm = bmesh.new()
+        bmesh.ops.create_uvsphere(bm, u_segments=seg, v_segments=max(3, seg // 2), radius=1)
+        bm.to_mesh(me)
+        bm.free()
+    me = me.copy()
+    me.transform(Matrix.Scale(r, 4))
+    o = bpy.data.objects.new("ball", me)
+    bpy.context.collection.objects.link(o)
+    o.location, o.scale = loc, scale
     return _finish(o, m, smooth=True)
 
 
@@ -1660,3 +1676,97 @@ def yuzu(x, y, z, r, leaf=True):
             for s in (-1, 0, 1):
                 vs.append((x + L * t, y - r * .3 * t + s * w, z + r * .93 + r * .55 * math.sin(t * 2.4) - (0 if s else .06 * r) - .25 * r * t))
         mesh(vs, [(3 * i + j, 3 * i + 3 + j, 3 * i + 4 + j, 3 * i + 1 + j) for i in range(n) for j in range(2)], st, True, .0006)
+
+
+# ---------- 夢（水の張ったホーム） ----------
+def pillow(x, y, z, m, L=.52, D=.34, H=.15, turn=0, tip=(0, 0), dent=.45):
+    """枕。中央に頭の跡のくぼみと、そこへ寄るしわ。z は底の高さ。"""
+    from mathutils import noise
+    n, k = 90, 60
+    vs, fs = [], []
+    for side in (1, -1):
+        b = len(vs)
+        for j in range(k + 1):
+            for i in range(n + 1):
+                u, v = i / n * 2 - 1, j / k * 2 - 1
+                e = max(0, (1 - u ** 4) * (1 - v ** 4)) ** .55      # ふくらみ
+                px = u * L / 2 * (1 - .07 * (1 - v * v) * 0 - .06 * (1 - abs(v)) * abs(u) ** 6)
+                py = v * D / 2 * (1 - .10 * (1 - abs(u)) * abs(v) ** 6)
+                h = H / 2 * e
+                if side > 0:
+                    q = (u * 1.5) ** 2 + (v * 1.35) ** 2
+                    h *= 1 - dent * math.exp(-q * 1.6)
+                    a = math.atan2(v, u)
+                    h += .006 * math.sin(a * 9 + 3 * noise.noise((u * 2, v * 2, 1))) * math.exp(-((math.sqrt(q) - 1.0) / .45) ** 2) * e
+                h += .010 * noise.noise((u * 3.5, v * 2.6, side * 3)) * e + .003 * noise.noise((u * 12, v * 8, side)) * e
+                vs.append((px, py, H / 2 + side * h))
+        w = n + 1
+        for j in range(k):
+            for i in range(n):
+                f = (b + j * w + i, b + j * w + i + 1, b + (j + 1) * w + i + 1, b + (j + 1) * w + i)
+                fs.append(f if side > 0 else f[::-1])
+    o = mesh(vs, fs, m, True)
+    o.location, o.rotation_euler = (x, y, z), (math.radians(tip[0]), math.radians(tip[1]), math.radians(turn))
+    return o
+
+
+def snow_lip(x0, x1, y, z, m, out=.07, drop=.10, step=.05, seed=0):
+    """縁からせり出して丸く垂れた雪（手前 -y 側）。z はホームの雪の上面。"""
+    from mathutils import noise
+    n, k, vs = int((x1 - x0) / step), 9, []
+    for i in range(n + 1):
+        x = x0 + (x1 - x0) * i / n
+        w = 1 + .8 * noise.noise((x * .9, seed, 0)) + .45 * noise.noise((x * 3.7, seed, 5))
+        for j in range(k + 1):
+            a = math.pi * .95 * j / k
+            vs.append((x, y + .16 - (.16 + out * max(.15, w)) * math.sin(min(a, math.pi / 2)) + (.05 * (a - math.pi / 2) if a > math.pi / 2 else 0),
+                       z - drop * max(.3, w) * (1 - math.cos(a)) / 2))
+    return mesh(vs, [(i * (k + 1) + j, i * (k + 1) + j + 1, (i + 1) * (k + 1) + j + 1, (i + 1) * (k + 1) + j) for i in range(n) for j in range(k)], m, True)
+
+
+def light_only(light, objs, name="real"):
+    """その灯りが照らす物と影を落とす物を objs だけに限る（映り込みだけの列車が、本物の壁に影を落とさないように）。"""
+    c = bpy.data.collections.get(name) or bpy.data.collections.new(name)
+    for o in objs:
+        if o.name not in c.objects:
+            c.objects.link(o)
+    light.light_linking.receiver_collection = light.light_linking.blocker_collection = c
+
+
+def lake(name="lake", ripples=(), tint=(.006, .012, .022), mirror=.62, calm=1.0):
+    """屋外の静かな水面の材質。ripples=[(x, y, 広がり, 強さ), ...] に輪の波紋。calm を下げると波立つ。"""
+    m = water(name, tint, mirror)
+    n, l = m.node_tree.nodes, m.node_tree.links
+
+    def op(kind, a, b=None):
+        q = n.new("ShaderNodeMath")
+        q.operation = kind
+        for i, v in enumerate((a, b)):
+            if isinstance(v, (int, float)):
+                q.inputs[i].default_value = v
+            elif v is not None:
+                l.new(v, q.inputs[i])
+        return q.outputs[0]
+    tc, mp, t, b = n.new("ShaderNodeTexCoord"), n.new("ShaderNodeMapping"), n.new("ShaderNodeTexNoise"), n.new("ShaderNodeBump")
+    mp.inputs["Scale"].default_value = (.55, 1.5, 1)
+    t.inputs["Scale"].default_value, t.inputs["Detail"].default_value = 1.1, 2
+    l.new(tc.outputs["Object"], mp.inputs[0])
+    l.new(mp.outputs[0], t.inputs["Vector"])
+    h = op("MULTIPLY", t.outputs[0], .5 / calm)
+    for x, y, wide, amp in ripples:
+        d = n.new("ShaderNodeVectorMath")
+        d.operation = "DISTANCE"
+        d.inputs[1].default_value = (x, y, 0)
+        flat = n.new("ShaderNodeVectorMath")
+        flat.operation = "MULTIPLY"
+        flat.inputs[1].default_value = (1, 1, 0)
+        l.new(tc.outputs["Object"], flat.inputs[0])
+        l.new(flat.outputs[0], d.inputs[0])
+        r = d.outputs["Value"]
+        h = op("ADD", h, op("MULTIPLY", op("SINE", op("MULTIPLY", r, 2 * math.pi / .17)), op("MULTIPLY", op("EXPONENT", op("DIVIDE", r, -wide)), amp)))
+    b.inputs["Strength"].default_value, b.inputs["Distance"].default_value = 1, .010
+    l.new(h, b.inputs["Height"])
+    for q in n:
+        if q.type == "BSDF_GLOSSY":
+            l.new(b.outputs[0], q.inputs["Normal"])
+    return m
