@@ -4,16 +4,16 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>きさらぎ駅 公式案内</title>
-  <meta name="description" content="きさらぎ駅の架空公式ホームページ。初夢のお預かりと、水の張った3番ホームの記録写真を掲示しています。">
+  <meta name="description" content="きさらぎ駅の架空公式ホームページ。お戻りの列の記録写真と、手荷物の透視検査を掲示しています。">
   <meta property="og:title" content="きさらぎ駅 公式案内">
-  <meta property="og:description" content="初夢は、駅務室でお預かりしております。">
+  <meta property="og:description" content="お戻りの方は、お荷物のうしろにお並びください。">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://tomtpjp.github.io/kisaragi-station/">
-  <meta property="og:image" content="https://tomtpjp.github.io/kisaragi-station/assets/hero.webp?v=20270102">
+  <meta property="og:image" content="https://tomtpjp.github.io/kisaragi-station/assets/hero.webp?v=20270103">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="theme-color" content="#04060c">
-  <link rel="preload" href="assets/fonts/ksr-mincho.woff2?v=20270102" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="styles.css?v=20270102">
+  <link rel="preload" href="assets/fonts/ksr-mincho.woff2?v=20270103" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="styles.css?v=20270103">
 </head>
 <body>
   <div class="film-grain" aria-hidden="true"></div>
@@ -22,114 +22,99 @@
   <header class="hero">
     <p class="station-code">KT-00 / Unknown Line</p>
     <h1>きさらぎ駅</h1>
-    <p class="subtitle">初夢は、駅務室でお預かりしております。</p>
+    <p class="subtitle">お戻りの方は、<wbr>お荷物のうしろに<wbr>お並びください。</p>
     <div class="hero-frame">
-      <div class="flip" id="flip"><img src="assets/hero.webp?v=20270102" width="1600" height="1040" fetchpriority="high" alt="星空の下、線路いっぱいに静かな水が張った3番ホーム。雪のホームに駅名標「きさらぎ」と灯が並び、列車の姿はない。ところが水面には、窓に明かりのついた列車が逆さに映っていて、窓ぎわに眠っている人の頭が見える。手前の水に、白い枕が一つ浮かんでいる"></div>
+      <img src="assets/hero.webp?v=20270103" width="1600" height="1040" fetchpriority="high" alt="星空の下、雪の積もった3番ホーム。旅行鞄、風呂敷包み、紙袋などの荷物が一列に、遠くの灯の下まで並んでいる。人の姿はない。ところが雪の上には、荷物の横に立つ人の影が一つずつ伸びている。手前に「お戻りの列 最後尾」の札が立ち、腕木に「お戻り」の提灯が灯っている。その横の背負い袋にだけ、人の影がない">
       <div class="hero-caption">
-        <span id="cap">構内記録写真 / 3番ホーム（到着列車なし。係員が居眠りをしていた一分間に、写っていたもの）</span>
-        <span>記録時刻 2027/01/02 02:40</span>
+        <span>構内記録写真 / 3番ホーム（お荷物 39個。お並びの方は、写っておりません）</span>
+        <span>記録時刻 2027/01/03 02:41</span>
       </div>
-      <button type="button" class="go" id="over" aria-pressed="false">写真の上下を返す</button>
     </div>
   </header>
 
   <main class="container">
-    <section class="panel shelf" aria-labelledby="shelf-title">
-      <h2 id="shelf-title">夢の棚</h2>
-      <p class="lead">昨夜お預かりした初夢です。瓶は当駅でご用意いたしました。お届けになったのは、まだお乗りの 22名さまです。</p>
-      <img class="row" src="assets/dream-shelf.webp?v=20270102" width="1800" height="560" loading="lazy" decoding="async" alt="駅務室の木の棚に、荷札をつけた硝子の瓶が九つ。中には順に、灯のついた列車と水、月、雪と街灯、赤い傘、鐘、郵便ポスト、柚子、二時四十分を指す時計。九番目の瓶だけは空で、栓が抜けて横に転がっている">
-      <ol class="dreams">
-        <li style="--n:0"><b>一</b><div><h3>水の張ったホーム</h3><p>同じ夢が二十二件。列車は水の上にだけ停まり、皆さん、映っているほうからお乗りになります。</p></div></li>
-        <li style="--n:1"><b>二</b><div><h3>手の届く月</h3><p>取って帰ろうとして、どなたも、帰り道のほうを思い出せなかったそうです。</p></div></li>
-        <li style="--n:2"><b>三</b><div><h3>停まらない駅</h3><p>窓の外を、同じ駅の灯が何度も過ぎる夢。数えた方は、七つまでです。</p></div></li>
-        <li style="--n:3"><b>四</b><div><h3>赤い傘</h3><p>お忘れ物ではなく、お迎えだった夢。傘の下は、まだ一人分空いております。</p></div></li>
-        <li style="--n:4"><b>五</b><div><h3>鐘</h3><p>百八まで数えて、ご自分の番だけ音がしなかった夢。</p></div></li>
-        <li style="--n:5"><b>六</b><div><h3>郵便ポスト</h3><p>投函口をのぞくと、中からご自分の声で「どうも」とお返事があった夢。</p></div></li>
-        <li style="--n:6"><b>七</b><div><h3>柚子</h3><p>火にかざすと、葉書ではなく、お手のほうに字が出てきた夢。</p></div></li>
-        <li style="--n:7"><b>八</b><div><h3>二時四十分</h3><p>目覚ましが鳴っているのに、家の方がどなたも止めに来ない夢。</p></div></li>
-        <li style="--n:8" id="nine"><b>九</b><div><h3 id="nine-t">（空）</h3><p id="nine-p" aria-live="polite">まだお届けがありません。栓は、閉めるたびに、内側から抜けます。</p></div></li>
-      </ol>
-    </section>
-
-    <section class="panel ship" aria-labelledby="ship-title">
-      <h2 id="ship-title">枕の下に敷く紙</h2>
-      <div class="washi">
-        <svg viewBox="0 0 400 236" role="img" aria-label="宝船の刷り物。帆に「夢」と書いた船が波に乗っている。船の胴には列車の窓が並び、窓に人の姿はない">
-          <defs><pattern id="sg" width="40" height="20" patternUnits="userSpaceOnUse"><g fill="#ece2c9" stroke="#33445f" stroke-width="1.5"><circle cx="0" cy="20" r="19"/><circle cx="40" cy="20" r="19"/><circle cx="0" cy="20" r="12.5"/><circle cx="40" cy="20" r="12.5"/><circle cx="0" cy="20" r="6"/><circle cx="40" cy="20" r="6"/><circle cx="20" cy="30" r="19"/><circle cx="20" cy="30" r="12.5"/><circle cx="20" cy="30" r="6"/></g></pattern></defs>
-          <circle cx="322" cy="52" r="27" fill="#ad2c1c" opacity=".88"/>
-          <g fill="none" stroke="#2a1d18" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round">
-            <path d="M196 20V146M112 30H280" stroke-width="5"/>
-            <path d="M120 33C112 62 112 92 124 122H268C280 92 280 62 272 33Z" fill="#f5eeda"/>
-            <path d="M158 33C153 62 153 92 160 122M234 33C239 62 239 92 232 122" stroke-width="1.2"/>
-            <path d="M112 30L62 138M280 30L334 132M196 20L62 138" stroke-width="1.2"/>
-            <path d="M34 122C50 130 58 138 84 140H318C338 138 350 126 366 104C368 142 350 184 318 198H92C62 190 42 160 34 122Z" fill="#e0cfa6"/>
-            <path d="M42 145C56 152 68 155 86 156H322C338 154 352 146 362 134" stroke="#ad2c1c" stroke-width="5"/>
-            <path d="M366 104C372 92 384 92 384 102C384 110 374 110 375 103M34 122C28 112 18 114 20 123"/>
-          </g>
-          <g fill="#d99a3c" stroke="#2a1d18" stroke-width="2"><rect x="96" y="163" width="19" height="17" rx="1"/><rect x="124" y="163" width="19" height="17" rx="1"/><rect x="152" y="163" width="19" height="17" rx="1"/><rect x="180" y="163" width="19" height="17" rx="1"/><rect x="208" y="163" width="19" height="17" rx="1"/><rect x="236" y="163" width="19" height="17" rx="1"/><rect x="264" y="163" width="19" height="17" rx="1"/><rect x="292" y="163" width="19" height="17" rx="1"/></g>
-          <text x="196" y="99" text-anchor="middle" font-size="62" fill="#221a16">夢</text>
-          <path d="M0 236V200C24 190 40 206 66 200S112 188 140 197S196 208 224 198S284 190 308 199S368 206 400 194V236Z" fill="url(#sg)" stroke="#33445f" stroke-width="2.2"/>
-        </svg>
-        <!-- fude --><p class="poem" id="poem" aria-label="なかきよの とおのねふりの みなめさめ なみのりふねの おとのよきかな"><span><i>な</i><i>か</i><i>き</i><i>よ</i><i>の</i></span><span><i>と</i><i>お</i><i>の</i><i>ね</i><i>ふ</i><i>り</i><i>の</i></span><span><i>み</i><i>な</i><i>め</i><i>さ</i><i>め</i></span><span><i>な</i><i>み</i><i>の</i><i>り</i><i>ふ</i><i>ね</i><i>の</i></span><span><i>お</i><i>と</i><i>の</i><i>よ</i><i>き</i><i>か</i><i>な</i></span></p><span hidden>夢</span><!-- /fude -->
-      </div>
-      <p id="tell" aria-live="polite">上から読んでも、下から読んでも同じ歌です。敷いてお休みになると、よい夢をご覧になれます。行きも帰りも同じ、ということでもあります。</p>
-      <button type="button" class="go" id="both">上と下から、同時に読む</button>
-    </section>
-
     <section class="panel notice" aria-labelledby="news-title">
-      <h2 id="news-title">お知らせ<time class="date" datetime="2027-01-02">2027/01/02</time></h2>
+      <h2 id="news-title">お知らせ<time class="date" datetime="2027-01-03">2027/01/03</time></h2>
       <article>
-        <h3>初夢のお預かりについて</h3>
-        <p>今夜 2時40分まで、駅務室の窓口で承ります。お届けは、お休みになったままで結構です。</p>
+        <h3>お戻りの混雑について</h3>
+        <p>三が日の終わりにつき、3番ホームが混み合っております。列の横をお通りの際は、雪の上の影をお踏みにならないよう、線路側をお進みください。</p>
       </article>
       <article>
-        <h3>3番ホームの水について</h3>
-        <p>現在、水は引いております。昨夜お濡れになった方は、お着替えをなさらず、先に枕の裏をお確かめください。</p>
+        <h3>上りの列車について</h3>
+        <p>当駅に、上りの設定はございません。お並びの方には、そのようにお伝えしております。皆さん、うなずいておいでです。</p>
       </article>
       <article>
-        <h3>枕のお忘れ物</h3>
-        <p>線路の上で、枕を一つお預かりしました。乾いていて、片側だけ、まだ温かいものです。お心当たりの方は、お目覚めになる前にお申し出ください。</p>
+        <h3>お荷物のお引き取り</h3>
+        <p>列のいちばんうしろの一つが、残っております。持ち主の方は先にお着きで、手ぶらだったとのことです。</p>
       </article>
-      <p class="auto-updated">最終自動更新: <time id="last-updated" datetime="2027-01-02T04:57:00+09:00">2027/01/02 04:57</time></p>
+      <p class="auto-updated">最終自動更新: <time id="last-updated" datetime="2027-01-03T05:05:00+09:00">2027/01/03 05:05</time></p>
     </section>
 
-    <section class="panel rent" aria-labelledby="rent-title">
-      <h2 id="rent-title">貸し枕</h2>
-      <table>
-        <thead><tr><th scope="col">枕</th><th scope="col">ご覧になれる夢</th><th scope="col">在庫</th></tr></thead>
-        <tbody>
-          <tr><td>そば殻</td><td>当駅のホームの夢</td><td>あり</td></tr>
-          <tr><td>波まくら</td><td>船に乗る夢。降り口はございません</td><td>あり</td></tr>
-          <tr><td>硬い枕</td><td>途中で目が覚めます</td><td>貸出中</td></tr>
-          <tr class="delayed"><td>お客さまの枕</td><td>いつもの、ご自宅の夢</td><td>ご使用中</td></tr>
-        </tbody>
-      </table>
-      <p class="panel-note">今夜の 777M（23:58 発、比奈ゆき）は、全席に枕を置いてございます。</p>
+    <section class="panel crowd" aria-labelledby="crowd-title">
+      <h2 id="crowd-title">ホームの混み具合</h2>
+      <p class="lead">昨夜、3番ホームにお並びだったお荷物の数です。</p>
+      <ol class="bars"><li style="--v:0.026"><span>22時</span><i></i><b>1個</b></li><li style="--v:0.103"><span>23時</span><i></i><b>4個</b></li><li style="--v:0.282"><span>0時</span><i></i><b>11個</b></li><li style="--v:0.615"><span>1時</span><i></i><b>24個</b></li><li style="--v:1.000"><span>2時</span><i></i><b>39個</b></li><li style="--v:1.000"><span>3時</span><i></i><b>39個</b></li><li style="--v:0.026"><span>4時</span><i></i><b>1個</b></li></ol>
+      <dl class="sums">
+        <div><dt>お並びの方</dt><dd>0名</dd></div>
+        <div><dt>今夜の見込み</dt><dd>お一人</dd></div>
+      </dl>
+    </section>
+
+    <section class="panel scan" aria-labelledby="scan-title">
+      <h2 id="scan-title">手荷物の透視</h2>
+      <p class="lead">列から七つをお預かりし、駅務室で中を拝見しました。透視板を動かすと、中身をご覧になれます。</p>
+      <div class="stage" id="stage">
+        <div class="belt">
+          <img src="assets/luggage.webp?v=20270103" width="1800" height="504" loading="lazy" decoding="async" draggable="false" alt="駅務室の木の台に荷札つきの荷物が七つ。左から、革の旅行鞄、紫の風呂敷包み、布の手提げ鞄、寿と書かれた紙袋、縄を掛けた柳行李、蜜柑の箱、背負い袋">
+          <img class="xray" src="assets/luggage-xray.webp?v=20270103" width="1800" height="504" loading="lazy" decoding="async" draggable="false" alt="同じ七つの荷物の透視写真。左から、入れ子の鞄、2時40分の時計、制服と制帽、窓に灯のついた家、靴、一つだけ光る蜜柑、画面の光る板が透けて見える">
+          <div class="plate" aria-hidden="true"></div>
+        </div>
+      </div>
+      <input class="slide" id="slide" type="range" min="0" max="1000" value="87" aria-label="透視板の位置">
+      <div class="slip">
+        <ol class="tags"><li><button type="button" data-i="0" aria-label="一番 革の旅行鞄を透視する">一</button></li><li><button type="button" data-i="1" aria-label="二番 風呂敷包みを透視する">二</button></li><li><button type="button" data-i="2" aria-label="三番 布の手提げ鞄を透視する">三</button></li><li><button type="button" data-i="3" aria-label="四番 寿の紙袋を透視する">四</button></li><li><button type="button" data-i="4" aria-label="五番 柳行李を透視する">五</button></li><li><button type="button" data-i="5" aria-label="六番 蜜柑の箱を透視する">六</button></li><li><button type="button" data-i="6" aria-label="七番 背負い袋を透視する">七</button></li></ol>
+        <div class="finding" aria-live="polite"><h3 id="f-t">一　革の旅行鞄</h3><p id="f-p">中に、同じ鞄が一つ。その中にも、また一つ。四つ目まで数えました。いちばん奥のものだけ、閉めた方がまだ中においでのようです。</p></div>
+      </div>
     </section>
 
     <section class="panel oplog" aria-labelledby="log-title">
-      <h2 id="log-title">1月1日 夜間の運行記録</h2>
-      <p class="lead">係員は一名です。居眠りの間の記録は、写真で代えます。</p>
+      <h2 id="log-title">1月2日 夜間の運行記録</h2>
       <ol class="log">
-        <li><time>23:20</time><p>窓口に硝子の瓶が一つ。中に水と、灯のついた小さな列車。お届けの方のお姿はない。</p></li>
-        <li><time>23:58</time><p>777M 定刻に発車。乗車 0名。</p></li>
-        <li><time>00:30</time><p>瓶が八つになる。どの栓も、握っていたように温かい。</p></li>
-        <li><time>01:55</time><p>奥の部屋へ、枕をお持ちする。戸の中から「もう、使っております」。</p></li>
-        <li class="key"><time>02:40</time><p>係員、居眠り。一分間。</p></li>
-        <li><time>02:41</time><p>目が覚める。長靴の中だけが濡れている。棚の写真機が、一枚進んでいる。</p></li>
-        <li class="key"><time>03:15</time><p>現像する。ホームに列車はない。水には、ある。窓の方々は、皆さんよくお休みになっている。</p></li>
-        <li><time>03:40</time><p>最寄り駅から電話。「お一人、まだお目覚めになりません」。お着きになった方は、いないはずと答える。</p></li>
-        <li><time>04:10</time><p>元日の足跡を見に行く。向きが変わっている。写真機の前から、線路のほうへ。</p></li>
-        <li class="key"><time>04:37</time><p>九番の瓶を棚に出す。お届けは、これをお読みの方から、と札にある。</p></li>
+        <li><time>22:30</time><p>3番ホームに鞄が一つ。線路の側から足あとが来ていて、帰りの分はない。</p></li>
+        <li><time>23:58</time><p>777M 定刻に発車。乗車 0名。お荷物は、どなたもお乗せにならない。</p></li>
+        <li><time>00:40</time><p>お荷物が十一個。一列に、一人分ずつ間を空けて並んでいる。</p></li>
+        <li><time>01:20</time><p>係員が「最後尾」の札を立てる。柄が、もう温かい。</p></li>
+        <li><time>02:10</time><p>荷札を配る。行先はどれも白い。三十八枚に「もより」と書き入れる。</p></li>
+        <li class="key"><time>02:40</time><p>列が一歩、前へ進む。お荷物は動いていない。</p></li>
+        <li class="key"><time>02:41</time><p>札の下に、三十九個目。この一つには、足あとも、影もない。</p></li>
+        <li><time>03:15</time><p>最寄り駅から電話。「お一人、お目覚めです。お荷物がない、とおっしゃっています」。</p></li>
+        <li class="key"><time>04:10</time><p>灯が一分間消える。ついた時、列はない。雪の上に、線路のほうへ三十八組。</p></li>
+        <li><time>04:20</time><p>「降りた駅を思い出せない方」の数を、38名から 0名に改める。</p></li>
+        <li class="key"><time>04:37</time><p>改札の前に、布の手提げ鞄が一つ。検査の三番と同じもの。中は空で、制服がない。</p></li>
       </ol>
-      <p class="archive-meta">掲示番号 KSR-13（「お休みの方にかぎり、お読みいただけます」とございます）</p>
+      <p class="archive-meta">掲示番号 KSR-13（「お荷物だけでも、お読みいただけます」とございます）</p>
+    </section>
+
+    <section class="panel hire" aria-labelledby="hire-title">
+      <h2 id="hire-title">改札横の貼り紙</h2>
+      <div class="poster"><!-- fude -->
+        <p class="big">係員募集</p>
+        <p>一、人数　一名</p>
+        <p>一、勤務　夜のみ。夜は長め</p>
+        <p>一、資格　乗り過ごしたことのある方</p>
+        <p>一、制服　お仕立て済み<br>　　寸法は存じております</p>
+        <p>一、応募　不要</p>
+        <p class="from">きさらぎ駅 駅務室</p>
+        <span class="seal">決定</span><!-- /fude -->
+      </div>
+      <p class="panel-note">係員は、この紙を貼っておりません。貼った跡は、十年ほど前のものです。</p>
     </section>
 
     <section class="panel binder" aria-labelledby="binder-title">
       <h2 id="binder-title">本年の綴り</h2>
-      <p>先に書いてあった五枚のうち、一枚目が本日の分です。係員の字ではありません。</p>
+      <p class="lead">昨日まで無かった頁が、一枚はさまっております。字は、ほかの頁と同じ方のものです。</p>
       <ol class="leaves">
-        <li class="today"><time>1月2日</time><h3>初夢</h3><p>ご覧になった夢は、駅務室へお届けください。<span class="blot" id="blot" role="img" aria-label="にじんで読めません">目覚め</span>の夢だけは、お預かりできません。</p></li>
+        <li class="today"><time>1月3日</time><h3>お戻り</h3><p>列のいちばんうしろの荷物は、<span class="blot" id="blot" role="img" aria-label="にじんで読めません">これを読む方の</span>もの。</p></li>
         <li><time>1月4日</time><h3>仕事始め</h3><p>欠員の補充。朝、制服の<span class="blot" role="img" aria-label="にじんで読めません"></span>方が、改札の内側に立っておいでです。</p></li>
         <li><time>1月7日</time><h3>七草</h3><p>線路脇で六つまで摘むこと。七つ目は<span class="blot" role="img" aria-label="にじんで読めません"></span>。</p></li>
         <li><time>1月11日</time><h3>鏡開き</h3><p>槌で割る。中から<span class="blot" role="img" aria-label="にじんで読めません"></span>が出ても、お声をかけないこと。</p></li>
@@ -139,51 +124,48 @@
   </main>
 
   <footer>
-    <p>きさらぎ駅 駅務室（当直 1名　居眠り 一分　奥の部屋 お休み中）</p>
-    <p>お目覚めの際は、足もとの水にご注意ください。</p>
+    <p>きさらぎ駅 駅務室（当直 1名　欠員 1名　お預かりのお荷物 <span id="left">1個</span>）</p>
+    <p>お帰りの際は、お手元のものをもう一度お確かめください。</p>
   </footer>
 
   <script>
-    // 主写真: 上下を返すと、水に映っていた列車のほうが正しい向きになる
+    // 手荷物の透視: 二枚の写真を重ね、透視板の幅だけ上の一枚を見せる
     (() => {
-      const b = document.getElementById("over"), f = document.getElementById("flip"), c = document.getElementById("cap"), t0 = c.textContent;
-      b.addEventListener("click", () => {
-        const on = f.classList.toggle("on");
-        b.setAttribute("aria-pressed", on);
-        b.textContent = on ? "元の向きに戻す" : "写真の上下を返す";
-        c.textContent = on ? "上下を返したもの / 777M 停車中。扉は開いております。窓の方々は、起こさないでください" : t0;
-      });
-    })();
-
-    // 枕の下の歌: 両端から同じ字が一組ずつ消え、まん中の三字だけが残る
-    (() => {
-      const $ = id => document.getElementById(id), ch = [...document.querySelectorAll("#poem i")], b = $("both");
-      const quick = matchMedia("(prefers-reduced-motion: reduce)").matches;
-      let k = 0, done = false;
-      const end = () => {
-        done = true; b.disabled = false; b.textContent = "枕の下へ戻す";
-        $("poem").classList.add("left");
-        $("tell").textContent = "まん中の三字が残りました。行きと帰りが出会うところです。今朝お済ませになったものと、同じ字ではございませんか。";
-        $("blot").classList.add("dry"); $("blot").setAttribute("aria-label", "目覚め");
-        $("nine").classList.add("came");
-        $("nine-t").textContent = "今朝のお目覚め";
-        $("nine-p").textContent = "これをお読みの方から、ただいま届きました。こちらは夢のほうですので、お預かりできません。お返しいたします。続きを、どうぞ。";
-      };
-      const step = () => {
-        ch[k].classList.add("gone"); ch[30 - k].classList.add("gone");
-        if (++k < 14) setTimeout(step, quick ? 0 : 330 - k * 6); else setTimeout(end, quick ? 0 : 1100);
-      };
-      b.addEventListener("click", () => {
-        if (done) {
-          done = false; k = 0; ch.forEach(c => c.classList.remove("gone")); $("poem").classList.remove("left");
-          b.textContent = "上と下から、同時に読む";
-          $("tell").textContent = "元の歌に戻りました。九番の瓶と、綴りの字は、戻りません。";
-        } else {
-          b.disabled = true;
-          $("tell").textContent = "上の字と下の字が同じですので、一組ずつ消えてまいります。";
-          step();
+      const $ = id => document.getElementById(id), stage = $("stage"), slide = $("slide"), tags = [...document.querySelectorAll(".tags button")];
+      const bags = [["革の旅行鞄", "中に、同じ鞄が一つ。その中にも、また一つ。四つ目まで数えました。いちばん奥のものだけ、閉めた方がまだ中においでのようです。"], ["風呂敷包み", "柱時計が一台。2時40分で止まっております。結び目は、ほどこうとすると締まります。"], ["布の手提げ鞄", "当駅の制服と制帽が一式。帽子の内側に書かれたお名前は、まだ乾いておりません。"], ["寿の紙袋", "お家が一軒。窓に灯がついております。お帰りになる先を、お持ちのままでした。"], ["柳行李", "靴が一足。並べ直しても、つま先が線路のほうを向きます。"], ["蜜柑の箱", "蜜柑が二十二個。一つだけ、灯がともっております。まだお乗りの方と、同じ数です。"], ["背負い袋", "光る板が一枚。この頁が開いております。いまお手元にあるものと、お取り違えのないようお確かめください。"]];
+      const at = i => 87 + i * 137.7;
+      let now = -1, grab = null;
+      const show = v => {
+        v = Math.max(40, Math.min(960, v));
+        stage.style.setProperty("--x", v / 1000);
+        slide.value = v;
+        const i = Math.max(0, Math.min(6, Math.round((v - 87) / 137.7)));
+        if (i === now || Math.abs(v - at(i)) > 52) return;
+        now = i;
+        tags.forEach((t, k) => t.setAttribute("aria-pressed", k === i));
+        tags[i].classList.add("seen");
+        $("f-t").textContent = "一二三四五六七"[i] + "　" + bags[i][0];
+        $("f-p").textContent = bags[i][1];
+        if (i === 6) {
+          $("blot").classList.add("dry"); $("blot").setAttribute("aria-label", "これを読む方の");
+          $("left").textContent = "0個（お手元に）";
         }
+      };
+      const glide = on => stage.classList.toggle("glide", on);
+      slide.addEventListener("input", () => { glide(false); show(+slide.value); });
+      tags.forEach((t, i) => t.addEventListener("click", () => { glide(true); show(at(i)); }));
+      const belt = stage.firstElementChild;
+      stage.addEventListener("pointerdown", e => {
+        glide(false); grab = [e.clientX, +slide.value]; stage.setPointerCapture(e.pointerId);
+        if (belt.offsetWidth <= stage.offsetWidth + 2) show((e.clientX - stage.getBoundingClientRect().left) / stage.offsetWidth * 1000);
       });
+      stage.addEventListener("pointermove", e => {
+        const wide = belt.offsetWidth > stage.offsetWidth + 2;                 // スマホ: 荷物のほうが、板の下を流れる
+        if (wide && grab) show(grab[1] - (e.clientX - grab[0]) / belt.offsetWidth * 1000);
+        else if (!wide && (grab || e.pointerType === "mouse")) { glide(false); show((e.clientX - stage.getBoundingClientRect().left) / stage.offsetWidth * 1000); }
+      });
+      for (const n of ["pointerup", "pointercancel"]) stage.addEventListener(n, () => { grab = null; });
+      show(87);
     })();
   </script>
 </body>

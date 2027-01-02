@@ -1770,3 +1770,334 @@ def lake(name="lake", ripples=(), tint=(.006, .012, .022), mirror=.62, calm=1.0)
         if q.type == "BSDF_GLOSSY":
             l.new(b.outputs[0], q.inputs["Normal"])
     return m
+
+
+# ---------- 旅の荷物（2027-01-03 で追加） ----------
+def group(make, *a, **k):
+    """make() が作った物をひとまとめにして、親の空オブジェクトを返す（正面 -y、床が z=0、中心が原点）。"""
+    had = set(bpy.data.objects)
+    make(*a, **k)
+    r = bpy.data.objects.new("grp", None)
+    bpy.context.collection.objects.link(r)
+    for o in set(bpy.data.objects) - had - {r}:
+        if o.parent is None:
+            o.parent = r
+    return r
+
+
+def place(r, x, y, z=0.0, turn=0.0, k=1.0, lean=0.0):
+    r.location, r.rotation_euler, r.scale = (x, y, z), (math.radians(lean), 0, math.radians(turn)), (k, k, k)
+    return r
+
+
+def copy_group(r):
+    """group() の写し。形は共有するので、何十個並べても軽い。"""
+    q = r.copy()
+    bpy.context.collection.objects.link(q)
+    for c in r.children:
+        d = c.copy()
+        bpy.context.collection.objects.link(d)
+        d.parent = q
+    return q
+
+
+def shadow_only(objs):
+    """影だけを落とす物にする（姿も映り込みも写らない）。"""
+    for o in objs:
+        o.visible_camera = o.visible_diffuse = o.visible_glossy = o.visible_transmission = False
+        o.visible_shadow = True
+
+
+def soft(L, D, H, m, e=.35, f=.35, n=96, k=64, shape=None, seed=0, puff=.006):
+    """布の袋の胴。e=上下の丸み、f=平面の丸み（小さいほど角ばる）。shape(u 角度, t 高さ0-1, x, y, z) で形を足す。"""
+    from mathutils import noise
+    pw = lambda c, q: math.copysign(abs(c) ** q, c)
+    vs = []
+    for j in range(k + 1):
+        b = -math.pi / 2 + math.pi * j / k
+        for i in range(n):
+            a = 2 * math.pi * i / n
+            x, y, z = L / 2 * pw(math.cos(b), e) * pw(math.cos(a), f), D / 2 * pw(math.cos(b), e) * pw(math.sin(a), f), H / 2 * (1 + pw(math.sin(b), e))
+            q = puff * (noise.noise((x * 9 + seed, y * 9, z * 9)) + .5 * noise.noise((x * 22, y * 22 + seed, z * 15)))
+            x, y = x + q * math.cos(a), y + q * math.sin(a) * 1.4
+            if shape:
+                x, y, z = shape(a, z / H, x, y, z)
+            vs.append((x, y, z))
+    return mesh(vs, [(j * n + i, j * n + (i + 1) % n, (j + 1) * n + (i + 1) % n, (j + 1) * n + i) for j in range(k) for i in range(n)], m, True)
+
+
+def arch(x0, x1, y, z, h, r, m, sag=0.0):
+    """持ち手（x0〜x1 を結ぶ弓なり）。sag で手前へ倒れる。"""
+    return tube([((x0 + x1) / 2 - (x1 - x0) / 2 * math.cos(t), y - sag * math.sin(t), z + h * math.sin(t) ** .7) for t in [math.pi * i / 24 for i in range(25)]], r, m, 4)
+
+
+def trunk(m, m_edge, m_brass, L=.64, H=.42, D=.19):
+    """革の旅行鞄。角当て・二本の帯・真鍮の留め金。"""
+    box(-L / 2, L / 2, -D / 2, D / 2, .006, H, m, .022, 5)
+    for y in (-D * .17, D * .17):                                   # 蓋の合わせ目の縁
+        box(-L / 2 - .002, L / 2 + .002, y - .005, y + .005, .004, H + .002, m_edge, .004)
+    for sx in (-1, 1):
+        for sz in (0, 1):
+            for sy in (-1, 1):
+                x, z = sx * (L / 2 - .030), .006 + .030 if not sz else H - .030
+                box(x - .034, x + .034, sy * (D / 2 - .030) - .034, sy * (D / 2 - .030) + .034, z - .034, z + .034, m_edge, .020, 4)
+                for u, v in ((.014, -.014), (-.016, .012)):
+                    bead((x + sx * u, sy * (D / 2 + .004), z + (1 if sz else -1) * v), .0036, m_brass, (1, .6, 1))
+        x = sx * L * .27                                          # 帯
+        box(x - .016, x + .016, -D / 2 - .0045, D / 2 + .0045, .001, H + .0045, m_edge, .003)
+        z = H * .70
+        for a, b, c, d in ((-.023, .023, .017, .022), (-.023, .023, -.022, -.017), (-.023, -.018, -.022, .022), (.018, .023, -.022, .022)):
+            box(x + a, x + b, -D / 2 - .010, -D / 2 - .004, z + c, z + d, m_brass, .0015)
+        x = sx * L * .15                                          # 留め金
+        box(x - .020, x + .020, -D * .17 - .020, -D * .17 + .035, H, H + .006, m_brass, .002)
+        box(x - .012, x + .012, -D * .17 - .012, -D * .17 + .020, H + .004, H + .012, m_brass, .003)
+    arch(-.075, .075, 0, H + .006, .042, .0095, m_edge)
+    for s in (-1, 1):
+        ball((s * .075, 0, H + .008), .013, m_brass, (1, .7, .8), 16)
+
+
+def boston(m, m_trim, m_brass, L=.54, H=.29, D=.27):
+    """布の手提げ鞄（ボストンバッグ）。"""
+    def sh(a, t, x, y, z):
+        y *= 1 - .50 * max(0, t - .35) ** 1.3 / .57
+        z -= .022 * max(0, t - .5) * 2 * math.cos(x / L * math.pi) ** 2
+        return x, y, z
+    soft(L, D, H, m, .30, .42, shape=sh, puff=.010, seed=4)
+    tube([(x, 0, H - .018 * math.cos(x / L * math.pi) ** 2 + .001) for x in [-L * .40 + L * .8 * i / 30 for i in range(31)]], .0045, m_brass, 3)
+    for sy in (-1, 1):
+        for s in (-1, 1):
+            x = s * .105
+            pts = []
+            for t in [i / 12 for i in range(13)]:
+                yy = D / 2 * (1 - .50 * max(0, t * .82 - .35) ** 1.3 / .57) * max(.2, math.cos((t * .82 * 2 - 1) * 1.15)) ** .30 + .004
+                pts.append((x, sy * yy, .015 + t * .82 * H))
+            for p, q in zip(pts, pts[1:]):
+                mesh([(p[0] - .014, p[1], p[2]), (p[0] + .014, p[1], p[2]), (q[0] + .014, q[1], q[2]), (q[0] - .014, q[1], q[2])], [(0, 1, 2, 3)], m_trim, solid=.004)
+        arch(-.105, .105, sy * .075, H * .80, .145 if sy < 0 else .165, .0085, m_trim, sag=.05)
+
+
+def furoshiki(m, S=.36, H=.27):
+    """四角い物を包んだ風呂敷。上で結び、両の耳が立つ。"""
+    from mathutils import noise
+    def sh(a, t, x, y, z):
+        r = math.hypot(x, y) / (S / 2)
+        k = max(0, t - .55) / .45
+        q = .012 * k * (math.sin(a * 11 + 2 * noise.noise((a, 1, 0))) + .6 * math.sin(a * 19 + 1)) + .005 * (1 - k) * math.sin(a * 4 + t * 6)
+        x, y = x + q * math.cos(a), y + q * math.sin(a)
+        return x, y, z + .050 * k * max(0, 1 - r) ** 1.5 + q * .5 * k
+    soft(S, S * .92, H, m, .42, .36, 160, 72, shape=sh, puff=.008, seed=9)
+    z = H + .045
+    ball((0, -.004, z), .034, m, (1.25, 1, .85), 24)
+    ball((.012, -.022, z + .006), .024, m, (.8, .8, 1.25), 20)
+    for s in (-1, 1):                                              # 耳
+        vs, n, k = [], 18, 14
+        for j in range(k + 1):
+            t = j / k
+            w = .018 + .062 * math.sin(min(1, t * 1.25) * 1.9) * (1 - t) ** .55 + .002
+            for i in range(n + 1):
+                u = i / n * 2 - 1
+                vs.append((s * (.022 + .135 * t - .03 * t * t) + .012 * u * t * s, u * w * .8 + .010 * math.sin(u * 5 + t * 4) * (1 - t * .4), z + .075 * math.sin(t * 2.3) + .012 * math.cos(u * 7) * (1 - t) - .02 * abs(u) * t))
+        o = mesh(vs, [(j * (n + 1) + i, j * (n + 1) + i + 1, (j + 1) * (n + 1) + i + 1, (j + 1) * (n + 1) + i) for j in range(k) for i in range(n)], m, True, solid=.004)
+
+
+def paper_bag(m, m_string, m_print, label="", L=.33, H=.40, D=.13, font=None):
+    """手提げの紙袋。口は開いていて、紐の持ち手が付く。"""
+    from mathutils import noise
+    n, k, ring = 24, 18, []
+    per = [(-L / 2 + L * i / n, -D / 2) for i in range(n)] + [(L / 2, -D / 2 + D * i / 10) for i in range(10)] + [(L / 2 - L * i / n, D / 2) for i in range(n)] + [(-L / 2, D / 2 - D * i / 10) for i in range(10)]
+    vs = []
+    for j in range(k + 1):
+        t = j / k
+        for i, (x, y) in enumerate(per):
+            side = abs(abs(x) - L / 2) < 1e-6
+            x2 = x - math.copysign(.020 * t * (1 - abs(y) / (D / 2)), x) if side else x    # 脇の折り目は内へ入る
+            y2 = y * (1 - .25 * t) + .006 * t * noise.noise((x * 12, t * 4, y * 9 + 3))
+            vs.append((x2 * (1 + .01 * t), y2, .002 + H * t + .003 * noise.noise((x * 7, y * 7, 5)) * t))
+    w = len(per)
+    o = mesh(vs, [(j * w + i, j * w + (i + 1) % w, (j + 1) * w + (i + 1) % w, (j + 1) * w + i) for j in range(k) for i in range(w)], m, False, solid=.0012)
+    mesh([(-L / 2, -D / 2, .003), (L / 2, -D / 2, .003), (L / 2, D / 2, .003), (-L / 2, D / 2, .003)], [(0, 1, 2, 3)], m)
+    for s in (-1, 1):
+        arch(-.065, .065, s * D * .36, H - .012, .095 if s < 0 else .110, .0032, m_string, sag=.012 * -s)
+    y = -D / 2 - .0005
+    f = lambda z: y * (1 - .25 * z / H) - .0035
+    for z in (.060, .074):
+        box(-L / 2 + .012, L / 2 - .012, f(z), f(z) + .001, z, z + (.009 if z < .07 else .003), m_print)
+    if label:
+        text(label, (0, f(H * .56) - .001, H * .56), .070, m_print, rot=(90 - 3, 0, 0), depth=.0002)
+
+
+def wicker(name="wicker", c1=(.44, .29, .13), c2=(.17, .095, .04)):
+    """柳行李の編み目。"""
+    m = bpy.data.materials.new(name)
+    m.use_nodes = True
+    n, l = m.node_tree.nodes, m.node_tree.links
+    p = n["Principled BSDF"]
+    p.inputs["Roughness"].default_value = .55
+    tc, sp = n.new("ShaderNodeTexCoord"), n.new("ShaderNodeSeparateXYZ")
+    l.new(tc.outputs["Object"], sp.inputs[0])
+    def op(k, a, b=None):
+        q = n.new("ShaderNodeMath")
+        q.operation = k
+        for i, v in enumerate((a, b)):
+            if v is None:
+                continue
+            if isinstance(v, (int, float)):
+                q.inputs[i].default_value = v
+            else:
+                l.new(v, q.inputs[i])
+        return q.outputs[0]
+    h = op("ADD", sp.outputs[0], sp.outputs[1])
+    row = op("MULTIPLY", sp.outputs[2], 95)
+    odd = op("MULTIPLY", op("MODULO", op("FLOOR", op("ADD", row, 100)), 2), math.pi)
+    a = op("ABSOLUTE", op("SINE", op("ADD", op("MULTIPLY", h, 150), odd)))
+    b = op("SINE", op("MULTIPLY", op("FRACT", op("ADD", row, 100)), math.pi))
+    v = op("MULTIPLY", op("POWER", b, .6), op("ADD", op("MULTIPLY", a, .6), .4))
+    r = n.new("ShaderNodeValToRGB")
+    r.color_ramp.elements[0].color, r.color_ramp.elements[1].color = (*c2, 1), (*c1, 1)
+    r.color_ramp.elements[0].position, r.color_ramp.elements[1].position = .1, .75
+    l.new(v, r.inputs[0])
+    t = n.new("ShaderNodeTexNoise")
+    t.inputs["Scale"].default_value = 9
+    l.new(tc.outputs["Object"], t.inputs["Vector"])
+    mx = n.new("ShaderNodeMixRGB")
+    mx.blend_type = "MULTIPLY"
+    mx.inputs[0].default_value = .8
+    l.new(r.outputs[0], mx.inputs[1])
+    l.new(t.outputs[0], mx.inputs[2])
+    g = n.new("ShaderNodeGamma")
+    g.inputs[1].default_value = .75
+    l.new(mx.outputs[0], g.inputs[0])
+    l.new(g.outputs[0], p.inputs["Base Color"])
+    bp = n.new("ShaderNodeBump")
+    bp.inputs["Strength"].default_value, bp.inputs["Distance"].default_value = .9, .004
+    l.new(v, bp.inputs["Height"])
+    l.new(bp.outputs[0], p.inputs["Normal"])
+    return m
+
+
+def kori(m, m_edge, m_rope, L=.56, H=.30, D=.34):
+    """麻縄で括った柳行李。"""
+    box(-L / 2 + .012, L / 2 - .012, -D / 2 + .012, D / 2 - .012, .004, H * .6, m, .022, 4)
+    box(-L / 2, L / 2, -D / 2, D / 2, H * .30, H, m, .026, 4)
+    for s in (-1, 1):
+        for z in (H * .31,):
+            box(-L / 2 - .003, L / 2 + .003, s * D / 2 - .004, s * D / 2 + .004, z - .008, z + .008, m_edge, .003)
+            box(s * L / 2 - .004, s * L / 2 + .004, -D / 2, D / 2, z - .008, z + .008, m_edge, .003)
+        for t in (-1, 1):                                         # 角の革
+            box(s * (L / 2 - .028) - .031, s * (L / 2 - .028) + .031, t * (D / 2 - .028) - .031, t * (D / 2 - .028) + .031, H - .055, H + .003, m_edge, .018, 4)
+    e, y, r = .010, D / 2 + .007, .0075
+    for x in (-L * .24, L * .24):
+        hemp([(x, -y + .02, .004), (x, -y, .02), (x, -y, H - .02), (x, -y + .022, H + e), (x, y - .022, H + e), (x, y, H - .02), (x, y, .02)], r, m_rope)
+    X = L / 2 + .007
+    hemp([(-X, 0, .02), (-X, 0, H - .02), (-X + .022, 0, H + e), (X - .022, 0, H + e), (X, 0, H - .02), (X, 0, .02)], r, m_rope)
+    for s in (-1, 1):
+        ball((s * L * .24, 0, H + e + .006), .017, m_rope, (1.1, 1, .8), 16)
+    arch(-.075, .075, 0, H + e + .006, .055, .009, m_rope)
+
+
+def carton(m, m_tape, m_string, m_print, label="みかん", L=.40, H=.27, D=.30):
+    """紐を掛けた段ボール箱。"""
+    box(-L / 2, L / 2, -D / 2, D / 2, .002, H, m, .004, 2)
+    box(-L / 2 - .001, L / 2 + .001, -.026, .026, H - .05, H + .0012, m_tape, .001)
+    text(label, (-L * .02, -D / 2 - .0008, H * .52), .088, m_print, depth=.0002)
+    for z in (H * .18, H * .84):
+        box(-L / 2 + .02, L / 2 - .02, -D / 2 - .0008, -D / 2, z, z + .005, m_print)
+    for x in (-L * .36, L * .36):
+        tube([(x, -D / 2 - .002, .004), (x, -D / 2 - .003, H - .004), (x, -D / 2 + .004, H + .003), (x, D / 2 - .004, H + .003), (x, D / 2 + .003, H - .004), (x, D / 2 + .003, .004)], .0026, m_string, 2)
+    tube([(-L / 2 - .003, 0, .004), (-L / 2 - .003, 0, H), (-L / 2 + .004, 0, H + .006), (L / 2 - .004, 0, H + .006), (L / 2 + .003, 0, H), (L / 2 + .003, 0, .004)], .0026, m_string, 2)
+    arch(-.07, .07, 0, H + .006, .050, .0032, m_string)
+
+
+def rucksack(m, m_trim, m_brass, L=.34, H=.45, D=.20):
+    """帆布の背負い袋（リュックサック）。"""
+    sh = lambda a, t, x, y, z: (x * (1.06 - .22 * t), y * (1.1 - .30 * t) - .010 * t, z)
+    soft(L, D, H * .93, m, .34, .48, shape=sh, puff=.011, seed=17)
+    soft(L * .62, .085, H * .36, m, .28, .45, 64, 40, puff=.005, seed=2).location = (0, -D / 2 - .020, H * .08)
+    def flap(a, t, x, y, z):
+        return x, y - .045 * max(0, .5 - t) * 2, z - .03 * (x / (L / 2)) ** 2
+    soft(L * .88, D * 1.02, H * .36, m, .26, .46, 80, 44, shape=flap, puff=.006, seed=31).location = (0, -.022, H * .64)
+    for s in (-1, 1):
+        x = s * L * .20
+        y = -D / 2 - .050
+        box(x - .011, x + .011, y - .003, y + .003, H * .40, H * .76, m_trim, .002, rot=(6, 0, 0))
+        for a, b, c, d in ((-.017, .017, .012, .016), (-.017, .017, -.016, -.012), (-.017, -.013, -.016, .016), (.013, .017, -.016, .016)):
+            box(x + a, x + b, y - .010, y - .005, H * .50 + c, H * .50 + d, m_brass, .001)
+        tube([(s * .05, D / 2 - .03, H * .90), (s * .11, D / 2 + .05, H * .80), (s * .15, D / 2 + .07, H * .45), (s * .14, D / 2 + .01, .05)], .012, m_trim, 3)
+    arch(-.035, .035, .03, H * .965, .045, .008, m_trim)
+
+
+def luggage_tag(x, y, z, m, m_ink, m_string, body="", top=None, turn=0, w=.040, h=.078, font=None):
+    """荷札（正面 -y）。top から紐で下がる。z は札の上端。"""
+    a = math.radians(turn)
+    q = lambda u, v, f=0: (x + u * math.cos(a) + f * math.sin(a), y + u * math.sin(a) - f * math.cos(a), z + v)
+    mesh([q(-w / 2, -h), q(w / 2, -h), q(w / 2, -.012), q(w * .28, 0), q(-w * .28, 0), q(-w / 2, -.012)], [(0, 1, 2, 3, 4, 5)], m, solid=.0008)
+    ball(q(0, -.009, .0008), .0035, m_ink, (1, .3, 1), 12)
+    if top:
+        tube([top, tuple((p + r) / 2 + e for p, r, e in zip(top, q(0, -.009, .002), (.002, -.004, 0))), q(0, -.009, .002)], .0012, m_string, 2)
+    if body:
+        text(body, q(0, -h * .56, .0012), w * .72, m_ink, rot=(90, 0, turn), depth=.0001)
+
+
+def xray(name, color, edge=1.0, face=.06, power=1.6):
+    """透視写真の材質。重なるほど明るくなる。edge=輪郭、face=正面の面の濃さ。"""
+    m = bpy.data.materials.new(name)
+    m.use_nodes = True
+    n, l = m.node_tree.nodes, m.node_tree.links
+    lw, pw, mu, ad = n.new("ShaderNodeLayerWeight"), n.new("ShaderNodeMath"), n.new("ShaderNodeMath"), n.new("ShaderNodeMath")
+    lw.inputs[0].default_value = .5
+    pw.operation, mu.operation = "POWER", "MULTIPLY"
+    pw.inputs[1].default_value, mu.inputs[1].default_value, ad.inputs[1].default_value = power, edge, face
+    e, t, s = n.new("ShaderNodeEmission"), n.new("ShaderNodeBsdfTransparent"), n.new("ShaderNodeAddShader")
+    e.inputs[0].default_value = (*color, 1)
+    l.new(lw.outputs["Facing"], pw.inputs[0])
+    l.new(pw.outputs[0], mu.inputs[0])
+    l.new(mu.outputs[0], ad.inputs[0])
+    l.new(ad.outputs[0], e.inputs[1])
+    l.new(e.outputs[0], s.inputs[0])
+    l.new(t.outputs[0], s.inputs[1])
+    l.new(s.outputs[0], n["Material Output"].inputs[0])
+    return m
+
+
+def luggage_mats():
+    """荷物の材質一式。"""
+    L = lambda n, c, d, **k: mat(n, c, k.pop("rough", .42), vary=.6, vary_scale=k.pop("vs", 9), bump=.35, bump_scale=130, color2=d, coat=.18, **k)
+    F = lambda n, c, **k: mat(n, c, .92, vary=.28, vary_scale=14, bump=.35, bump_scale=420, sheen=.25, **k)
+    return dict(
+        brown=L("lea1", (.23, .095, .038), (.085, .032, .014)), black=L("lea2", (.050, .040, .036), (.016, .013, .012)), tan=L("lea3", (.40, .22, .10), (.19, .085, .032)),
+        edge=L("edge", (.11, .042, .018), (.045, .018, .009)), brass=mat("lbrass", (.62, .43, .17), .32, 1, vary=.5, vary_scale=60, color2=(.22, .14, .06)),
+        navy=F("can1", (.030, .050, .105)), olive=F("can2", (.115, .115, .055)), wine=F("can3", (.20, .030, .038)), grey=F("can4", (.16, .16, .155)),
+        purple=F("fu1", (.15, .050, .20)), green=F("fu2", (.030, .135, .075)), red=F("fu3", (.36, .035, .028)),
+        paper=mat("bagp", (.66, .60, .47), .75, vary=.12, vary_scale=5, bump=.15, bump_scale=30), white=mat("bagw", (.74, .73, .69), .6, vary=.08, bump=.1, bump_scale=24),
+        card=mat("card", (.42, .27, .14), .85, vary=.22, vary_scale=6, bump=.12, bump_scale=60), tape=mat("tape", (.50, .36, .20), .4),
+        string=mat("lstr", (.55, .42, .25), .9), rope=mat("lrope", (.44, .32, .17), .92, vary=.35, vary_scale=60, bump=.4, bump_scale=300),
+        print=mat("lpr", (.50, .10, .035), .7), ink=mat("link", (.02, .02, .025), .6), tag=mat("ltag", (.74, .66, .48), .85, vary=.2, vary_scale=16), wicker=wicker())
+
+
+def cutout(kind, m):
+    """影絵の人（x-z の平らな板。月に正面を向けて立てる）。kind: coat / hat / skirt / child / cane。
+    立体の person() は影にすると肩と首がつぶれるので、影だけを見せたいときはこちら。child は親の scale を .66 にする。"""
+    def disc(x, z, rx, rz):
+        mesh([(x + rx * math.cos(a), 0, z + rz * math.sin(a)) for a in [2 * math.pi * i / 40 for i in range(40)]], [tuple(range(40))], m)
+    def poly(*p):
+        mesh([(x, 0, z) for x, z in p], [tuple(range(len(p)))], m)
+    half = {"coat": [(.055, 1.50), (.13, 1.45), (.225, 1.40), (.245, 1.30), (.205, 1.0), (.235, .60)], "skirt": [(.050, 1.47), (.11, 1.43), (.19, 1.37), (.205, 1.26), (.15, 1.02), (.27, .42)]}
+    b = half["skirt" if kind == "skirt" else "coat"]
+    poly(*([(x, z) for x, z in b] + [(-x, z) for x, z in reversed(b)]))
+    for s in (-1, 1):
+        lo = .44 if kind == "skirt" else .62
+        poly((s * .035, lo), (s * .15, lo), (s * .125, .05), (s * .15, 0), (s * .035, 0), (s * .05, .05))
+        poly((s * .20, 1.39), (s * .245, 1.36), (s * .315, 1.02), (s * .30, .74), (s * .245, .74), (s * .255, 1.02))
+        disc(s * .272, .72, .036, .050)
+    poly((-.050, 1.46), (.050, 1.46), (.046, 1.60), (-.046, 1.60))
+    disc(0, 1.685, .100, .128)
+    if kind == "hat":
+        poly((-.20, 1.735), (.20, 1.735), (.19, 1.765), (-.19, 1.765))
+        poly((-.115, 1.75), (.115, 1.75), (.10, 1.885), (.02, 1.865), (-.10, 1.885))
+    elif kind == "skirt":
+        disc(.045, 1.835, .060, .055)
+    elif kind == "child":
+        disc(0, 1.80, .125, .095)
+        disc(0, 1.915, .042, .042)
+    elif kind == "cane":
+        poly((.285, .74), (.305, .74), (.40, 0), (.375, 0))

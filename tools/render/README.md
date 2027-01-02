@@ -31,6 +31,8 @@ KSR_DRAFT=1 /tmp/bv/bin/python scene.py /tmp/draft.png    # 下見（約30秒）
 - `hibachi.py` … 奥の部屋の火鉢と鏡餅（小物の寄り。`coal`＝割れ目の赤い炭。明るすぎると桃色に飛ぶので熱は 1 前後にする）
 - `flooded.py` … 水の張った3番ホーム（映り込みの手本。`lake`＝静かな水面と輪の波紋、`snow_lip`＝縁から垂れた雪、`light_only`＝灯りが照らす物を限る、`pillow`＝枕。列車は `visible_camera` を切って、水の中にだけ写す）
 - `dream_shelf.py` … 駅務室の夢の棚（硝子の瓶の手本。傘・鐘・ポストなどの部品を、親の `scale` で縮めて瓶に入れる。2000×720）
+- `return_queue.py` … 荷物だけが並ぶ3番ホーム（影だけの人の手本。`cutout`＝影絵の人、`shadow_only`＝影だけを落とす、`group` / `place` / `copy_group`＝部品をまとめて写しを並べる。本番は約4分）
+- `luggage_row.py` … 台に並ぶ七つの荷物（2000×560。`luggage_row.py out.png photo|xray`。`xray`＝重なるほど明るい透視写真の材質。荷物は `trunk` `boston` `furoshiki` `paper_bag` `kori` `carton` `rucksack`、札は `luggage_tag`、材質は `luggage_mats`）
 - `train_interior.py out.png 7a` … 車内 7A 席の寄り
 
 新しい場面は手本をコピーして作る。新しい部品（駅務室、改札、ベンチなど）は `kisaragi3d.py` に関数として足し、翌日以降も使えるようにする。
@@ -40,3 +42,5 @@ KSR_DRAFT=1 /tmp/bv/bin/python scene.py /tmp/draft.png    # 下見（約30秒）
 `ball` は 2027-01-02 に作り直し、`bpy.ops` を使わなくした（鋲の多い列車の場面で、下見が 165秒から 10秒に）。本番を2枚同時に撮ると両方が倍以上遅くなるので、1枚ずつ撮る。
 雨粒や雪の粒を何百と撒くときは `ball` ではなく `bead` を使う（待合室の組み立てが約1分から 4秒になり、下見は1枚 16秒で済む）。
 写真に手書きの字を入れるときは、筆の書体（Yuji Syuku）を `paper_art` の draw で書く。3D の文字（`text`）より、墨として紙になじむ。
+影だけの人は、月の向きに肩幅を向けた平らな影絵（`cutout`）にする。立体の人形だと、影では瓶のような形になって人に見えない。月は高さ 40度前後。笠や提灯の丸い影は紛らわしいので `visible_shadow` を切る。
+雪の足跡は、細かい目（step .018）で作り、SMOOTH を掛けると壁のぎざつきが出ない。
